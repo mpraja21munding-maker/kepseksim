@@ -1,0 +1,3219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SMK Pradita Nusantara — Simulasi Kepala Sekolah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #fcf8ef;
+      --paper-dark: #f2ead9;
+      --card: #fffdf8;
+      --ink: #2c2520;
+      --ink-soft: #64584e;
+      --accent: #b84a39;
+      --accent-2: #2f6f6d;
+      --gold: #c88a2b;
+      --leaf: #4c7c48;
+      --sky: #477899;
+      --border: #cbbba3;
+      --shadow: 0 4px 14px rgba(64, 46, 30, 0.11);
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Patrick Hand', 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(200, 138, 43, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(47, 111, 109, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 45%, rgba(184, 74, 57, 0.04), transparent 55%);
+      z-index: 0;
+    }
+
+    h1, h2, h3, h4, .hand-title {
+      font-family: 'Caveat', 'Patrick Hand', cursive, sans-serif;
+      margin: 0 0 6px 0;
+      line-height: 1.15;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Watercolor Icons & Avatars */
+    .wc-icon {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .wc-icon.lg { width: 30px; height: 30px; }
+
+    .ava-circle {
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      object-fit: cover;
+      background: #fcf6e8;
+      box-shadow: 0 2px 6px rgba(44,37,32,0.18);
+      flex-shrink: 0;
+    }
+
+    /* Watercolor Card & Buttons */
+    .wc-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px 14px 18px 13px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      position: relative;
+    }
+
+    .wc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 14px 11px 15px 12px;
+      border: 2px solid var(--ink);
+      background: #fff8eb;
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      box-shadow: 2px 3px 0 rgba(44, 37, 32, 0.25);
+    }
+
+    .wc-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(44, 37, 32, 0.25);
+    }
+
+    .wc-btn.primary {
+      background: linear-gradient(135deg, #c95845, #a93f2e);
+      color: #fffdf8;
+      border-color: #6b2419;
+    }
+
+    .wc-btn.teal {
+      background: linear-gradient(135deg, #3b827f, #275e5c);
+      color: #fffdf8;
+      border-color: #173d3b;
+    }
+
+    .wc-btn.gold {
+      background: linear-gradient(135deg, #dfa241, #bc7e22);
+      color: #fffdf8;
+      border-color: #70490f;
+    }
+
+    .wc-btn.leaf {
+      background: linear-gradient(135deg, #5d9458, #406c3c);
+      color: #fffdf8;
+      border-color: #264423;
+    }
+
+    .wc-btn.sm { padding: 6px 10px; font-size: 0.9em; border-radius: 10px; }
+    .wc-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.82em;
+      border: 1.5px solid var(--border);
+      background: var(--paper-dark);
+      color: var(--ink);
+    }
+
+    .badge.red { background: #fbe4df; border-color: #d4887c; color: #8c291b; }
+    .badge.green { background: #e3f2e1; border-color: #88b884; color: #285724; }
+    .badge.gold { background: #fcf0d4; border-color: #d6aa55; color: #7a500b; }
+    .badge.blue { background: #e1eef7; border-color: #7da9c7; color: #1e4b6b; }
+
+    /* Loading Screen */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.6s ease;
+    }
+
+    #loading-screen img {
+      width: min(230px, 56vw);
+      height: auto;
+      animation: floatLogo 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.02); }
+    }
+
+    .loading-bar-wrap {
+      width: min(260px, 72vw);
+      height: 14px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 18px;
+      background: #f9f6ef;
+    }
+
+    .loading-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c88a2b, #b84a39, #2f6f6d);
+      transition: width 0.25s ease;
+    }
+
+    /* Setup & Difficulty Screens */
+    .screen-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .avatar-stage {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      background: #fffdf9;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+
+    .avatar-choice {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .avatar-choice.selected {
+      border-color: var(--accent);
+      background: #fff3eb;
+      box-shadow: 0 0 0 3px rgba(184, 74, 57, 0.2);
+    }
+
+    .diff-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--card);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .diff-card.selected {
+      border-color: var(--accent);
+      background: #fff3eb;
+      box-shadow: 0 0 0 3px rgba(184, 74, 57, 0.2);
+    }
+
+    /* Main Game Layout */
+    #game-screen {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-bottom: 84px;
+    }
+
+    .top-hud {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 248, 239, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 12px;
+    }
+
+    .hud-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 5px 9px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .stat-pill small { color: var(--ink-soft); font-size: 0.78em; display: block; line-height: 1.1; }
+    .stat-pill strong { font-size: 1em; }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 10px 12px 4px;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: #fae4dc;
+      color: #7c2417;
+      border-color: var(--accent);
+      box-shadow: 0 2px 6px rgba(184,74,57,0.18);
+    }
+
+    .tab-content { padding: 10px 12px; }
+
+    /* Interactive Watercolor Maps */
+    .map-container {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow);
+      background: #e9dfd0;
+    }
+
+    .map-container img.map-bg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -88%);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 5;
+      transition: transform 0.16s ease;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .map-pin:hover, .map-pin:active {
+      transform: translate(-50%, -94%) scale(1.1);
+      z-index: 10;
+    }
+
+    .map-pin img.pin-art {
+      width: 34px;
+      height: 34px;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
+    }
+
+    .map-pin .pin-label {
+      margin-top: -4px;
+      background: rgba(255, 252, 244, 0.94);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 1px 6px;
+      font-size: 0.74em;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    /* Character Interaction UI */
+    .char-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: linear-gradient(135deg, #fffaf0, #f5ebd9);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 16px 16px 16px 4px;
+      padding: 10px 14px;
+      margin: 8px 0 12px;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .action-panel {
+      background: #fdf9f1;
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    /* Progress bars */
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: var(--paper-dark);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* WhatsApp UI */
+    .wa-box {
+      border: 2px solid #869c84;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #efeae2;
+    }
+    .wa-header {
+      background: #1f5c4e;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wa-messages {
+      max-height: 330px;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wa-msg {
+      max-width: 85%;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #ddd2c0;
+      align-self: flex-start;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .wa-msg.me {
+      background: #d9fdd3;
+      align-self: flex-end;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(252, 248, 239, 0.96);
+      border-top: 2px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 24, 18, 0.6);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .cal-cell {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 2px;
+      text-align: center;
+      background: var(--card);
+      font-size: 0.85em;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-cell.today {
+      border-color: var(--accent);
+      background: #fde9e4;
+      font-weight: 700;
+    }
+
+    .cal-cell.holiday {
+      background: #fff3d6;
+      border-color: var(--gold);
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: var(--ink);
+      color: #fffdf8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.95em;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+      pointer-events: none;
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    /* Custom Watercolor Select & Picker (Android-friendly, no dark native select) */
+    .wc-select-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fffdf8;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.96em;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(60, 45, 30, 0.07);
+    }
+    .wc-select-btn:active { transform: scale(0.99); background: #f8f1e4; }
+    .wc-picker-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(44, 37, 32, 0.38);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .wc-picker-backdrop.hidden { display: none !important; }
+    .wc-picker-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      background: #fdf8ef;
+      background-image: radial-gradient(circle at 12% 15%, rgba(200,138,43,0.08), transparent 40%),
+                        radial-gradient(circle at 88% 85%, rgba(47,111,109,0.08), transparent 45%);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(44, 37, 32, 0.25);
+    }
+    .wc-picker-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      padding-right: 2px;
+    }
+    .wc-picker-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1.8px solid var(--border);
+      border-radius: 10px;
+      background: #fffdf8;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.98em;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .wc-picker-opt.selected {
+      border-color: var(--teal);
+      background: #eaf5f3;
+      font-weight: 700;
+    }
+    .wc-picker-opt:active { background: #f6ede0; }
+
+  </style>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <img src="assets/logo.jpg" alt="Logo SMK Pradita Nusantara" />
+    <h1 style="font-size: 2.1em; margin-top: 12px; color: #2c2520;">SMK Pradita Nusantara</h1>
+    <p style="margin: 2px 0 0; color: #64584e;">Jl. Kisarino Mangunpranoto No.5, Ungaran, Kab. Semarang</p>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar-fill" id="loading-fill"></div>
+    </div>
+    <p id="loading-text" style="margin-top: 8px; font-size: 0.95em; color: #64584e;">Menyiapkan lukisan cat air & berkas sekolah...</p>
+  </div>
+
+  <!-- PAGE 1: SETUP KEPALA SEKOLAH -->
+  <div id="setup-screen" class="screen-wrap hidden">
+    <div class="wc-card" style="text-align: center; margin-bottom: 12px;">
+      <img src="assets/logo.jpg" alt="Logo" style="width: 72px; height: 72px; object-fit: contain;" />
+      <h1 style="font-size: 2em;">Pelantikan Kepala Sekolah</h1>
+      <p style="margin: 0; color: var(--ink-soft);">SMK Pradita Nusantara • Ungaran, Kab. Semarang</p>
+    </div>
+
+    <div class="wc-card">
+      <div class="avatar-stage">
+        <img id="setup-avatar-img" src="assets/ava_kepsek_l1.jpg" alt="Avatar Kepala Sekolah" />
+      </div>
+
+      <label><strong>Nama Kepala Sekolah</strong></label>
+      <div style="display: flex; gap: 8px; margin: 4px 0 12px;">
+        <input type="text" id="input-kepsek-name" value="Budi Santoso, S.Pd., M.Pd." maxlength="40" />
+        <button class="wc-btn sm" id="btn-random-name">Acak</button>
+      </div>
+
+      <label><strong>Gender Kepala Sekolah</strong></label>
+      <div style="display: flex; gap: 8px; margin: 4px 0 12px;">
+        <button class="wc-btn sm primary" id="btn-gender-L" style="flex:1;">Laki-laki (Pak Kepsek)</button>
+        <button class="wc-btn sm" id="btn-gender-P" style="flex:1;">Perempuan (Bu Kepsek)</button>
+      </div>
+
+      <label><strong>Pilih Potret Cat Air Kepala Sekolah</strong></label>
+      <div class="avatar-choice-grid" id="avatar-choices"></div>
+
+      <div style="display: flex; gap: 8px; margin-top: 14px;">
+        <button class="wc-btn teal" id="btn-load-existing" style="flex:1;">Muat Save Game</button>
+        <button class="wc-btn primary" id="btn-to-difficulty" style="flex:2;">Pilih Tingkat Kesulitan →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: DIFFICULTY -->
+  <div id="difficulty-screen" class="screen-wrap hidden">
+    <div class="wc-card" style="margin-bottom: 12px;">
+      <h1 style="font-size: 2em;">Pilih Tingkat Kesulitan</h1>
+      <p style="margin: 0; color: var(--ink-soft);">Menentukan kas awal sekolah, dompet pribadi, dan intensitas tantangan.</p>
+    </div>
+
+    <div id="difficulty-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+
+    <div style="display: flex; gap: 8px; margin-top: 14px;">
+      <button class="wc-btn" id="btn-back-setup" style="flex:1;">← Kembali</button>
+      <button class="wc-btn primary" id="btn-start-game" style="flex:2;">Mulai Menjabat!</button>
+    </div>
+  </div>
+
+  <!-- MAIN GAME SCREEN -->
+  <div id="game-screen" class="hidden">
+    <header class="top-hud">
+      <div class="hud-row">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <img id="hud-avatar-img" class="ava-circle" src="assets/ava_kepsek_l1.jpg" alt="Kepsek" style="width:44px; height:44px;" />
+          <div>
+            <strong id="hud-kepsek-name" style="display:block; font-size:1.05em;"></strong>
+            <small id="hud-date-text" style="color: var(--accent); font-weight:700;"></small>
+          </div>
+        </div>
+        <div style="display: flex; gap: 6px;">
+          <button class="wc-btn sm" id="btn-open-calendar" title="Kalender"><img class="wc-icon" src="assets/icon_calendar.jpg" alt="Kalender" /></button>
+          <button class="wc-btn sm" id="btn-open-tutorial" title="Tutorial"><img class="wc-icon" src="assets/icon_tutorial.jpg" alt="Tutorial" /></button>
+          <button class="wc-btn sm" id="btn-open-settings" title="Pengaturan"><img class="wc-icon" src="assets/icon_settings.jpg" alt="Pengaturan" /></button>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <img class="wc-icon" src="assets/icon_finance.jpg" alt="Kas" />
+          <div><small>Kas Sekolah</small><strong id="hud-school-cash" style="color: var(--accent-2);">Rp 0</strong></div>
+        </div>
+        <div class="stat-pill">
+          <img class="wc-icon" src="assets/icon_finance.jpg" alt="Dompet" />
+          <div><small>Dompet Pribadi</small><strong id="hud-personal-cash" style="color: var(--gold);">Rp 0</strong></div>
+        </div>
+        <div class="stat-pill">
+          <img class="wc-icon" src="assets/icon_policy.jpg" alt="Bon" />
+          <div><small>Bon Kantin</small><strong id="hud-kasbon" style="color: var(--accent);">Rp 0</strong></div>
+        </div>
+        <div class="stat-pill">
+          <img class="wc-icon" src="assets/icon_stats.jpg" alt="Mutu" />
+          <div><small>Siswa & Mutu</small><strong id="hud-students-rep">624 • 70%</strong></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tab-bar" id="main-tabs">
+      <button class="tab-btn active" data-tab="peta"><img class="wc-icon" src="assets/icon_map.jpg" alt="" /> Peta</button>
+      <button class="tab-btn" data-tab="kebijakan"><img class="wc-icon" src="assets/icon_policy.jpg" alt="" /> Kebijakan (<span id="badge-queue">0</span>)</button>
+      <button class="tab-btn" data-tab="anggaran"><img class="wc-icon" src="assets/icon_finance.jpg" alt="" /> Anggaran</button>
+      <button class="tab-btn" data-tab="guru"><img class="wc-icon" src="assets/icon_staff.jpg" alt="" /> Guru & Staf</button>
+      <button class="tab-btn" data-tab="surat"><img class="wc-icon" src="assets/icon_mail.jpg" alt="" /> Surat (<span id="badge-mail">0</span>)</button>
+      <button class="tab-btn" data-tab="wa"><img class="wc-icon" src="assets/icon_chat.jpg" alt="" /> Grup WA</button>
+      <button class="tab-btn" data-tab="statistik"><img class="wc-icon" src="assets/icon_stats.jpg" alt="" /> Statistik</button>
+    </nav>
+
+    <main class="tab-content" id="tab-panel"></main>
+
+    <div class="bottom-bar">
+      <button class="wc-btn gold" id="btn-open-saveload">Save / Load</button>
+      <button class="wc-btn primary" id="btn-next-week" style="flex:1; max-width:320px;">Minggu Berikutnya →</button>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box" id="modal-content"></div>
+  </div>
+
+  <!-- CUSTOM WATERCOLOR PICKER OVERLAY -->
+  <div id="wc-picker-backdrop" class="wc-picker-backdrop hidden">
+    <div class="wc-picker-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 id="wc-picker-title" style="margin:0; font-size:1.25em;">Pilih Opsi</h3>
+        <button class="wc-btn sm" id="wc-picker-close">✕</button>
+      </div>
+      <div class="wc-picker-list" id="wc-picker-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      /* ========================
+         AUDIO ENGINE (Web Audio API)
+      ======================== */
+      const AudioEngine = {
+        ctx: null,
+        bgmTimer: null,
+        bgmEnabled: true,
+        sfxEnabled: true,
+        volume: 0.35,
+        init() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          if (this.bgmEnabled && !this.bgmTimer) this.startBgm();
+        },
+        playTone(freq, dur, type = "sine", volScale = 0.25) {
+          if (!this.sfxEnabled && type !== "bgm") return;
+          if (!this.ctx) return;
+          try {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type === "bgm" ? "triangle" : type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            const g = Math.max(0.001, this.volume * volScale);
+            gain.gain.setValueAtTime(g, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(this.ctx.currentTime + dur);
+          } catch (e) {}
+        },
+        sfxClick() { this.init(); this.playTone(520, 0.08, "sine", 0.22); },
+        sfxSuccess() {
+          this.init();
+          this.playTone(523.25, 0.12, "triangle", 0.28);
+          setTimeout(() => this.playTone(659.25, 0.16, "triangle", 0.28), 90);
+        },
+        sfxAlert() {
+          this.init();
+          this.playTone(330, 0.16, "sawtooth", 0.16);
+          setTimeout(() => this.playTone(293, 0.2, "sawtooth", 0.16), 140);
+        },
+        startBgm() {
+          if (this.bgmTimer) clearInterval(this.bgmTimer);
+          const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
+          let idx = 0;
+          this.bgmTimer = setInterval(() => {
+            if (!this.bgmEnabled || !this.ctx || this.ctx.state !== "running") return;
+            this.playTone(notes[idx % notes.length], 0.45, "bgm", 0.07);
+            idx++;
+          }, 900);
+        },
+        stopBgm() {
+          if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
+        }
+      };
+
+      /* ========================
+         CONSTANTS & WORLD DATA
+      ======================== */
+      const KEPSEK_AVATARS = {
+        L: [
+          { id: "l1", label: "PDH Kacamata", img: "assets/ava_kepsek_l1.jpg" },
+          { id: "l2", label: "Batik Nusantara", img: "assets/ava_kepsek_l2.jpg" }
+        ],
+        P: [
+          { id: "p1", label: "PDH Hijab", img: "assets/ava_kepsek_p1.jpg" },
+          { id: "p2", label: "Batik Sanggul", img: "assets/ava_kepsek_p2.jpg" }
+        ]
+      };
+
+      const DIFFICULTIES = [
+        { id: "sandbox", name: "Sandbox", schoolCash: 950000000, personalCash: 25000000, eventRate: 0.35, desc: "Dana melimpah untuk bebas berkreasi membangun sekolah impian." },
+        { id: "very_easy", name: "Very Easy", schoolCash: 220000000, personalCash: 7500000, eventRate: 0.45, desc: "Kas awal sangat aman dan masalah ringan." },
+        { id: "easy", name: "Easy", schoolCash: 140000000, personalCash: 5500000, eventRate: 0.55, desc: "Modal awal cukup lega dengan tantangan operasional wajar." },
+        { id: "normal", name: "Normal", schoolCash: 95000000, personalCash: 4200000, eventRate: 0.70, desc: "Skala keuangan SMK swasta di Ungaran yang realistis dan seimbang." },
+        { id: "hard", name: "Hard", schoolCash: 60000000, personalCash: 3200000, eventRate: 0.85, desc: "Anggaran ketat, tagihan UKT dan perawatan gedung menanti ketegasan." },
+        { id: "extreme", name: "Extreme", schoolCash: 38000000, personalCash: 2500000, eventRate: 0.95, desc: "Kas tipis, banyak konflik staf dan masalah eksternal." },
+        { id: "madness", name: "Madness", schoolCash: 20000000, personalCash: 1800000, eventRate: 1.00, desc: "Krisis kas! Hanya kepala sekolah paling tangguh yang bertahan." }
+      ];
+
+      const MONTH_NAMES = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+      const NATIONAL_HOLIDAYS = {
+        "5-1": { title: "Hari Buruh Internasional", desc: "Para pekerja di sekitar Terminal Sisemut dan bengkel beristirahat. Apakah sekolah mengadakan bakti sosial?", reward: { rep: 3, mood: 2 }, cost: 1500000 },
+        "5-2": { title: "Hari Pendidikan Nasional (Hardiknas)", desc: "Upacara bendera di lapangan SMK Pradita Nusantara bersama seluruh guru dan 624 siswa.", reward: { academic: 4, rep: 4 }, cost: 2500000 },
+        "5-20": { title: "Hari Kebangkitan Nasional", desc: "OSIS mengusulkan lomba karya inovasi antar 4 jurusan (TKJ, DKV, TSM, TB).", reward: { academic: 3, discipline: 2 }, cost: 3000000 },
+        "6-1": { title: "Hari Lahir Pancasila", desc: "Pembinaan karakter kebangsaan dan pentas seni siswa di aula Gedung B lantai 3.", reward: { discipline: 4, rep: 3 }, cost: 2000000 },
+        "7-22": { title: "Hari Anak Nasional", desc: "Layanan konseling ceria di Ruang BK & UKS untuk kesejahteraan mental siswa.", reward: { mood: 4, discipline: 2 }, cost: 1200000 },
+        "8-17": { title: "HUT Kemerdekaan RI", desc: "Upacara akbar & perlombaan tradisional di lapangan sekolah bersama warga Ungaran!", reward: { rep: 6, mood: 5 }, cost: 5000000 },
+        "10-1": { title: "Hari Kesaktian Pancasila", desc: "Apel pagi khidmat di halaman Gedung A.", reward: { discipline: 3 }, cost: 500000 },
+        "10-28": { title: "Hari Sumpah Pemuda", desc: "Pameran Unit Produksi Siswa TKJ, DKV, dan Tata Busana untuk masyarakat sekitar.", reward: { rep: 5, income: 4000000 }, cost: 2500000 },
+        "11-10": { title: "Hari Pahlawan", desc: "Ziarah dan kerja bakti bersama warga di sekitar Pemakaman & Masjid Darussalam.", reward: { rep: 4, discipline: 3 }, cost: 1200000 },
+        "11-25": { title: "Hari Guru Nasional", desc: "Siswa memberikan kejutan apresiasi kepada para guru dan staf SMK Pradita Nusantara.", reward: { teacherMood: 8, academic: 3 }, cost: 3500000 },
+        "12-22": { title: "Hari Ibu", desc: "Kegiatan kreasi Tata Busana dan DKV untuk memperingati Hari Ibu.", reward: { rep: 3, mood: 3 }, cost: 1200000 },
+        "1-1": { title: "Tahun Baru Masehi", desc: "Evaluasi resolusi tahun baru untuk kemajuan SMK Pradita Nusantara.", reward: { mood: 3 }, cost: 0 },
+        "4-21": { title: "Hari Kartini", desc: "Siswa dan guru mengenakan busana adat/karya jurusan Tata Busana.", reward: { rep: 4, mood: 4 }, cost: 1800000 }
+      };
+
+      const OUTER_LOCATIONS = [
+        {
+          id: "masjid", name: "Pemakaman & Masjid Darussalam", x: 30, y: 20, img: "assets/loc_masjid.jpg",
+          locals: [
+            { name: "Kiai Ahmad", role: "Takmir Masjid Darussalam", avatar: "assets/ava_kiai_ahmad.jpg", quote: "Assalamualaikum {SAPA}, masjid selalu terbuka untuk sholat Jumat dan kegiatan rohis siswa." },
+            { name: "Kang Soleh", role: "Penjaga Makam Desa", avatar: "assets/ava_agus_cs.jpg", quote: "Area makam bersih dan teduh, {SAPA}. Terima kasih anak-anak sering ikut kerja bakti." }
+          ],
+          desc: "Masjid hijau berkubah perak dan pemakaman desa yang teduh di sebelah utara sekolah.",
+          actions: [
+            { label: "Kerja Bakti Siswa (Kas Sekolah -Rp 1 jt)", schoolCost: 1000000, rep: 4, disc: 2, reply: "Kiai Ahmad: 'Matur nuwun {SAPA}, anak-anak SMK Pradita Nusantara sopan dan rajin sekali!'" },
+            { label: "Sedekah Pribadi (Dompet -Rp 100 rb)", personalCost: 100000, rep: 2, reply: "Kang Soleh: 'Semoga berkah untuk {SAPA} dan keluarga besar sekolah.'" }
+          ]
+        },
+        {
+          id: "bebek", name: "Bebek Goreng Prasmanan Mas Budi", x: 16, y: 39, img: "assets/loc_bebek.jpg",
+          locals: [
+            { name: "Mas Budi", role: "Pemilik Warung Bebek Prasmanan", avatar: "assets/ava_budi_bebek.jpg", quote: "Monggo mampir {SAPA}! Nasi, lalapan, dan sambel boleh ambil sepuasnya." }
+          ],
+          desc: "Warung makan prasmanan populer di Jl. Patimura dengan halaman parkir luas. Langganan rapat guru dan tamu dinas.",
+          shop: {
+            title: "Menu Warung Mas Budi (Dompet Pribadi)",
+            items: [
+              { name: "Bebek Goreng + Nasi & Sambal Ijo", price: 28000 },
+              { name: "Ayam Kampung Goreng Prasmanan", price: 24000 },
+              { name: "Es Kelapa Muda Segar", price: 10000 }
+            ]
+          },
+          actions: [
+            { label: "Traktir Makan Staf (Kas -Rp 2,5 jt)", schoolCost: 2500000, teacherMood: 7, reply: "Mas Budi: 'Wah ramai sekali guru-guru SMK Pradita! Siap saya siapkan bebek goreng hangat untuk {SAPA}.'" }
+          ]
+        },
+        {
+          id: "minimarket", name: "2 Minimarket & Warung Mie Ayam", x: 18, y: 55, img: "assets/loc_minimarket.jpg",
+          locals: [
+            { name: "Pak Jaelani (Pak Ja)", role: "Penjual Mie Ayam Legendaris", avatar: "assets/ava_pakja.jpg", quote: "Mie ayam pangsit hangatnya ready, {SAPA}! Anak TSM sering mampir sepulang praktik." },
+            { name: "Mbak Rina", role: "Kasir Minimarket", avatar: "assets/ava_rina.jpg", quote: "Selamat siang {SAPA}, stok roti, susu, dan alat tulis di minimarket baru saja datang!" }
+          ],
+          desc: "Deretan dua minimarket modern dan warung mie ayam Pak Ja di pinggir jalan raya.",
+          shop: {
+            title: "Dagangan Warung Mie Ayam & Minimarket (Dompet Pribadi)",
+            items: [
+              { name: "Mie Ayam Pangsit Pak Ja", price: 15000 },
+              { name: "Mie Ayam Bakso Komplit Pak Ja", price: 18000 },
+              { name: "Es Teh Manis Warung Pak Ja", price: 4000 },
+              { name: "Roti Tawar & Selai Cokelat (Minimarket)", price: 16000 },
+              { name: "Susu Kotak UHT & Biskuit (Minimarket)", price: 12000 },
+              { name: "Kopi Botol Dingin (Minimarket)", price: 9000 },
+              { name: "Paket Alat Tulis & Pulpen (Minimarket)", price: 15000 }
+            ]
+          },
+          actions: [
+            { label: "Koordinasi Pantau Siswa Bolos", schoolCost: 0, disc: 3, reply: "Mbak Rina: 'Siap {SAPA}, kalau ada siswa berseragam nongkrong saat jam pelajaran nanti kami kabari Pak Slamet.'" }
+          ]
+        },
+        {
+          id: "smk", name: "Lingkungan SMK Pradita Nusantara", x: 52, y: 45, img: "assets/loc_gerbang.jpg",
+          locals: [
+            { name: "Pak Slamet", role: "Koordinator Satpam Gerbang Utama", avatar: "assets/ava_slamet.jpg", quote: "Selamat datang kembali di kampus, {SAPA}! Situasi gerbang aman terkendali." }
+          ],
+          desc: "Kampus utama SMK Pradita Nusantara dengan Gedung A, B, C, perpustakaan, bengkel TSM, lapangan, dan 3 kantin siswa.",
+          actions: [
+            { label: "Masuk ke Peta Dalam Sekolah", type: "switch_inner" }
+          ]
+        },
+        {
+          id: "bpbd", name: "BPBD Kabupaten Semarang", x: 75, y: 42, img: "assets/loc_bpbd.jpg",
+          locals: [
+            { name: "Pak Hendro, S.T.", role: "Kasi Kesiapsiagaan BPBD Kab. Semarang", avatar: "assets/ava_hendro_bpbd.jpg", quote: "Salam tangguh {SAPA}! Kami siap mendampingi simulasi evakuasi di Gedung A, B, dan C." }
+          ],
+          desc: "Kantor BPBD & Satpol PP tepat di sebelah timur sekolah. Mitra strategis untuk pelatihan tanggap bencana.",
+          actions: [
+            { label: "Pelatihan Simulasi Bencana (Kas -Rp 3 jt)", schoolCost: 3000000, safety: 12, rep: 3, reply: "Pak Hendro: 'Bagus {SAPA}! Sekolah dengan 3 lantai wajib rutin simulasi evakuasi bersama tim kami.'" },
+            { label: "Silaturahmi Keamanan Lingkungan", schoolCost: 0, safety: 3, reply: "Pak Hendro: 'Kami selalu memantau Jl. Kisarino Mangunpranoto agar aman bagi pelajar, {SAPA}.'" }
+          ]
+        },
+        {
+          id: "terminal", name: "Terminal Sisemut Ungaran", x: 35, y: 69, img: "assets/loc_terminal.jpg",
+          locals: [
+            { name: "Pak Karman", role: "Mandor Terminal Sisemut", avatar: "assets/ava_karman.jpg", quote: "Pagi {SAPA}, bus dan angkot pagi ini lancar. Anak-anak SMK Pradita tertib turun di depan." }
+          ],
+          desc: "Terminal bus dan angkot utama di Ungaran. Jalur utama berangkat dan pulang siswa SMK Pradita Nusantara.",
+          actions: [
+            { label: "Koordinasi Ketertiban Siswa di Terminal (-Rp 500 rb)", schoolCost: 500000, disc: 4, rep: 2, reply: "Pak Karman: 'Aman {SAPA}, kami ikut mengawasi anak-anak agar tidak berkerumun sepulang sekolah.'" },
+            { label: "Sapa Sopir & Warga Terminal", schoolCost: 0, rep: 2, reply: "Pak Karman: 'Warga sekitar terminal senang dengan keramahan {SAPA}.'" }
+          ]
+        }
+      ];
+
+      const INNER_LOCATIONS = [
+        {
+          id: "gerbang", name: "Parkir Tamu, Gerbang & Pos Satpam", x: 52, y: 18, img: "assets/loc_gerbang.jpg",
+          npc: "Pak Slamet & Mas Eko (Satpam)", npcAvatar: "assets/ava_slamet.jpg",
+          floors: ["Gerbang utama Jl. Kisarino Mangunpranoto No.5, Pos Satpam, dan area Parkir Tamu."],
+          extra: "Mengatur tamu dinas, orang tua siswa, serta pemeriksaan keterlambatan siswa di pagi hari."
+        },
+        {
+          id: "perpus", name: "Perpustakaan Sekolah", x: 24, y: 20, img: "assets/loc_perpus.jpg",
+          npc: "Bu Ratna, S.I.Pust.", npcAvatar: "assets/ava_ratna.jpg",
+          floors: ["Koleksi buku paket kejuruan TKJ, DKV, TSM, Tata Busana, serta ruang baca tenang."],
+          extra: "Mendukung indikator Mutu Akademik siswa."
+        },
+        {
+          id: "bengkel_tsm", name: "Bengkel TSM & Kantin Nek Wah", x: 71, y: 22, img: "assets/loc_bengkel_tsm.jpg",
+          npc: "Nek Wah (Kantin) & Pak Bambang (TSM)", npcAvatar: "assets/ava_nekwah.jpg",
+          floors: ["Area praktik sepeda motor Teknik Sepeda Motor (TSM) dan Kantin Nek Wah tepat di dekatnya."],
+          canteen: {
+            owner: "Nek Wah", avatar: "assets/ava_nekwah.jpg",
+            quote: "Monggo mampir {SAPA}, dagangan Nek Wah hari ini lengkap! Mau bayar tunai atau Kas Bon dulu?",
+            items: [
+              { name: "Nasi Rames Komplit + Es Teh", price: 12000 },
+              { name: "Mie Goreng Jawa Spesial", price: 11000 },
+              { name: "Batagor Bandung Bumbu Kacang", price: 8000 },
+              { name: "Gorengan Bakwan & Tempe Hangat", price: 5000 },
+              { name: "Kopi Hitam / Susu Hangat", price: 5000 },
+              { name: "Es Teh Manis Jumbo", price: 4000 }
+            ]
+          }
+        },
+        {
+          id: "gedung_a", name: "Gedung A (3 Lantai, Tanpa Balkon)", x: 45, y: 33, img: "assets/loc_gedung_a.jpg",
+          npc: "Ibu Sri (TU) & Para Wakasek", npcAvatar: "assets/ava_sri.jpg",
+          floors: [
+            "Lantai 1: Ruang Kepsek, Wakasek, Keuangan, Tata Usaha, Ruang Tamu, Ruang Rapat, WC Guru, Musholla Guru, Ruang Server.",
+            "Lantai 2: Ruang BK & UKS, 6 Ruang Kelas.",
+            "Lantai 3: 7 Ruang Kelas."
+          ],
+          extra: "Pusat administrasi utama SMK Pradita Nusantara."
+        },
+        {
+          id: "ruang_guru", name: "Ruang Guru", x: 31, y: 45, img: "assets/loc_ruang_guru.jpg",
+          npc: "Dewan Guru SMK Pradita", npcAvatar: "assets/ava_suryanto.jpg",
+          floors: ["Ruang kerja, istirahat, dan koordinasi harian seluruh guru mata pelajaran & kejuruan."],
+          extra: "Kesejahteraan guru sangat memengaruhi semangat mengajar."
+        },
+        {
+          id: "musholla", name: "Musholla Sekolah", x: 22, y: 58, img: "assets/loc_musholla.jpg",
+          npc: "Ustadz Ridwan, S.Ag.", npcAvatar: "assets/ava_ridwan.jpg",
+          floors: ["Tempat ibadah berjamaah siswa dan warga sekolah."],
+          extra: "Aktif digunakan untuk sholat Dzuhur berjamaah dan kegiatan Rohis."
+        },
+        {
+          id: "lapangan", name: "Lapangan Utama", x: 51, y: 54, img: "assets/loc_lapangan.jpg",
+          npc: "Ibu Hartini & Pembina OSIS", npcAvatar: "assets/ava_hartini.jpg",
+          floors: ["Lapangan upacara bendera, basket, futsal, dan kegiatan olahraga siswa."],
+          extra: "Menjadi pusat kegiatan Hardiknas, HUT RI, dan ekstrakurikuler."
+        },
+        {
+          id: "gedung_b", name: "Gedung B (3 Lantai + Aula Sliding Door)", x: 69, y: 54, img: "assets/loc_gedung_b.jpg",
+          npc: "Mbak Nadia & Kepala Lab", npcAvatar: "assets/ava_nadia.jpg",
+          floors: [
+            "Lantai 1: 2 Lab TSM, 2 Lab TB (Tata Busana), 1 Unit Produksi Siswa DKV.",
+            "Lantai 2: 1 Lab DKV, 1 Studio DKV, 2 Lab TKJ, 1 Unit Produksi Siswa TKJ.",
+            "Lantai 3: 1 Lab TKJ, 4 Ruang Kelas Reguler dengan sekat pintu besi sliding door (dapat dibuka menjadi Aula besar!)."
+          ],
+          hasSlidingDoor: true
+        },
+        {
+          id: "kantin_b", name: "Kantin Belakang Gedung B & Toilet Siswa", x: 82, y: 58, img: "assets/loc_kantin_b.jpg",
+          npc: "Bu Wati & Mak Sari", npcAvatar: "assets/ava_buwati.jpg",
+          floors: ["Kantin milik Bu Wati dan Mak Sari di belakang Gedung B, berdampingan dengan blok Toilet Siswa (dirawat Mas Agus & Mbak Yanti CS)."],
+          canteen: {
+            owner: "Bu Wati & Mak Sari", avatar: "assets/ava_buwati.jpg", avatar2: "assets/ava_maksari.jpg",
+            quote: "Mari {SAPA}, dagangan Bu Wati & Mak Sari komplit hari ini! Boleh bayar tunai atau Kas Bon.",
+            items: [
+              { name: "Soto Ayam Ungaran (Bu Wati)", price: 14000 },
+              { name: "Nasi Pecel + Telur (Mak Sari)", price: 13000 },
+              { name: "Nasi Ayam Geprek Sambal Bawang", price: 15000 },
+              { name: "Bakso Sapi Kuah Hangat", price: 14000 },
+              { name: "Es Jeruk Segar", price: 5000 },
+              { name: "Es Campur Ceria", price: 8000 }
+            ]
+          }
+        },
+        {
+          id: "gedung_c", name: "Gedung C (3 Lantai)", x: 39, y: 70, img: "assets/loc_gedung_c.jpg",
+          npc: "Ibu Dewi (LSP & UP TB)", npcAvatar: "assets/ava_dewi.jpg",
+          floors: [
+            "Lantai 1: Ruang LSP (Lembaga Sertifikasi Profesi), 1 Ruang Unit Produksi Siswa TB.",
+            "Lantai 2: 2 Ruang Kelas Reguler.",
+            "Lantai 3: 1 Ruang Kelas Reguler, 1 Ruang Kelas dalam Konstruksi."
+          ],
+          hasConstruction: true
+        },
+        {
+          id: "parkir_belakang", name: "Lahan Parkir Belakang", x: 32, y: 86, img: "assets/loc_parkir_belakang.jpg",
+          npc: "Mas Eko (Satpam)", npcAvatar: "assets/ava_eko.jpg",
+          floors: ["Lahan parkir luas untuk kendaraan siswa dan akses menuju Jl. KH Hasyim Asyari."],
+          extra: "Menampung ratusan motor siswa kelas X, XI, dan XII."
+        }
+      ];
+
+      /* 14 Tokoh Internal Sekolah (Guru, Wakasek, Tendik, Pustakawan, Satpam, CS) */
+      const INITIAL_STAFF = [
+        { id: "st_1", name: "Drs. Suryanto", role: "Wakasek Kurikulum", dept: "Manajemen", avatar: "assets/ava_suryanto.jpg", salary: 4100000, loyalty: 78, skill: 84, advice: "Jadwal UKT tiap 2 bulan perlu disinkronkan dengan Lab Gedung B agar alat tidak rebutan, {SAPA}." },
+        { id: "st_2", name: "Ibu Hartini, S.Pd.", role: "Wakasek Kesiswaan", dept: "Manajemen", avatar: "assets/ava_hartini.jpg", salary: 3950000, loyalty: 80, skill: 82, advice: "Kita perlu patroli ringan di sekitar warung mie ayam & Terminal Sisemut saat jam pulang, {SAPA}." },
+        { id: "st_3", name: "Pak Bambang, S.T.", role: "Ka. Lab TSM", dept: "TSM", avatar: "assets/ava_bambang.jpg", salary: 3200000, loyalty: 75, skill: 85, advice: "Bengkel TSM di dekat kantin Nek Wah ramai terus, {SAPA}. Peralatan kunci pas butuh peremajaan." },
+        { id: "st_4", name: "Mbak Nadia, S.Kom.", role: "Guru & Ka. Lab TKJ", dept: "TKJ", avatar: "assets/ava_nadia.jpg", salary: 3150000, loyalty: 82, skill: 88, advice: "Unit Produksi TKJ di Gedung B Lt.2 siap menerima jasa servis laptop warga Ungaran, {SAPA}!" },
+        { id: "st_5", name: "Mas Raka, S.Ds.", role: "Guru Studio DKV", dept: "DKV", avatar: "assets/ava_raka.jpg", salary: 2900000, loyalty: 76, skill: 86, advice: "Unit Produksi DKV bisa mencetak banner dan desain kemasan UMKM sekitar, {SAPA}." },
+        { id: "st_6", name: "Ibu Dewi, S.Pd.", role: "Guru Tata Busana & LSP", dept: "TB", avatar: "assets/ava_dewi.jpg", salary: 3000000, loyalty: 81, skill: 84, advice: "Ruang LSP dan UP Tata Busana di Gedung C Lt.1 sudah siap produksi seragam baru, {SAPA}." },
+        { id: "st_7", name: "Ustadz Ridwan, S.Ag.", role: "Guru PAI & Pembina Rohis", dept: "Umum", avatar: "assets/ava_ridwan.jpg", salary: 2750000, loyalty: 85, skill: 83, advice: "Kegiatan sholat berjamaah di Musholla sekolah berjalan tertib setiap hari, {SAPA}." },
+        { id: "st_8", name: "Pak Teguh, S.Pd.", role: "Guru BK & Koordinator UKS", dept: "BK & UKS", avatar: "assets/ava_teguh.jpg", salary: 2800000, loyalty: 79, skill: 82, advice: "Ruang BK & UKS di Gedung A Lt.2 siap melayani konseling karier dan kesehatan siswa, {SAPA}." },
+        { id: "st_9", name: "Bu Ratna, S.I.Pust.", role: "Pustakawan Sekolah", dept: "Perpustakaan", avatar: "assets/ava_ratna.jpg", salary: 2500000, loyalty: 83, skill: 81, advice: "Minat baca siswa di perpustakaan meningkat bulan ini, {SAPA}." },
+        { id: "st_10", name: "Ibu Sri Wahyuni", role: "Kepala Tata Usaha & Keuangan", dept: "Tata Usaha & Keuangan", avatar: "assets/ava_sri.jpg", salary: 2950000, loyalty: 85, skill: 87, advice: "SPP 624 siswa rutin ditagih setiap bulan, dan Dana BOS cair setiap 6 bulan sekali, {SAPA}." },
+        { id: "st_11", name: "Pak Slamet", role: "Koordinator Satpam", dept: "Keamanan & Sarpras", avatar: "assets/ava_slamet.jpg", salary: 2250000, loyalty: 88, skill: 79, advice: "Pos satpam di samping parkir tamu aman terkendali, {SAPA}." },
+        { id: "st_12", name: "Mas Eko", role: "Satpam Gerbang & Parkir Belakang", dept: "Keamanan & Sarpras", avatar: "assets/ava_eko.jpg", salary: 2150000, loyalty: 84, skill: 78, advice: "Parkiran motor belakang di dekat Jl. KH Hasyim Asyari tertata rapi, {SAPA}." },
+        { id: "st_13", name: "Mas Agus", role: "Cleaning Service (CS) Kampus", dept: "Keamanan & Sarpras", avatar: "assets/ava_agus_cs.jpg", salary: 2050000, loyalty: 86, skill: 80, advice: "Lapangan utama dan selasar Gedung B sudah saya sapu bersih pagi ini, {SAPA}." },
+        { id: "st_14", name: "Mbak Yanti", role: "Cleaning Service (CS) Gedung", dept: "Keamanan & Sarpras", avatar: "assets/ava_yanti_cs.jpg", salary: 2050000, loyalty: 87, skill: 80, advice: "Ruang Kepsek, WC guru, dan toilet siswa belakang Gedung B sudah wangi dan bersih, {SAPA}." },
+        { id: "st_15", name: "Pak Hendra Wijaya, S.I.Kom.", role: "Wakasek Humas", dept: "Manajemen", avatar: "assets/ava_humas.jpg", salary: 3900000, loyalty: 79, skill: 85, advice: "Kemitraan DUDI dengan bengkel dan studio di Ungaran-Semarang siap diperluas, {SAPA}." },
+        { id: "st_16", name: "Ibu Ratih Kusuma, M.Pd.", role: "Wakasek Penjamin Mutu", dept: "Manajemen", avatar: "assets/ava_mutu.jpg", salary: 4000000, loyalty: 82, skill: 87, advice: "Audit mutu internal tiap semester penting agar akreditasi sekolah tetap unggul, {SAPA}." },
+        { id: "st_17", name: "Pak Wahyu Santoso, S.T.", role: "Wakasek Sarpras", dept: "Keamanan & Sarpras", avatar: "assets/ava_sarpras.jpg", salary: 3850000, loyalty: 80, skill: 84, advice: "Upgrade Lab TKJ, TSM, DKV, dan TB di Gedung B-C akan mendongkrak kualitas praktik, {SAPA}." },
+        { id: "st_18", name: "Ibu Maya Puspita, S.Psi.", role: "Wakasek Ketenagakerjaan", dept: "Manajemen", avatar: "assets/ava_ketenagakerjaan.jpg", salary: 3900000, loyalty: 81, skill: 85, advice: "Bursa Kerja Khusus (BKK) siap menyalurkan lulusan ke kawasan industri Ungaran-Bawen, {SAPA}." },
+        { id: "st_19", name: "Mbak Dina Rahmawati, S.E.", role: "Sekretaris Kepala Sekolah", dept: "Tata Usaha & Keuangan", avatar: "assets/ava_sekretaris.jpg", salary: 2850000, loyalty: 86, skill: 85, advice: "Agenda rapat, surat masuk resmi, dan jadwal disposisi sudah saya susun rapi di meja {SAPA}." },
+        { id: "st_20", name: "Mas Feri Kurniawan, S.Ak.", role: "Staff Keuangan", dept: "Tata Usaha & Keuangan", avatar: "assets/ava_keuangan.jpg", salary: 2800000, loyalty: 84, skill: 86, advice: "Pembukuan SPP, kas koperasi, dan realisasi proposal kegiatan selalu saya pantau harian, {SAPA}." }
+      ];
+
+      const RECRUIT_POOL = [
+        { id: "rec_1", name: "Pak Dimas, S.Kom.", role: "Guru Produktif TKJ", dept: "TKJ", avatar: "assets/ava_raka.jpg", salary: 2650000, skill: 86 },
+        { id: "rec_2", name: "Ibu Clara, S.Sn.", role: "Guru Desain Grafis DKV", dept: "DKV", avatar: "assets/ava_nadia.jpg", salary: 2600000, skill: 84 },
+        { id: "rec_3", name: "Mas Fajar, S.T.", role: "Instruktur Bengkel TSM", dept: "TSM", avatar: "assets/ava_bambang.jpg", salary: 2600000, skill: 85 },
+        { id: "rec_4", name: "Ibu Laila, S.Pd.", role: "Guru Bahasa Inggris", dept: "Umum", avatar: "assets/ava_dewi.jpg", salary: 2500000, skill: 81 },
+        { id: "rec_5", name: "Mas Bagas", role: "Teknisi Server & Tendik IT", dept: "Tata Usaha & Keuangan", avatar: "assets/ava_eko.jpg", salary: 2300000, skill: 84 }
+      ];
+
+      const PROMOTION_OPTIONS = [
+        { title: "Wakasek Kurikulum", dept: "Manajemen", raise: 750000 },
+        { title: "Wakasek Kesiswaan", dept: "Manajemen", raise: 750000 },
+        { title: "Wakasek Sarpras", dept: "Keamanan & Sarpras", raise: 700000 },
+        { title: "Wakasek Humas", dept: "Manajemen", raise: 700000 },
+        { title: "Wakasek Penjamin Mutu", dept: "Manajemen", raise: 750000 },
+        { title: "Wakasek Ketenagakerjaan", dept: "Manajemen", raise: 700000 },
+        { title: "Sekretaris Kepala Sekolah", dept: "Tata Usaha & Keuangan", raise: 450000 },
+        { title: "Staff Keuangan", dept: "Tata Usaha & Keuangan", raise: 400000 },
+        { title: "Kepala Program Keahlian", dept: null, raise: 500000 },
+        { title: "Kepala Lab / Bengkel", dept: null, raise: 400000 },
+        { title: "Koordinator LSP", dept: "TB", raise: 450000 },
+        { title: "Koordinator Layanan & Kebersihan", dept: "Keamanan & Sarpras", raise: 300000 },
+        { title: "Guru Pembina Senior", dept: null, raise: 350000 }
+      ];
+
+      const MUTATION_DEPTS = [
+        "Manajemen", "TKJ", "DKV", "TSM", "TB", "Umum",
+        "BK & UKS", "Tata Usaha & Keuangan", "Perpustakaan", "Keamanan & Sarpras"
+      ];
+
+      const POLICY_CATALOG = [
+        {
+          id: "pol_aula", title: "Buka Sekat Sliding Door Gedung B Lt.3", cost: 400000,
+          desc: "Membuka pintu besi lipat di 4 ruang kelas Lt.3 Gedung B menjadi Aula serbaguna untuk rapat & acara siswa.",
+          effects: { mood: 5, rep: 3, academic: -1 },
+          npcReply: "Ibu Hartini: 'Anak-anak senang punya aula luas untuk latihan Paskibra dan seminar, {SAPA}!'"
+        },
+        {
+          id: "pol_disiplin", title: "Razia Kedisiplinan Gerbang & Parkir Belakang", cost: 600000,
+          desc: "Memperketat pemeriksaan seragam, helm, dan keterlambatan siswa bersama Pak Slamet & Mas Eko.",
+          effects: { discipline: 6, mood: -2, rep: 3 },
+          npcReply: "Pak Slamet: 'Siswa jadi lebih rapi saat masuk gerbang Jl. Kisarino Mangunpranoto, {SAPA}.'"
+        },
+        {
+          id: "pol_up", title: "Genjot Unit Produksi Siswa (TKJ, DKV, TB)", cost: 3000000,
+          desc: "Memberi modal promosi ke Unit Produksi DKV, TKJ, dan Tata Busana untuk menarik order masyarakat.",
+          effects: { coopBonus: 3500000, academic: 3, rep: 4 },
+          npcReply: "Mas Raka: 'Pesanan desain dan servis langsung naik minggu ini, {SAPA}!'"
+        },
+        {
+          id: "pol_kesehatan", title: "Pekan Bersih Kantin & Toilet Siswa", cost: 1500000,
+          desc: "Sterilisasi kantin Nek Wah, Bu Wati, Mak Sari, dan perbaikan sanitasi toilet bersama Mas Agus & Mbak Yanti.",
+          effects: { mood: 5, facility: 4, rep: 2 },
+          npcReply: "Nek Wah: 'Dapur kantin makin kinclong, anak-anak betah jajan di dalam sekolah, {SAPA}.'"
+        },
+        {
+          id: "pol_bina_bpbd", title: "Siaga Bencana Bersama BPBD Kab. Semarang", cost: 2000000,
+          desc: "Memasang jalur evakuasi di Gedung A, B, dan C serta simulasi bersama BPBD.",
+          effects: { safety: 8, facility: 3, rep: 3 },
+          npcReply: "Pak Hendro (BPBD): 'SMK Pradita Nusantara layak jadi sekolah percontohan tanggap bencana, {SAPA}!'"
+        },
+        {
+          id: "pol_gedung_c", title: "Lanjutkan Konstruksi Kelas Gedung C Lt.3", cost: 25000000,
+          desc: "Mengalokasikan dana pembangunan untuk menyelesaikan 1 ruang kelas yang masih dalam konstruksi.",
+          effects: { facility: 10, academic: 4, rep: 4, finishConstruction: true },
+          npcReply: "Ibu Sri (TU): 'Tukang sudah mulai bekerja di Lt.3 Gedung C, fasilitas sekolah makin lengkap, {SAPA}!'"
+        }
+      ];
+
+      const BIG_EVENTS = [
+        {
+          title: "Kebocoran Atap Ruang Server Gedung A Lt.1",
+          desc: "Hujan deras mengguyur Ungaran semalam. Atap dekat Ruang Server Gedung A Lt.1 merembes dan mengancam jaringan sekolah.",
+          choices: [
+            { label: "Perbaiki Total Sekarang (-Rp 6 jt)", cost: 6000000, effects: { facility: 5, academic: 2 }, note: "Jaringan aman dan ruang server terlindungi." },
+            { label: "Tambal Sementara (-Rp 1,5 jt)", cost: 1500000, effects: { facility: -3, mood: -2 }, note: "Bocor berhenti sementara, tapi staf khawatir." }
+          ]
+        },
+        {
+          title: "Kericuhan Kecil Pelajar di Terminal Sisemut",
+          desc: "Beberapa siswa sempat bersitegang dengan pelajar sekolah lain di dekat Terminal Sisemut sepulang sekolah.",
+          choices: [
+            { label: "Turun Langsung & Mediasi (-Rp 1 jt)", cost: 1000000, effects: { discipline: 4, rep: 3 }, note: "Pak Karman memuji gerak cepat {SAPA}." },
+            { label: "Serahkan ke BK & Skorsing", cost: 0, effects: { discipline: 2, mood: -3 }, note: "Masalah mereda namun suasana kelas agak tegang." }
+          ]
+        },
+        {
+          title: "Audit Mendadak Dana BOS & Administrasi",
+          desc: "Tim pemeriksa dari Dinas Pendidikan Kabupaten Semarang datang memeriksa pembukuan di Ruang Keuangan Gedung A.",
+          choices: [
+            { label: "Siapkan Berkas Transparan (-Rp 1,2 jt)", cost: 1200000, effects: { rep: 6, academic: 2 }, note: "Laporan keuangan dinilai sangat rapi dan akuntabel!" },
+            { label: "Minta Staf Lembur Mendadak", cost: 500000, effects: { teacherMood: -5, rep: 1 }, note: "Lolos audit, tapi guru dan TU kelelahan." }
+          ]
+        },
+        {
+          title: "Keluhan Bau Asap Bengkel TSM ke Kantin Nek Wah",
+          desc: "Saat praktik motor 2-tak padat, asap bengkel TSM sedikit mengganggu kenyamanan di kantin Nek Wah.",
+          choices: [
+            { label: "Pasang Exhaust Fan Bengkel (-Rp 4,5 jt)", cost: 4500000, effects: { facility: 6, mood: 4 }, note: "Sirkulasi udara bengkel dan kantin kembali segar!" },
+            { label: "Atur Ulang Jam Praktik", cost: 0, effects: { academic: -2, mood: 2 }, note: "Masalah reda tapi jam praktik TSM berkurang." }
+          ]
+        }
+      ];
+
+      const RANDOM_ACTIVITIES = [
+        { title: "Kunjungan Tamu Industri Otomotif", desc: "Perwakilan bengkel resmi datang meninjau Lab TSM di Gedung B Lt.1.", effects: { rep: 3, academic: 2 } },
+        { title: "Siswa DKV Menang Lomba Poster", desc: "Tim Studio DKV meraih juara tingkat Kabupaten Semarang!", effects: { rep: 5, mood: 4 } },
+        { title: "Gotong Royong Jumat Bersih", desc: "Seluruh siswa membersihkan lapangan, musholla, dan taman depan Gedung A bersama Mas Agus & Mbak Yanti.", effects: { facility: 3, discipline: 2 } },
+        { title: "Pesanan Seragam di UP Tata Busana", desc: "Unit Produksi TB di Gedung C Lt.1 mendapat order jahitan komunitas.", effects: { schoolCash: 3200000, rep: 2 } }
+      ];
+
+      const LAB_TEMPLATES = [
+        { id: "lab_tsm", name: "2 Lab & Bengkel TSM", loc: "Gedung B Lt.1 & Bengkel TSM", level: 1, maxLevel: 3, baseCost: 12000000, desc: "Alat diagnostik injeksi, lift motor hidrolik, dan perlengkapan tune-up." },
+        { id: "lab_tkj", name: "3 Lab & UP TKJ", loc: "Gedung B Lt.2–3", level: 1, maxLevel: 3, baseCost: 14000000, desc: "Router Mikrotik/Cisco, fusion splicer fiber optik, dan workstation server." },
+        { id: "lab_dkv", name: "Lab, Studio & UP DKV", loc: "Gedung B Lt.1–2", level: 1, maxLevel: 3, baseCost: 13000000, desc: "Drawing display tablet, studio lighting fotografi, dan mesin cetak banner." },
+        { id: "lab_tb", name: "2 Lab, UP TB & Ruang LSP", loc: "Gedung B Lt.1 & Gedung C Lt.1", level: 1, maxLevel: 3, baseCost: 11000000, desc: "Mesin jahit high-speed industri, mesin bordir komputer, dan alat uji LSP." },
+        { id: "lab_server", name: "Ruang Server & Jaringan Pusat", loc: "Gedung A Lt.1", level: 1, maxLevel: 3, baseCost: 10000000, desc: "Server CBT/UKT lokal, UPS cadangan daya, dan firewall sekolah." }
+      ];
+
+      const PROPOSAL_EVENTS = [
+        {
+          id: "prop_tsm", proposer: "Pak Bambang (Ka. Lab TSM)", category: "Proposal Guru/Staf",
+          title: "Pengadaan Scanner Injeksi & Kunci Torsi Bengkel TSM",
+          desc: "Pak Bambang mengajukan pembelian 3 unit scanner motor injeksi untuk persiapan UKT jurusan TSM.",
+          cost: 6500000, effects: { academic: 4, facility: 5, mood: 3 },
+          acceptMsg: "Alat praktik TSM tiba di bengkel! Siswa makin mahir bongkar pasang mesin injeksi."
+        },
+        {
+          id: "prop_tkj", proposer: "Mbak Nadia (Ka. Lab TKJ)", category: "Proposal Guru/Staf",
+          title: "Pembelian Router Mikrotik & Kabel Fiber Optik",
+          desc: "Mbak Nadia mengusulkan peremajaan perangkat jaringan untuk simulasi jaringan Fiber-to-the-Home.",
+          cost: 7000000, effects: { academic: 5, facility: 4, rep: 2 },
+          acceptMsg: "Lab TKJ Gedung B Lt.2 kini siap menggelar praktik Fiber Optik standar industri!"
+        },
+        {
+          id: "prop_osis", proposer: "Pengurus OSIS SMK Pradita Nusantara", category: "Proposal Organisasi Siswa",
+          title: "Pentas Seni & Pameran Karya Siswa (Pradita Expo)",
+          desc: "OSIS mengajukan proposal kegiatan bazar Unit Produksi dan pentas seni di lapangan sekolah.",
+          cost: 4200000, effects: { rep: 5, mood: 4, discipline: 2 },
+          acceptMsg: "Pradita Expo meriah dihadiri warga sekitar Jl. Kisarino Mangunpranoto!"
+        },
+        {
+          id: "prop_paskibra", proposer: "Pembina & Anggota Paskibra", category: "Proposal Organisasi Siswa",
+          title: "Pengadaan Seragam Lomba & Perlengkapan PBB",
+          desc: "Tim Paskibra meminta dukungan dana untuk mengikuti Lomba Keterampilan Baris-Berbaris Kab. Semarang.",
+          cost: 2800000, effects: { discipline: 5, rep: 4 },
+          acceptMsg: "Tim Paskibra tampil gagah dan membawa pulang piala kehormatan untuk sekolah!"
+        },
+        {
+          id: "prop_jurnal", proposer: "Jurnalistik & DKV Club", category: "Proposal Organisasi Siswa",
+          title: "Pembelian Kamera Mirrorless & Mic Liputan",
+          desc: "Ekskul Jurnalistik & DKV Club ingin membuat majalah dinding digital dan liputan profil jurusan.",
+          cost: 5500000, effects: { rep: 5, academic: 3, mood: 3 },
+          acceptMsg: "Konten dokumentasi kegiatan sekolah dan promosi PPDB kini tampil jauh lebih profesional!"
+        },
+        {
+          id: "prop_sarpras", proposer: "Pak Wahyu (Wakasek Sarpras)", category: "Proposal Guru/Staf",
+          title: "Pemasangan CCTV Koridor & Lampu Taman Kampus",
+          desc: "Pak Wahyu dan Pak Slamet mengusulkan penambahan titik CCTV di area parkir belakang dan Gedung C.",
+          cost: 4500000, effects: { safety: 6, facility: 3, discipline: 3 },
+          acceptMsg: "Area parkir belakang dan koridor gedung kini terpantau kamera keamanan 24 jam."
+        }
+      ];
+
+      const PPL_CANDIDATES = [
+        { id: "ppl_1", name: "Rizky Pratama", campus: "UNNES Semarang", prodi: "Pend. Teknik Otomotif", room: "Bengkel & Lab TSM", mentor: "Pak Bambang, S.T.", honorGiven: 0 },
+        { id: "ppl_2", name: "Aulia Rahma", campus: "UPGRIS Semarang", prodi: "Pend. Teknologi Informasi", room: "Lab TKJ (Gedung B Lt.2)", mentor: "Mbak Nadia, S.Kom.", honorGiven: 0 },
+        { id: "ppl_3", name: "Bagas Adi Nugroho", campus: "UNDIP Semarang", prodi: "Desain Komunikasi Visual", room: "Studio DKV (Gedung B Lt.2)", mentor: "Mas Raka, S.Ds.", honorGiven: 0 },
+        { id: "ppl_4", name: "Siti Nurhaliza", campus: "UNNES Semarang", prodi: "Pend. Tata Busana", room: "Lab TB (Gedung B Lt.1)", mentor: "Ibu Dewi, S.Pd.", honorGiven: 0 },
+        { id: "ppl_5", name: "Fajar Hidayat", campus: "UIN Walisongo", prodi: "Bimbingan & Konseling", room: "Ruang BK & UKS (Gedung A Lt.2)", mentor: "Pak Teguh, S.Pd.", honorGiven: 0 }
+      ];
+
+      const PPL_ROOMS = [
+        "Ruang Rapat (Gedung A Lt.1)",
+        "Ruang Guru",
+        "Perpustakaan",
+        "Ruang Kelas Kosong (Gedung C Lt.2)",
+        "Bengkel & Lab TSM",
+        "Lab TKJ (Gedung B Lt.2)",
+        "Studio DKV (Gedung B Lt.2)",
+        "Lab TB (Gedung B Lt.1)",
+        "Ruang BK & UKS (Gedung A Lt.2)",
+        "Ruang TU & Keuangan (Gedung A Lt.1)"
+      ];
+
+      const INCOMING_LETTERS = [
+        {
+          id: "let_1", from: "Dinas Pendidikan Kab. Semarang", subject: "Undangan Sosialisasi Kurikulum SMK Pusat Keunggulan",
+          body: "Yth. {SAPA} SMK Pradita Nusantara. Mohon menugaskan perwakilan manajemen untuk menghadiri rapat teknis di Ungaran.",
+          read: false, handled: false
+        },
+        {
+          id: "let_2", from: "BPBD Kabupaten Semarang", subject: "Permohonan Jadwal Simulasi Evakuasi Gempa",
+          body: "Yth. {SAPA}. Mengingat letak kantor kami bersebelahan di Jl. Kisarino Mangunpranoto, kami siap melatih siswa dan guru di Gedung A, B, C.",
+          read: false, handled: false
+        },
+        {
+          id: "let_3", from: "Asosiasi Bengkel & Industri Jawa Tengah", subject: "Penawaran Magang PKL Siswa TSM & TKJ",
+          body: "Yth. {SAPA}. Kami membuka kuota 40 siswa magang untuk jurusan Teknik Sepeda Motor dan Teknik Komputer Jaringan.",
+          read: false, handled: false
+        }
+      ];
+
+      /* ========================
+         STATE & GENDER CALL HELPER
+      ======================== */
+      const SAVE_PREFIX = "smk_pradita_slot_";
+      let setupData = {
+        name: "Budi Santoso, S.Pd., M.Pd.",
+        gender: "L",
+        avatarImg: "assets/ava_kepsek_l1.jpg",
+        difficulty: "normal"
+      };
+
+      let game = null;
+      let activeTab = "peta";
+      let mapMode = "inner";
+      let activeWaGroup = "kab";
+      let settingsState = { bgm: true, sfx: true, fontScale: 1 };
+
+      function sapa() {
+        if (game && game.kepsek) return game.kepsek.gender === "P" ? "Bu Kepsek" : "Pak Kepsek";
+        return setupData.gender === "P" ? "Bu Kepsek" : "Pak Kepsek";
+      }
+
+      function t(str) {
+        return String(str || "").replace(/\{SAPA\}/g, sapa());
+      }
+
+      function ensureGameExtensions() {
+        if (!game) return;
+        if (!game.labs) game.labs = JSON.parse(JSON.stringify(LAB_TEMPLATES));
+        if (typeof game.pplActive !== "boolean") game.pplActive = false;
+        if (typeof game.pplDoneYear !== "number") game.pplDoneYear = 0;
+        if (!Array.isArray(game.pplStudents)) game.pplStudents = [];
+      }
+
+      /* ========================
+         CUSTOM WATERCOLOR SELECT PICKER
+      ======================== */
+      function openWcPicker({ title, options, selectedValue, onSelect }) {
+        AudioEngine.sfxClick();
+        const bd = document.getElementById("wc-picker-backdrop");
+        const titleEl = document.getElementById("wc-picker-title");
+        const listEl = document.getElementById("wc-picker-list");
+        titleEl.textContent = title || "Pilih Opsi";
+        listEl.innerHTML = options.map((opt, i) => {
+          const isSel = String(opt.value) === String(selectedValue);
+          return `<button type="button" class="wc-picker-opt ${isSel ? "selected" : ""}" data-pick-idx="${i}">
+            <span>${opt.label}</span>
+            ${isSel ? `<span style="color:var(--teal);">✓</span>` : ""}
+          </button>`;
+        }).join("");
+        bd.classList.remove("hidden");
+
+        document.getElementById("wc-picker-close").onclick = () => {
+          AudioEngine.sfxClick();
+          bd.classList.add("hidden");
+        };
+        bd.onclick = (e) => { if (e.target === bd) bd.classList.add("hidden"); };
+        listEl.querySelectorAll("[data-pick-idx]").forEach(btn => {
+          btn.onclick = () => {
+            const chosen = options[Number(btn.getAttribute("data-pick-idx"))];
+            AudioEngine.sfxClick();
+            bd.classList.add("hidden");
+            if (onSelect) onSelect(chosen);
+          };
+        });
+      }
+
+      function renderWcSelectBtn(id, options, selectedValue) {
+        const current = options.find(o => String(o.value) === String(selectedValue)) || options[0] || { value: "", label: "Pilih..." };
+        return `<button type="button" class="wc-select-btn" id="${id}" data-val="${String(current.value).replace(/"/g, "&quot;")}">
+          <span class="wc-select-label" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${current.label}</span>
+          <span style="flex-shrink:0; color:var(--ink-soft);">▾</span>
+        </button>`;
+      }
+
+      function bindWcSelect(id, options, title, onChange) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.onclick = () => {
+          openWcPicker({
+            title,
+            options,
+            selectedValue: el.getAttribute("data-val"),
+            onSelect: (chosen) => {
+              el.setAttribute("data-val", chosen.value);
+              const lbl = el.querySelector(".wc-select-label");
+              if (lbl) lbl.textContent = chosen.label;
+              if (onChange) onChange(chosen.value, chosen);
+            }
+          });
+        };
+      }
+
+      function getWeekOfMonth(day) {
+        return Math.ceil((day || 1) / 7);
+      }
+
+      function getTimeMarker() {
+        return `Minggu-${getWeekOfMonth(game.day)} ${MONTH_NAMES[game.month - 1]} ${game.year}`;
+      }
+
+      function formatRp(n) {
+        const val = Math.round(Number(n) || 0);
+        return "Rp " + val.toLocaleString("id-ID");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = t(msg);
+        el.classList.remove("hidden");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.add("hidden"), 2500);
+      }
+
+      function clampStat(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+
+      function createNewGame() {
+        const diff = DIFFICULTIES.find(d => d.id === setupData.difficulty) || DIFFICULTIES[3];
+        const totalStudents = 6 * 4 * 26; // 624 siswa
+        game = {
+          kepsek: { ...setupData },
+          difficulty: diff,
+          year: 2020,
+          month: 5, // 1 Mei 2020
+          day: 1,
+          weekCount: 1,
+          schoolCash: diff.schoolCash,
+          personalCash: diff.personalCash,
+          kasbon: 0,
+          kepsekSalary: 5800000,
+          studentsPerClass: 26,
+          classesPerMajor: 6,
+          totalStudents: totalStudents,
+          sppPerStudent: 225000,
+          coopBaseIncome: 6500000,
+          monthsSinceBos: 0,
+          monthsSinceUkt: 0,
+          bigEventsThisMonth: 0,
+          slidingDoorOpen: false,
+          gedungCFinished: false,
+          labs: JSON.parse(JSON.stringify(LAB_TEMPLATES)),
+          pplActive: false,
+          pplDoneYear: 0,
+          pplStudents: [],
+          stats: {
+            academic: 68,
+            discipline: 70,
+            teacherMood: 74,
+            facility: 66,
+            reputation: 65,
+            safety: 62
+          },
+          budgets: {
+            maintenance: 6000000,
+            utilities: 8500000,
+            labPractice: 12000000,
+            cleaningSecurity: 4000000
+          },
+          ekskulBudgets: [
+            { name: "OSIS", amount: 2000000 },
+            { name: "Pramuka", amount: 1500000 },
+            { name: "Paskibra", amount: 1500000 },
+            { name: "Futsal & Olahraga", amount: 1800000 },
+            { name: "PMR & UKS", amount: 1000000 },
+            { name: "Rohis", amount: 1000000 },
+            { name: "Jurnalistik & DKV Club", amount: 1200000 }
+          ],
+          staff: JSON.parse(JSON.stringify(INITIAL_STAFF)),
+          recruitPool: JSON.parse(JSON.stringify(RECRUIT_POOL)),
+          policyQueue: [],
+          letters: JSON.parse(JSON.stringify(INCOMING_LETTERS)),
+          waChats: {
+            kab: [
+              { sender: "Kepsek SMKN 1 Ungaran", text: "Selamat bergabung {SAPA} SMK Pradita Nusantara di grup MKKS Kab. Semarang!", me: false },
+              { sender: "Kepsek SMK Bina Karya", text: "Jangan lupa jadwal UKT 2 bulanan (Rp 50rb/siswa) dan sinkronisasi Dana BOS semester ini ya, {SAPA}.", me: false }
+            ],
+            jateng: [
+              { sender: "Ketua Forum SMK Jateng", text: "Salam vokasi {SAPA}! Tahun 2020 ini fokus kita pada penguatan Unit Produksi Siswa dan LSP.", me: false }
+            ],
+            staff: [
+              { sender: "Ibu Sri (TU)", text: "Selamat datang di Jl. Kisarino Mangunpranoto No.5, {SAPA}! Data 624 siswa sudah siap di Ruang TU.", me: false },
+              { sender: "Pak Slamet (Satpam)", text: "Gerbang depan dan parkiran tamu siap siaga, {SAPA}.", me: false }
+            ]
+          },
+          logs: ["Minggu-1 Mei 2020: Resmi menjabat sebagai Kepala SMK Pradita Nusantara Ungaran."]
+        };
+      }
+
+      /* ========================
+         4-SLOT SAVE & LOAD SYSTEM
+      ======================== */
+      function getSlotMeta(slotNum) {
+        try {
+          const raw = localStorage.getItem(SAVE_PREFIX + slotNum);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) { return null; }
+      }
+
+      function saveToSlot(slotNum) {
+        if (!game) return;
+        try {
+          const payload = {
+            savedAt: new Date().toLocaleString("id-ID"),
+            marker: getTimeMarker(),
+            kepsekName: game.kepsek.name,
+            schoolCash: game.schoolCash,
+            game,
+            settingsState
+          };
+          localStorage.setItem(SAVE_PREFIX + slotNum, JSON.stringify(payload));
+          AudioEngine.sfxSuccess();
+          showToast(`Tersimpan di Slot ${slotNum} (${payload.marker})!`);
+        } catch (e) {
+          showToast("Gagal menyimpan ke memori peramban.");
+        }
+      }
+
+      function loadFromSlot(slotNum) {
+        const data = getSlotMeta(slotNum);
+        if (!data || !data.game) {
+          AudioEngine.sfxAlert();
+          showToast(`Slot ${slotNum} masih kosong.`);
+          return false;
+        }
+        game = data.game;
+        ensureGameExtensions();
+        if (data.settingsState) settingsState = data.settingsState;
+        document.documentElement.style.setProperty("--font-scale", settingsState.fontScale || 1);
+        document.getElementById("setup-screen").classList.add("hidden");
+        document.getElementById("difficulty-screen").classList.add("hidden");
+        document.getElementById("game-screen").classList.remove("hidden");
+        AudioEngine.init();
+        AudioEngine.sfxSuccess();
+        closeModal();
+        renderActiveTab();
+        showToast(`Berhasil memuat Slot ${slotNum}: ${data.marker}`);
+        return true;
+      }
+
+      function openSaveLoadModal(allowSave = true) {
+        AudioEngine.sfxClick();
+        const slotsHtml = [1, 2, 3, 4].map(num => {
+          const meta = getSlotMeta(num);
+          return `
+            <div class="wc-card" style="margin-bottom:8px; background:${meta ? "#fffdf6" : "#f6f1e6"};">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong>Slot ${num}</strong> ${meta ? `<span class="badge green">${meta.marker}</span>` : `<span class="badge">Kosong</span>`}
+                  ${meta ? `<div style="font-size:0.86em; color:var(--ink-soft); margin-top:2px;">${meta.kepsekName} • Kas: ${formatRp(meta.schoolCash)}<br>Disimpan: ${meta.savedAt}</div>` : ""}
+                </div>
+                <div style="display:flex; gap:6px;">
+                  ${allowSave ? `<button class="wc-btn sm gold" data-save-slot="${num}">Simpan</button>` : ""}
+                  <button class="wc-btn sm teal" data-load-slot="${num}" ${!meta ? "disabled" : ""}>Muat</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 style="margin:0;">Save & Load Game (4 Slot)</h2>
+            <button class="wc-btn sm" id="btn-close-sl">✕</button>
+          </div>
+          ${slotsHtml}
+        `);
+
+        document.getElementById("btn-close-sl").onclick = closeModal;
+        document.querySelectorAll("[data-save-slot]").forEach(b => {
+          b.onclick = () => {
+            saveToSlot(Number(b.getAttribute("data-save-slot")));
+            openSaveLoadModal(allowSave);
+          };
+        });
+        document.querySelectorAll("[data-load-slot]").forEach(b => {
+          b.onclick = () => loadFromSlot(Number(b.getAttribute("data-load-slot")));
+        });
+      }
+
+      /* ========================
+         MODAL HELPER
+      ======================== */
+      function openModal(html) {
+        const mb = document.getElementById("modal-backdrop");
+        const mc = document.getElementById("modal-content");
+        mc.innerHTML = html;
+        mb.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("modal-backdrop").classList.add("hidden");
+      }
+
+      /* ========================
+         UI RENDERING
+      ======================== */
+      function updateHud() {
+        document.getElementById("hud-avatar-img").src = game.kepsek.avatarImg;
+        document.getElementById("hud-kepsek-name").textContent = `${game.kepsek.name} (${sapa()})`;
+        document.getElementById("hud-date-text").textContent = `${getTimeMarker()} • Tgl ${game.day} ${MONTH_NAMES[game.month - 1]}`;
+        document.getElementById("hud-school-cash").textContent = formatRp(game.schoolCash);
+        document.getElementById("hud-personal-cash").textContent = formatRp(game.personalCash);
+        document.getElementById("hud-kasbon").textContent = formatRp(game.kasbon);
+        const avg = Math.round((game.stats.academic + game.stats.discipline + game.stats.reputation) / 3);
+        document.getElementById("hud-students-rep").textContent = `${game.totalStudents} siswa • ${avg}%`;
+        document.getElementById("badge-queue").textContent = game.policyQueue.length;
+        const unread = game.letters.filter(l => !l.handled).length;
+        document.getElementById("badge-mail").textContent = unread;
+      }
+
+      function renderActiveTab() {
+        updateHud();
+        const panel = document.getElementById("tab-panel");
+        if (activeTab === "peta") renderPetaTab(panel);
+        else if (activeTab === "kebijakan") renderKebijakanTab(panel);
+        else if (activeTab === "anggaran") renderAnggaranTab(panel);
+        else if (activeTab === "guru") renderGuruTab(panel);
+        else if (activeTab === "surat") renderSuratTab(panel);
+        else if (activeTab === "wa") renderWaTab(panel);
+        else if (activeTab === "statistik") renderStatistikTab(panel);
+      }
+
+      /* ---- TAB 1: PETA ---- */
+      function renderPetaTab(panel) {
+        const list = mapMode === "inner" ? INNER_LOCATIONS : OUTER_LOCATIONS;
+        const mapImg = mapMode === "inner" ? "assets/map_inner.jpg" : "assets/map_outer.jpg";
+
+        const pinsHtml = list.map(loc => `
+          <button class="map-pin" style="left:${loc.x}%; top:${loc.y}%;" data-loc-id="${loc.id}">
+            <img class="pin-art" src="assets/pin_icon.jpg" alt="Pin" />
+            <span class="pin-label">${loc.name.split("(")[0].trim()}</span>
+          </button>
+        `).join("");
+
+        const quickListHtml = list.map(loc => `
+          <button class="wc-btn sm" data-loc-id="${loc.id}" style="justify-content:flex-start; text-align:left;">
+            <img class="wc-icon" src="assets/pin_icon.jpg" alt="" /> ${loc.name}
+          </button>
+        `).join("");
+
+        panel.innerHTML = `
+          <div class="wc-card" style="margin-bottom: 10px;">
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <button class="wc-btn ${mapMode === "inner" ? "primary" : ""}" id="btn-map-inner" style="flex:1;">Peta Dalam Sekolah</button>
+              <button class="wc-btn ${mapMode === "outer" ? "primary" : ""}" id="btn-map-outer" style="flex:1;">Peta Luar Sekolah</button>
+            </div>
+            <p style="margin:0 0 10px; color:var(--ink-soft); font-size:0.92em;">
+              Ketuk pin lokasi bergaya cat air di peta untuk mengunjungi tempat, berbincang dengan tokoh sekitar, atau belanja di kantin & minimarket.
+            </p>
+            <div class="map-container">
+              <img class="map-bg" src="${mapImg}" alt="Peta" />
+              ${pinsHtml}
+            </div>
+          </div>
+          <div class="wc-card">
+            <h3>Daftar Lokasi (${mapMode === "inner" ? "Lingkungan SMK" : "Sekitar Ungaran"})</h3>
+            <div class="grid-2">${quickListHtml}</div>
+          </div>
+        `;
+
+        panel.querySelector("#btn-map-inner").onclick = () => { AudioEngine.sfxClick(); mapMode = "inner"; renderActiveTab(); };
+        panel.querySelector("#btn-map-outer").onclick = () => { AudioEngine.sfxClick(); mapMode = "outer"; renderActiveTab(); };
+        panel.querySelectorAll("[data-loc-id]").forEach(btn => {
+          btn.onclick = () => {
+            AudioEngine.sfxClick();
+            openLocationModal(btn.getAttribute("data-loc-id"));
+          };
+        });
+      }
+
+      function openLocationModal(id) {
+        const loc = [...OUTER_LOCATIONS, ...INNER_LOCATIONS].find(l => l.id === id);
+        if (!loc) return;
+
+        let bodyHtml = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h2 style="margin:0;">${loc.name}</h2>
+            <button class="wc-btn sm" id="btn-close-loc">✕</button>
+          </div>
+        `;
+
+        if (loc.img) {
+          bodyHtml += `<img src="${loc.img}" alt="${loc.name}" style="width:100%; border-radius:14px; border:2px solid var(--border); margin-bottom:10px;" />`;
+        }
+
+        if (loc.locals && loc.locals.length) {
+          bodyHtml += `<div style="margin-bottom:10px;">
+            <strong>Tokoh di Lokasi Ini:</strong>
+            ${loc.locals.map(person => `
+              <div class="char-header" style="padding:9px 12px; margin-top:6px; margin-bottom:6px;">
+                <img class="ava-circle" src="${person.avatar}" alt="${person.name}" style="width:54px; height:54px;" />
+                <div>
+                  <strong>${person.name}</strong> <span class="badge gold">${person.role}</span>
+                  <div style="font-size:0.88em; color:var(--ink-soft); margin-top:2px;">"${t(person.quote)}"</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>`;
+        } else if (loc.npc) {
+          bodyHtml += `
+            <div class="char-header" style="padding:9px 12px;">
+              ${loc.npcAvatar ? `<img class="ava-circle" src="${loc.npcAvatar}" alt="${loc.npc}" style="width:54px; height:54px;" />` : ""}
+              <div>
+                <strong>${loc.npc}</strong>
+                ${loc.role ? `<div style="color:var(--ink-soft); font-size:0.88em;">${loc.role}</div>` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        if (loc.desc) {
+          bodyHtml += `<p style="margin:6px 0 10px;">${t(loc.desc)}</p>`;
+        }
+
+        if (loc.floors) {
+          bodyHtml += `<div class="wc-card" style="background:#fff; margin-bottom:10px;">
+            <strong>Denah & Ruangan:</strong>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              ${loc.floors.map(f => `<li>${f}</li>`).join("")}
+            </ul>
+            ${loc.extra ? `<p style="margin:8px 0 0; color:var(--ink-soft);">${loc.extra}</p>` : ""}
+          </div>`;
+        }
+
+        if (loc.hasSlidingDoor) {
+          bodyHtml += `<div class="wc-card" style="background:#fcf4e4; margin-bottom:10px;">
+            <strong>Status Sekat Sliding Door Lt.3:</strong> ${game.slidingDoorOpen ? "Terbuka (Mode Aula Besar)" : "Tertutup (4 Ruang Kelas Reguler)"}
+            <div style="margin-top:8px;">
+              <button class="wc-btn sm teal" id="btn-toggle-sliding">${game.slidingDoorOpen ? "Tutup Jadi 4 Kelas" : "Buka Jadi Aula"}</button>
+            </div>
+          </div>`;
+        }
+
+        if (loc.hasConstruction) {
+          bodyHtml += `<div class="wc-card" style="background:#eef5eb; margin-bottom:10px;">
+            <strong>Status Gedung C Lt.3:</strong> ${game.gedungCFinished ? "Selesai Dibangun & Siap Pakai!" : "1 Kelas Reguler + 1 Kelas Dalam Konstruksi (Ajukan di tab Kebijakan)"}
+          </div>`;
+        }
+
+        if (loc.canteen) {
+          bodyHtml += `<div class="wc-card" style="background:#fff7ea; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <img class="ava-circle" src="${loc.canteen.avatar}" alt="${loc.canteen.owner}" style="width:52px; height:52px;" />
+              ${loc.canteen.avatar2 ? `<img class="ava-circle" src="${loc.canteen.avatar2}" alt="Mak Sari" style="width:52px; height:52px; margin-left:-16px;" />` : ""}
+              <div>
+                <strong>Kantin ${loc.canteen.owner}</strong>
+                <div style="font-size:0.86em; color:var(--ink-soft);">Dompet: ${formatRp(game.personalCash)} • Bon: ${formatRp(game.kasbon)}</div>
+              </div>
+            </div>
+            <div class="speech-bubble" style="margin:4px 0 10px;">"${t(loc.canteen.quote)}"</div>
+            ${loc.canteen.items.map((it, idx) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-top:1px dashed var(--border);">
+                <div><strong>${it.name}</strong><br><small>${formatRp(it.price)}</small></div>
+                <div style="display:flex; gap:4px;">
+                  <button class="wc-btn sm leaf" data-buy-cash="${idx}">Tunai</button>
+                  <button class="wc-btn sm gold" data-buy-bon="${idx}">Kas Bon</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>`;
+        }
+
+        if (loc.shop) {
+          bodyHtml += `<div class="wc-card" style="background:#fff9ee; margin-bottom:10px;">
+            <strong>${loc.shop.title}</strong>
+            <div style="font-size:0.86em; color:var(--ink-soft); margin-bottom:6px;">Saldo Dompet Pribadi: ${formatRp(game.personalCash)}</div>
+            ${loc.shop.items.map((it, idx) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-top:1px dashed var(--border);">
+                <div><strong>${it.name}</strong><br><small>${formatRp(it.price)}</small></div>
+                <button class="wc-btn sm leaf" data-shop-buy="${idx}">Beli</button>
+              </div>
+            `).join("")}
+          </div>`;
+        }
+
+        if (loc.actions) {
+          bodyHtml += `<div style="display:flex; flex-direction:column; gap:6px;">
+            ${loc.actions.map((a, idx) => `<button class="wc-btn primary" data-act-idx="${idx}">${a.label}</button>`).join("")}
+          </div>
+          <div id="loc-action-feedback" style="margin-top:10px;"></div>`;
+        }
+
+        openModal(bodyHtml);
+        document.getElementById("btn-close-loc").onclick = closeModal;
+
+        const slBtn = document.getElementById("btn-toggle-sliding");
+        if (slBtn) {
+          slBtn.onclick = () => {
+            AudioEngine.sfxClick();
+            game.slidingDoorOpen = !game.slidingDoorOpen;
+            showToast(game.slidingDoorOpen ? "Sliding door dibuka menjadi Aula!" : "Sliding door ditutup menjadi 4 kelas.");
+            openLocationModal(id);
+          };
+        }
+
+        if (loc.canteen) {
+          document.querySelectorAll("[data-buy-cash]").forEach(b => {
+            b.onclick = () => {
+              const item = loc.canteen.items[Number(b.getAttribute("data-buy-cash"))];
+              if (game.personalCash < item.price) {
+                AudioEngine.sfxAlert();
+                showToast("Uang di Dompet Pribadi kurang! Gunakan Kas Bon saja.");
+                return;
+              }
+              game.personalCash -= item.price;
+              game.stats.teacherMood = clampStat(game.stats.teacherMood + 1);
+              AudioEngine.sfxSuccess();
+              updateHud();
+              showToast(`Membeli ${item.name} secara tunai.`);
+              openLocationModal(id);
+            };
+          });
+          document.querySelectorAll("[data-buy-bon]").forEach(b => {
+            b.onclick = () => {
+              const item = loc.canteen.items[Number(b.getAttribute("data-buy-bon"))];
+              game.kasbon += item.price;
+              AudioEngine.sfxSuccess();
+              updateHud();
+              showToast(`Kas Bon ${item.name} dicatat (${formatRp(item.price)}).`);
+              openLocationModal(id);
+            };
+          });
+        }
+
+        if (loc.shop) {
+          document.querySelectorAll("[data-shop-buy]").forEach(b => {
+            b.onclick = () => {
+              const item = loc.shop.items[Number(b.getAttribute("data-shop-buy"))];
+              if (game.personalCash < item.price) {
+                AudioEngine.sfxAlert();
+                showToast("Saldo Dompet Pribadi tidak cukup!");
+                return;
+              }
+              game.personalCash -= item.price;
+              game.stats.teacherMood = clampStat(game.stats.teacherMood + 1);
+              AudioEngine.sfxSuccess();
+              updateHud();
+              showToast(`Berhasil membeli ${item.name}!`);
+              openLocationModal(id);
+            };
+          });
+        }
+
+        if (loc.actions) {
+          document.querySelectorAll("[data-act-idx]").forEach(b => {
+            b.onclick = () => {
+              const act = loc.actions[Number(b.getAttribute("data-act-idx"))];
+              if (act.type === "switch_inner") {
+                AudioEngine.sfxClick();
+                mapMode = "inner";
+                closeModal();
+                renderActiveTab();
+                return;
+              }
+              if (act.schoolCost && game.schoolCash < act.schoolCost) {
+                AudioEngine.sfxAlert();
+                showToast("Kas Sekolah tidak mencukupi!");
+                return;
+              }
+              if (act.personalCost && game.personalCash < act.personalCost) {
+                AudioEngine.sfxAlert();
+                showToast("Saldo Dompet Pribadi tidak mencukupi!");
+                return;
+              }
+              if (act.schoolCost) game.schoolCash -= act.schoolCost;
+              if (act.personalCost) game.personalCash -= act.personalCost;
+              if (act.rep) game.stats.reputation = clampStat(game.stats.reputation + act.rep);
+              if (act.disc) game.stats.discipline = clampStat(game.stats.discipline + act.disc);
+              if (act.safety) game.stats.safety = clampStat(game.stats.safety + act.safety);
+              if (act.teacherMood) game.stats.teacherMood = clampStat(game.stats.teacherMood + act.teacherMood);
+              AudioEngine.sfxSuccess();
+              updateHud();
+              document.getElementById("loc-action-feedback").innerHTML = `<div class="speech-bubble">${t(act.reply)}</div>`;
+            };
+          });
+        }
+      }
+
+      /* ---- TAB 2: KEBIJAKAN ---- */
+      function renderKebijakanTab(panel) {
+        const queuedIds = new Set(game.policyQueue.map(p => p.id));
+        panel.innerHTML = `
+          <div class="wc-card" style="margin-bottom:10px; background:#fff8ea;">
+            <h3>Antrean Kebijakan Mingguan (${game.policyQueue.length})</h3>
+            <p style="margin:0; color:var(--ink-soft);">
+              Kebijakan yang {SAPA} pilih akan <strong>diterapkan saat menekan tombol "Minggu Berikutnya"</strong> dan muncul di berita sekolah.
+            </p>
+            ${game.policyQueue.length ? `
+              <ul style="margin:8px 0 0; padding-left:18px;">
+                ${game.policyQueue.map(p => `<li><strong>${p.title}</strong> (${formatRp(p.cost)}) <button class="wc-btn sm" data-unqueue="${p.id}">Batalkan</button></li>`).join("")}
+              </ul>
+            ` : ""}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            ${POLICY_CATALOG.map(p => {
+              const inQ = queuedIds.has(p.id);
+              const disabled = p.id === "pol_gedung_c" && game.gedungCFinished;
+              return `
+                <div class="wc-card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div>
+                      <h3 style="margin:0;">${p.title}</h3>
+                      <span class="badge gold">Biaya: ${formatRp(p.cost)}</span>
+                    </div>
+                    <button class="wc-btn sm ${inQ ? "teal" : "primary"}" data-queue-pol="${p.id}" ${disabled || inQ ? "disabled" : ""}>
+                      ${disabled ? "Selesai" : inQ ? "Dalam Antrean" : "+ Pilih Kebijakan"}
+                    </button>
+                  </div>
+                  <p style="margin:8px 0 0; color:var(--ink-soft);">${p.desc}</p>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `.replace(/\{SAPA\}/g, sapa());
+
+        panel.querySelectorAll("[data-queue-pol]").forEach(b => {
+          b.onclick = () => {
+            const pol = POLICY_CATALOG.find(x => x.id === b.getAttribute("data-queue-pol"));
+            if (!pol) return;
+            game.policyQueue.push(pol);
+            AudioEngine.sfxSuccess();
+            renderActiveTab();
+          };
+        });
+        panel.querySelectorAll("[data-unqueue]").forEach(b => {
+          b.onclick = () => {
+            const id = b.getAttribute("data-unqueue");
+            game.policyQueue = game.policyQueue.filter(x => x.id !== id);
+            AudioEngine.sfxClick();
+            renderActiveTab();
+          };
+        });
+      }
+
+      /* ---- TAB 3: ANGGARAN ---- */
+      function renderAnggaranTab(panel) {
+        const totalStaffSal = game.staff.reduce((s, x) => s + x.salary, 0) + game.kepsekSalary;
+        const totalLineBudget = Object.values(game.budgets).reduce((s, x) => s + x, 0);
+        const totalEkskul = game.ekskulBudgets.reduce((s, x) => s + x.amount, 0);
+        const monthlySpp = game.totalStudents * game.sppPerStudent;
+        const bosHalfYear = game.totalStudents * 800000;
+        const uktCost = game.totalStudents * 50000;
+        const monthlyExpense = totalStaffSal + totalLineBudget + totalEkskul;
+        const netMonthly = (monthlySpp + game.coopBaseIncome) - monthlyExpense;
+
+        panel.innerHTML = `
+          <div class="wc-card" style="margin-bottom:10px; background:#f0f7f6;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <img class="wc-icon lg" src="assets/icon_finance.jpg" alt="" />
+              <h3 style="margin:0;">Ringkasan Keuangan SMK Pradita Nusantara</h3>
+            </div>
+            <div class="grid-2" style="margin-top:6px;">
+              <div><strong>SPP Bulanan (${game.totalStudents} siswa × ${formatRp(game.sppPerStudent)}):</strong><br><span style="color:var(--leaf);">+${formatRp(monthlySpp)}</span> / bulan</div>
+              <div><strong>Dana BOS (cair tiap 6 bulan):</strong><br><span style="color:var(--leaf);">+${formatRp(bosHalfYear)}</span> / semester</div>
+              <div><strong>Koperasi & Unit Produksi:</strong><br><span style="color:var(--leaf);">+${formatRp(game.coopBaseIncome)}</span> / bulan</div>
+              <div><strong>Biaya UKT (tiap 2 bulan):</strong><br><span style="color:var(--accent);">-${formatRp(uktCost)}</span> (Rp 50rb × ${game.totalStudents})</div>
+            </div>
+            <hr style="border:none; border-top:1px dashed var(--border); margin:10px 0;" />
+                        ${game.kasbon > 0 ? `
+              <div style="margin:8px 0; padding:8px 10px; border-radius:10px; background:#fff4dc; border:1.5px solid var(--gold); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span><strong>Sisa Bon Kantin Pribadi:</strong> ${formatRp(game.kasbon)} (Saldo Dompet: ${formatRp(game.personalCash)})</span>
+                <button class="wc-btn sm gold" id="btn-pay-kasbon-now">Lunasi Bon Sekarang</button>
+              </div>
+            ` : ""}
+            <p style="margin:0;">
+              <strong>Total Beban Rutin Bulanan:</strong> ${formatRp(monthlyExpense)} (Gaji ${sapa()} + ${game.staff.length} Staf + Operasional + Ekskul)<br>
+              <strong>Estimasi Arus Kas Bersih Bulanan:</strong> <strong style="color:${netMonthly >= 0 ? "var(--leaf)" : "var(--accent)"};">${netMonthly >= 0 ? "+" : ""}${formatRp(netMonthly)}</strong>
+            </p>
+          </div>
+
+          <div class="wc-card" style="margin-bottom:10px;">
+            <h3>Lini Anggaran Operasional</h3>
+            ${[
+              { key: "maintenance", label: "Pemeliharaan Gedung A, B, C" },
+              { key: "utilities", label: "Listrik, Air & Internet Server" },
+              { key: "labPractice", label: "Bahan Praktik Lab (TKJ, DKV, TSM, TB)" },
+              { key: "cleaningSecurity", label: "Kebersihan & Keamanan Kampus" }
+            ].map(item => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px dashed var(--border);">
+                <div><strong>${item.label}</strong><br><small>${formatRp(game.budgets[item.key])}</small></div>
+                <div style="display:flex; gap:4px;">
+                  <button class="wc-btn sm" data-bkey="${item.key}" data-bdelta="-500000">-</button>
+                  <button class="wc-btn sm" data-bkey="${item.key}" data-bdelta="500000">+</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="wc-card" style="margin-bottom:10px;">
+            <h3>Anggaran Ekskul & Organisasi</h3>
+            ${game.ekskulBudgets.map((e, i) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px dashed var(--border);">
+                <div><strong>${e.name}</strong><br><small>${formatRp(e.amount)}</small></div>
+                <div style="display:flex; gap:4px;">
+                  <button class="wc-btn sm" data-ek="${i}" data-ed="-200000">-</button>
+                  <button class="wc-btn sm" data-ek="${i}" data-ed="200000">+</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="wc-card" style="margin-bottom:10px; background:#f8f5ec;">
+            <h3>Upgrade Laboratorium & Bengkel Jurusan</h3>
+            <small style="color:var(--ink-soft); display:block; margin-bottom:8px;">Tingkatkan level lab hingga Lv.3 untuk mendongkrak kompetensi siswa, fasilitas, dan pendapatan Unit Produksi.</small>
+            ${game.labs.map((lab, idx) => {
+              const nextCost = lab.level * lab.baseCost;
+              const isMax = lab.level >= lab.maxLevel;
+              return `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed var(--border); gap:8px; flex-wrap:wrap;">
+                  <div style="flex:1; min-width:190px;">
+                    <strong>${lab.name}</strong> <span class="badge ${isMax ? "green" : "blue"}">Lv.${lab.level}/${lab.maxLevel}</span><br>
+                    <small style="color:var(--ink-soft);">${lab.loc} • ${lab.desc}</small>
+                  </div>
+                  ${isMax
+                    ? `<span class="badge green">Maksimal</span>`
+                    : `<button class="wc-btn sm teal" data-upglab="${idx}">Upgrade (${formatRp(nextCost)})</button>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="wc-card">
+            <h3>Pengaturan Gaji Guru, Tendik, Satpam & CS</h3>
+            ${game.staff.map((st, idx) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px dashed var(--border); gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <img class="ava-circle" src="${st.avatar}" alt="${st.name}" style="width:38px; height:38px;" />
+                  <div><strong>${st.name}</strong> <small>(${st.role})</small><br><small>${formatRp(st.salary)} / bulan</small></div>
+                </div>
+                <div style="display:flex; gap:4px;">
+                  <button class="wc-btn sm" data-stsal="${idx}" data-sd="-150000">-</button>
+                  <button class="wc-btn sm" data-stsal="${idx}" data-sd="150000">+</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const payBonBtn = panel.querySelector("#btn-pay-kasbon-now");
+        if (payBonBtn) {
+          payBonBtn.onclick = () => {
+            if (game.kasbon <= 0) return;
+            if (game.personalCash < game.kasbon) {
+              AudioEngine.sfxAlert();
+              showToast("Saldo Dompet Pribadi belum cukup untuk melunasi seluruh bon!");
+              return;
+            }
+            const paid = game.kasbon;
+            game.personalCash -= paid;
+            game.kasbon = 0;
+            game.logs.unshift(`${getTimeMarker()}: Melunasi Bon Kantin pribadi sebesar ${formatRp(paid)}.`);
+            AudioEngine.sfxSuccess();
+            showToast(`Bon kantin ${formatRp(paid)} berhasil dilunasi!`);
+            renderActiveTab();
+          };
+        }
+        panel.querySelectorAll("[data-bkey]").forEach(b => {
+          b.onclick = () => {
+            const k = b.getAttribute("data-bkey");
+            const d = Number(b.getAttribute("data-bdelta"));
+            game.budgets[k] = Math.max(1000000, game.budgets[k] + d);
+            AudioEngine.sfxClick();
+            renderActiveTab();
+          };
+        });
+        panel.querySelectorAll("[data-ek]").forEach(b => {
+          b.onclick = () => {
+            const i = Number(b.getAttribute("data-ek"));
+            const d = Number(b.getAttribute("data-ed"));
+            game.ekskulBudgets[i].amount = Math.max(300000, game.ekskulBudgets[i].amount + d);
+            AudioEngine.sfxClick();
+            renderActiveTab();
+          };
+        });
+        panel.querySelectorAll("[data-upglab]").forEach(b => {
+          b.onclick = () => {
+            const idx = Number(b.getAttribute("data-upglab"));
+            const lab = game.labs[idx];
+            if (!lab || lab.level >= lab.maxLevel) return;
+            const cost = lab.level * lab.baseCost;
+            if (game.schoolCash < cost) {
+              AudioEngine.sfxAlert();
+              showToast("Kas Sekolah belum cukup untuk upgrade lab ini!");
+              return;
+            }
+            game.schoolCash -= cost;
+            lab.level += 1;
+            game.stats.academic = clampStat(game.stats.academic + 4);
+            game.stats.facility = clampStat(game.stats.facility + 5);
+            game.stats.reputation = clampStat(game.stats.reputation + 3);
+            if (lab.id === "lab_tkj" || lab.id === "lab_dkv" || lab.id === "lab_tb") {
+              game.coopBaseIncome += 1200000;
+            }
+            game.logs.unshift(`${getTimeMarker()}: Upgrade ${lab.name} ke Level ${lab.level} (${formatRp(cost)}).`);
+            AudioEngine.sfxSuccess();
+            updateHud();
+            showToast(`${lab.name} berhasil di-upgrade ke Level ${lab.level}!`);
+            renderActiveTab();
+          };
+        });
+
+        panel.querySelectorAll("[data-stsal]").forEach(b => {
+          b.onclick = () => {
+            const i = Number(b.getAttribute("data-stsal"));
+            const d = Number(b.getAttribute("data-sd"));
+            game.staff[i].salary = Math.max(1500000, game.staff[i].salary + d);
+            if (d > 0) game.staff[i].loyalty = clampStat(game.staff[i].loyalty + 2);
+            else game.staff[i].loyalty = clampStat(game.staff[i].loyalty - 3);
+            AudioEngine.sfxClick();
+            renderActiveTab();
+          };
+        });
+      }
+
+      /* ---- TAB 4: GURU & STAF ---- */
+      function renderGuruTab(panel) {
+        panel.innerHTML = `
+          <div class="wc-card" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <img class="wc-icon lg" src="assets/icon_staff.jpg" alt="" />
+              <div>
+                <h3 style="margin:0;">Guru, Wakasek, Tendik, Satpam & CS (${game.staff.length} Orang)</h3>
+                <small style="color:var(--ink-soft);">Komunikasi, beri hadiah, naikkan jabatan, mutasi pilihan, atau buka rekrutmen baru.</small>
+              </div>
+            </div>
+            <button class="wc-btn teal sm" id="btn-open-recruit">+ Open Rekrutmen (${game.recruitPool.length})</button>
+          </div>
+          ${game.pplActive ? `
+            <div class="wc-card" style="margin-bottom:10px; background:#eaf5f3; border-color:var(--teal); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>Program PPL Mahasiswa Aktif (Juni–Agustus)</strong><br>
+                <small>${game.pplStudents.length} mahasiswa PPL sedang bertugas di SMK Pradita Nusantara.</small>
+              </div>
+              <button class="wc-btn sm teal" id="btn-manage-ppl">Kelola PPL Mahasiswa</button>
+            </div>
+          ` : ""}
+          <div class="grid-2">
+            ${game.staff.map((st, idx) => `
+              <div class="wc-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <img class="ava-circle" src="${st.avatar}" alt="${st.name}" style="width:58px; height:58px;" />
+                  <div>
+                    <strong style="font-size:1.08em; display:block;">${st.name}</strong>
+                    <span class="badge blue">${st.dept}</span>
+                    <div style="color:var(--ink-soft); font-size:0.88em; margin-top:2px;">${st.role}</div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.84em; margin-bottom:3px;">
+                    <span>Loyalitas: <strong>${st.loyalty}%</strong></span>
+                    <span>Gaji: <strong>${formatRp(st.salary)}</strong></span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${st.loyalty}%; background:var(--leaf);"></div></div>
+                </div>
+                <button class="wc-btn sm primary" data-staff-idx="${idx}" style="width:100%;">Interaksi & Kelola Jabatan</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const pplBtn = panel.querySelector("#btn-manage-ppl");
+        if (pplBtn) {
+          pplBtn.onclick = () => { AudioEngine.sfxClick(); openPplModal(); };
+        }
+        panel.querySelector("#btn-open-recruit").onclick = () => {
+          AudioEngine.sfxClick();
+          openRecruitModal();
+        };
+        panel.querySelectorAll("[data-staff-idx]").forEach(b => {
+          b.onclick = () => {
+            AudioEngine.sfxClick();
+            openStaffModal(Number(b.getAttribute("data-staff-idx")));
+          };
+        });
+      }
+
+      function openStaffModal(idx) {
+        const st = game.staff[idx];
+        openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h2 style="margin:0;">Interaksi Karakter</h2>
+            <button class="wc-btn sm" id="btn-close-st">✕</button>
+          </div>
+
+          <div class="char-header">
+            <img class="ava-circle" src="${st.avatar}" alt="${st.name}" style="width:76px; height:76px;" />
+            <div style="flex:1;">
+              <h3 style="margin:0; font-size:1.45em;">${st.name}</h3>
+              <div style="margin:3px 0;"><span class="badge blue">${st.role}</span> <span class="badge gold">${st.dept}</span></div>
+              <div style="font-size:0.88em; color:var(--ink-soft);">
+                Loyalitas <strong>${st.loyalty}%</strong> • Kompetensi <strong>${st.skill}%</strong> • Gaji <strong>${formatRp(st.salary)}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="st-feedback">
+            <div class="speech-bubble">"Selamat bertugas ${sapa()}. Ada arahan untuk ${st.dept} hari ini?"</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; margin-bottom:10px;">
+            <button class="wc-btn sm" id="st-advice">Minta Saran</button>
+            <button class="wc-btn sm gold" id="st-gift">Hadiah (-200rb)</button>
+            <button class="wc-btn sm leaf" id="st-praise">Apresiasi</button>
+          </div>
+
+          <div class="action-panel">
+            <strong>Naikkan Jabatan (Pilih Jabatan Tujuan):</strong>
+            <div style="display:flex; gap:6px; margin-top:6px; align-items:center;">
+              <div style="flex:1;">
+                ${renderWcSelectBtn("sel-promote", PROMOTION_OPTIONS.map((p, i) => ({ value: String(i), label: `${p.title} (+${formatRp(p.raise)})` })), "0")}
+              </div>
+              <button class="wc-btn sm teal" id="st-promote">Lantik</button>
+            </div>
+          </div>
+
+          <div class="action-panel">
+            <strong>Mutasi Jabatan (Pilih Unit & Peran Baru):</strong>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:150px;">
+                  ${renderWcSelectBtn("sel-mut-dept", MUTATION_DEPTS.map(d => ({ value: d, label: `Unit: ${d}` })), st.dept)}
+                </div>
+                <input type="text" id="inp-mut-role" value="Koordinator / Staf" placeholder="Nama jabatan baru..." style="flex:1; min-width:140px;" />
+              </div>
+              <button class="wc-btn sm primary" id="st-transfer">Terapkan Mutasi</button>
+            </div>
+          </div>
+        `);
+
+        document.getElementById("btn-close-st").onclick = closeModal;
+        document.getElementById("st-advice").onclick = () => {
+          AudioEngine.sfxClick();
+          document.getElementById("st-feedback").innerHTML = `<div class="speech-bubble">"${t(st.advice)}"</div>`;
+        };
+        document.getElementById("st-gift").onclick = () => {
+          if (game.personalCash < 200000) { AudioEngine.sfxAlert(); showToast("Dompet Pribadi tidak cukup!"); return; }
+          game.personalCash -= 200000;
+          st.loyalty = clampStat(st.loyalty + 7);
+          game.stats.teacherMood = clampStat(game.stats.teacherMood + 2);
+          AudioEngine.sfxSuccess();
+          updateHud();
+          document.getElementById("st-feedback").innerHTML = `<div class="speech-bubble" style="background:#eef7ea;">"${st.name}: Terima kasih banyak ${sapa()} atas hadiahnya!" (Loyalitas +7%)</div>`;
+        };
+        document.getElementById("st-praise").onclick = () => {
+          st.loyalty = clampStat(st.loyalty + 4);
+          game.stats.teacherMood = clampStat(game.stats.teacherMood + 2);
+          AudioEngine.sfxSuccess();
+          document.getElementById("st-feedback").innerHTML = `<div class="speech-bubble" style="background:#eef7ea;">Piagam apresiasi resmi diberikan oleh ${sapa()} saat apel pagi. Loyalitas ${st.name} naik +4%!</div>`;
+        };
+        bindWcSelect("sel-promote", PROMOTION_OPTIONS.map((p, i) => ({ value: String(i), label: `${p.title} (+${formatRp(p.raise)})` })), "Pilih Jabatan Kenaikan");
+        bindWcSelect("sel-mut-dept", MUTATION_DEPTS.map(d => ({ value: d, label: `Unit: ${d}` })), "Pilih Unit Tujuan Mutasi");
+
+        document.getElementById("st-promote").onclick = () => {
+          const opt = PROMOTION_OPTIONS[Number(document.getElementById("sel-promote").getAttribute("data-val"))];
+          st.role = opt.title;
+          if (opt.dept) st.dept = opt.dept;
+          st.salary += opt.raise;
+          st.loyalty = clampStat(st.loyalty + 10);
+          AudioEngine.sfxSuccess();
+          showToast(`${st.name} dilantik ${sapa()} menjadi ${opt.title}!`);
+          renderActiveTab();
+          openStaffModal(idx);
+        };
+        document.getElementById("st-transfer").onclick = () => {
+          const newDept = document.getElementById("sel-mut-dept").getAttribute("data-val");
+          const newRole = document.getElementById("inp-mut-role").value.trim() || `Koordinator ${newDept}`;
+          st.dept = newDept;
+          st.role = newRole;
+          AudioEngine.sfxSuccess();
+          showToast(`${st.name} dimutasi ke ${newDept} sebagai ${newRole}.`);
+          renderActiveTab();
+          openStaffModal(idx);
+        };
+      }
+
+      function openRecruitModal() {
+        if (!game.recruitPool.length) {
+          openModal(`<h2>Rekrutmen Guru & Staf</h2><p>Semua pelamar saat ini sudah direkrut.</p><button class="wc-btn" id="btn-close-rec">Tutup</button>`);
+          document.getElementById("btn-close-rec").onclick = closeModal;
+          return;
+        }
+        openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2>Open Rekrutmen Guru & Staf Baru</h2>
+            <button class="wc-btn sm" id="btn-close-rec">✕</button>
+          </div>
+          <p style="color:var(--ink-soft);">Pilih kandidat sesuai kebutuhan SMK Pradita Nusantara (Biaya administrasi Rp 1,5 jt).</p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${game.recruitPool.map((r, i) => `
+              <div class="wc-card" style="display:flex; gap:10px; align-items:center;">
+                <img class="ava-circle" src="${r.avatar}" alt="${r.name}" style="width:54px; height:54px;" />
+                <div style="flex:1;">
+                  <strong>${r.name}</strong> <span class="badge blue">${r.dept}</span>
+                  <div>${r.role} • Kompetensi ${r.skill}% • Gaji ${formatRp(r.salary)}</div>
+                  <button class="wc-btn sm primary" style="margin-top:6px;" data-hire="${i}">Rekrut Sekarang</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `);
+        document.getElementById("btn-close-rec").onclick = closeModal;
+        document.querySelectorAll("[data-hire]").forEach(b => {
+          b.onclick = () => {
+            if (game.schoolCash < 1500000) { AudioEngine.sfxAlert(); showToast("Kas Sekolah kurang untuk biaya rekrutmen!"); return; }
+            const i = Number(b.getAttribute("data-hire"));
+            const cand = game.recruitPool.splice(i, 1)[0];
+            game.schoolCash -= 1500000;
+            game.staff.push({ ...cand, loyalty: 80, advice: "Saya siap berkontribusi penuh untuk SMK Pradita Nusantara, {SAPA}!" });
+            game.stats.academic = clampStat(game.stats.academic + 3);
+            AudioEngine.sfxSuccess();
+            showToast(`${cand.name} resmi bergabung!`);
+            closeModal();
+            renderActiveTab();
+          };
+        });
+      }
+
+      /* ---- TAB 5: SURAT MASUK ---- */
+      function renderSuratTab(panel) {
+        panel.innerHTML = `
+          <div class="wc-card" style="margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+            <img class="wc-icon lg" src="assets/icon_mail.jpg" alt="" />
+            <div>
+              <h3 style="margin:0;">Surat Masuk Resmi</h3>
+              <small style="color:var(--ink-soft);">Baca surat dari instansi luar, lalu tindaklanjuti atau disposisikan ke guru terkait.</small>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${game.letters.map((l, idx) => `
+              <div class="wc-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="badge ${l.handled ? "green" : "red"}">${l.handled ? "Sudah Didisposisi" : "Perlu Tindak Lanjut"}</span>
+                  <small>${l.from}</small>
+                </div>
+                <h3 style="margin-top:6px;">${l.subject}</h3>
+                <p style="margin:4px 0 8px;">${t(l.body)}</p>
+                ${!l.handled ? `
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <div style="flex:1; min-width:170px;">
+                      ${renderWcSelectBtn(`disp-sel-${idx}`, game.staff.map(s => ({ value: s.name, label: `${s.name} (${s.role})` })), game.staff[0].name)}
+                    </div>
+                    <button class="wc-btn sm primary" data-disp-idx="${idx}">Disposisikan</button>
+                  </div>
+                ` : `<small style="color:var(--leaf);">✓ Ditindaklanjuti oleh: <strong>${l.assignedTo}</strong></small>`}
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const staffOpts = game.staff.map(s => ({ value: s.name, label: `${s.name} (${s.role})` }));
+        game.letters.forEach((l, idx) => {
+          if (!l.handled) bindWcSelect(`disp-sel-${idx}`, staffOpts, "Pilih Tujuan Disposisi Surat");
+        });
+        panel.querySelectorAll("[data-disp-idx]").forEach(b => {
+          b.onclick = () => {
+            const idx = Number(b.getAttribute("data-disp-idx"));
+            const sel = document.getElementById(`disp-sel-${idx}`);
+            const chosenName = sel.getAttribute("data-val");
+            game.letters[idx].handled = true;
+            game.letters[idx].assignedTo = chosenName;
+            game.stats.reputation = clampStat(game.stats.reputation + 2);
+            AudioEngine.sfxSuccess();
+            showToast(`Surat didisposisikan ke ${chosenName}.`);
+            renderActiveTab();
+          };
+        });
+      }
+
+      /* ---- TAB 6: GRUP WHATSAPP ---- */
+      function renderWaTab(panel) {
+        const titles = {
+          kab: "MKKS SMK Kab. Semarang",
+          jateng: "Forum Kepsek SMK Jawa Tengah",
+          staff: "Grup WA Staf SMK Pradita Nusantara"
+        };
+        const msgs = game.waChats[activeWaGroup] || [];
+        panel.innerHTML = `
+          <div style="display:flex; gap:6px; margin-bottom:10px; overflow-x:auto;">
+            <button class="wc-btn sm ${activeWaGroup === "kab" ? "teal" : ""}" data-wg="kab">Kab. Semarang</button>
+            <button class="wc-btn sm ${activeWaGroup === "jateng" ? "teal" : ""}" data-wg="jateng">Jawa Tengah</button>
+            <button class="wc-btn sm ${activeWaGroup === "staff" ? "teal" : ""}" data-wg="staff">Staf Sekolah</button>
+          </div>
+          <div class="wa-box">
+            <div class="wa-header">
+              <strong>${titles[activeWaGroup]}</strong>
+              <small>Online</small>
+            </div>
+            <div class="wa-messages" id="wa-scroll">
+              ${msgs.map(m => `
+                <div class="wa-msg ${m.me ? "me" : ""}">
+                  ${!m.me ? `<strong style="font-size:0.82em; color:#2f6f6d; display:block;">${m.sender}</strong>` : ""}
+                  <span>${t(m.text)}</span>
+                </div>
+              `).join("")}
+            </div>
+            <div style="display:flex; gap:6px; padding:8px; background:#f7f3ec; border-top:1px solid #d5cab8;">
+              <input type="text" id="wa-input" placeholder="Tulis pesan di grup..." />
+              <button class="wc-btn sm teal" id="wa-send">Kirim</button>
+            </div>
+          </div>
+        `;
+
+        const box = document.getElementById("wa-scroll");
+        box.scrollTop = box.scrollHeight;
+
+        panel.querySelectorAll("[data-wg]").forEach(b => {
+          b.onclick = () => { AudioEngine.sfxClick(); activeWaGroup = b.getAttribute("data-wg"); renderActiveTab(); };
+        });
+
+        const sendMsg = () => {
+          const inp = document.getElementById("wa-input");
+          const txt = inp.value.trim();
+          if (!txt) return;
+          game.waChats[activeWaGroup].push({ sender: game.kepsek.name, text: txt, me: true });
+          AudioEngine.sfxSuccess();
+          setTimeout(() => {
+            const replySender = activeWaGroup === "staff" ? "Ibu Sri (TU)" : activeWaGroup === "kab" ? "Kepsek SMKN 1 Ungaran" : "Ketua Forum Jateng";
+            game.waChats[activeWaGroup].push({ sender: replySender, text: "Siap {SAPA}, pesan dari SMK Pradita Nusantara kami terima dengan baik!", me: false });
+            if (activeTab === "wa") renderActiveTab();
+          }, 450);
+          renderActiveTab();
+        };
+
+        document.getElementById("wa-send").onclick = sendMsg;
+      }
+
+      /* ---- TAB 7: STATISTIK & INDIKATOR ---- */
+      function renderStatistikTab(panel) {
+        const s = game.stats;
+        const bars = [
+          { label: "Mutu Akademik", val: s.academic, color: "#477899" },
+          { label: "Kedisiplinan Siswa", val: s.discipline, color: "#b84a39" },
+          { label: "Kesejahteraan & Semangat Guru", val: s.teacherMood, color: "#4c7c48" },
+          { label: "Kualitas Fasilitas Kampus", val: s.facility, color: "#c88a2b" },
+          { label: "Reputasi Masyarakat Ungaran", val: s.reputation, color: "#2f6f6d" },
+          { label: "Kesiapsiagaan Bencana (BPBD)", val: s.safety, color: "#6d597a" }
+        ];
+
+        panel.innerHTML = `
+          <div class="wc-card" style="margin-bottom:10px;">
+            <h3>Indikator Kinerja SMK Pradita Nusantara</h3>
+            ${bars.map(b => `
+              <div style="margin:8px 0;">
+                <div style="display:flex; justify-content:space-between;">
+                  <span>${b.label}</span><strong>${b.val}%</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${b.val}%; background:${b.color};"></div></div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="wc-card" style="margin-bottom:10px;">
+            <h3>Data 4 Jurusan (Total ${game.totalStudents} Siswa)</h3>
+            <div class="grid-2">
+              <div class="wc-card" style="background:#f5f9fb;"><strong>TKJ</strong><br>6 Kelas × 26 Siswa = 156 Siswa<br><small>3 Lab TKJ + 1 UP TKJ</small></div>
+              <div class="wc-card" style="background:#fcf6f2;"><strong>DKV</strong><br>6 Kelas × 26 Siswa = 156 Siswa<br><small>1 Lab + 1 Studio + 1 UP DKV</small></div>
+              <div class="wc-card" style="background:#f7f5f0;"><strong>TSM</strong><br>6 Kelas × 26 Siswa = 156 Siswa<br><small>Bengkel TSM + 2 Lab TSM</small></div>
+              <div class="wc-card" style="background:#f8f3f8;"><strong>Tata Busana (TB)</strong><br>6 Kelas × 26 Siswa = 156 Siswa<br><small>2 Lab TB + 1 UP TB + LSP</small></div>
+            </div>
+          </div>
+
+          <div class="wc-card">
+            <h3>Catatan Sejarah Kepemimpinan</h3>
+            <ul style="margin:6px 0 0; padding-left:18px; max-height:180px; overflow-y:auto;">
+              ${game.logs.slice(0, 12).map(l => `<li>${t(l)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      /* ========================
+         WEEKLY PROGRESSION & EVENTS
+      ======================== */
+      function daysInMonth(year, month) {
+        return new Date(year, month, 0).getDate();
+      }
+
+      function advanceOneWeek() {
+        AudioEngine.sfxClick();
+        game.day += 7;
+        game.weekCount += 1;
+
+        const maxD = daysInMonth(game.year, game.month);
+        let crossedMonth = false;
+        if (game.day > maxD) {
+          game.day -= maxD;
+          game.month += 1;
+          if (game.month > 12) { game.month = 1; game.year += 1; }
+          crossedMonth = true;
+          game.bigEventsThisMonth = 0;
+        }
+
+        const reportLines = [];
+        const npcReactions = [];
+
+        if (game.policyQueue.length > 0) {
+          game.policyQueue.forEach(pol => {
+            game.schoolCash -= pol.cost;
+            if (pol.effects.mood) game.stats.teacherMood = clampStat(game.stats.teacherMood + pol.effects.mood);
+            if (pol.effects.rep) game.stats.reputation = clampStat(game.stats.reputation + pol.effects.rep);
+            if (pol.effects.academic) game.stats.academic = clampStat(game.stats.academic + pol.effects.academic);
+            if (pol.effects.discipline) game.stats.discipline = clampStat(game.stats.discipline + pol.effects.discipline);
+            if (pol.effects.facility) game.stats.facility = clampStat(game.stats.facility + pol.effects.facility);
+            if (pol.effects.safety) game.stats.safety = clampStat(game.stats.safety + pol.effects.safety);
+            if (pol.effects.coopBonus) game.coopBaseIncome += pol.effects.coopBonus;
+            if (pol.effects.finishConstruction) game.gedungCFinished = true;
+            if (pol.id === "pol_aula") game.slidingDoorOpen = true;
+            reportLines.push(`Kebijakan diterapkan: <strong>${pol.title}</strong> (${formatRp(pol.cost)}).`);
+            npcReactions.push(t(pol.npcReply));
+          });
+          game.policyQueue = [];
+        } else {
+          reportLines.push("Tidak ada kebijakan baru yang diajukan minggu ini; operasional berjalan rutin.");
+        }
+
+        let paydayData = null;
+        if (crossedMonth || game.day === 1) {
+          const spp = game.totalStudents * game.sppPerStudent;
+          const coop = game.coopBaseIncome;
+          const totalSalaries = game.staff.reduce((s, x) => s + x.salary, 0) + game.kepsekSalary;
+          const totalLine = Object.values(game.budgets).reduce((s, x) => s + x, 0);
+          const totalEkskul = game.ekskulBudgets.reduce((s, x) => s + x.amount, 0);
+
+          game.schoolCash += (spp + coop - totalSalaries - totalLine - totalEkskul);
+          game.personalCash += game.kepsekSalary;
+
+          game.monthsSinceBos += 1;
+          let bosMsg = "";
+          if (game.monthsSinceBos >= 6) {
+            const bos = Math.round(game.totalStudents * 800000);
+            game.schoolCash += bos;
+            game.monthsSinceBos = 0;
+            bosMsg = `Dana BOS Semester cair sebesar ${formatRp(bos)}!`;
+            reportLines.push(bosMsg);
+          }
+
+          game.monthsSinceUkt += 1;
+          let uktMsg = "";
+          if (game.monthsSinceUkt >= 2) {
+            const ukt = game.totalStudents * 50000;
+            game.schoolCash -= ukt;
+            game.monthsSinceUkt = 0;
+            uktMsg = `Pengeluaran UKT 2 bulanan: -${formatRp(ukt)} (Rp 50rb × ${game.totalStudents} siswa).`;
+            reportLines.push(uktMsg);
+          }
+
+          paydayData = {
+            salary: game.kepsekSalary,
+            spp, coop,
+            expenses: totalSalaries + totalLine + totalEkskul,
+            bosMsg, uktMsg
+          };
+        }
+
+        const rnd = RANDOM_ACTIVITIES[Math.floor(Math.random() * RANDOM_ACTIVITIES.length)];
+        if (rnd.effects.schoolCash) game.schoolCash += rnd.effects.schoolCash;
+        if (rnd.effects.rep) game.stats.reputation = clampStat(game.stats.reputation + rnd.effects.rep);
+        if (rnd.effects.academic) game.stats.academic = clampStat(game.stats.academic + rnd.effects.academic);
+        if (rnd.effects.facility) game.stats.facility = clampStat(game.stats.facility + rnd.effects.facility);
+        if (rnd.effects.discipline) game.stats.discipline = clampStat(game.stats.discipline + rnd.effects.discipline);
+        if (rnd.effects.mood) game.stats.teacherMood = clampStat(game.stats.teacherMood + rnd.effects.mood);
+        reportLines.push(`Kegiatan Minggu Ini: <strong>${rnd.title}</strong> — ${rnd.desc}`);
+
+        let holidayEvent = null;
+        for (let offset = 0; offset < 7; offset++) {
+          let dCheck = game.day - offset;
+          let mCheck = game.month;
+          if (dCheck >= 1) {
+            const key = `${mCheck}-${dCheck}`;
+            if (NATIONAL_HOLIDAYS[key]) {
+              holidayEvent = { dateLabel: `${dCheck} ${MONTH_NAMES[mCheck - 1]}`, ...NATIONAL_HOLIDAYS[key] };
+              break;
+            }
+          }
+        }
+
+        let bigEvent = null;
+        if (game.bigEventsThisMonth < 3 && Math.random() < game.difficulty.eventRate) {
+          bigEvent = BIG_EVENTS[Math.floor(Math.random() * BIG_EVENTS.length)];
+          game.bigEventsThisMonth += 1;
+        }
+
+        let proposalEvent = null;
+        if (!bigEvent && Math.random() < 0.45) {
+          proposalEvent = PROPOSAL_EVENTS[Math.floor(Math.random() * PROPOSAL_EVENTS.length)];
+        }
+
+        let pplTrigger = null;
+        if (game.month >= 6 && game.month <= 8 && !game.pplActive && game.pplDoneYear !== game.year) {
+          game.pplActive = true;
+          game.pplDoneYear = game.year;
+          game.pplStudents = JSON.parse(JSON.stringify(PPL_CANDIDATES));
+          pplTrigger = "arrive";
+          reportLines.push("Program PPL Mahasiswa (Juni–Agustus) resmi dimulai di SMK Pradita Nusantara!");
+        } else if (game.month === 9 && game.pplActive) {
+          game.pplActive = false;
+          pplTrigger = "farewell";
+          game.stats.reputation = clampStat(game.stats.reputation + 4);
+          game.stats.academic = clampStat(game.stats.academic + 3);
+          reportLines.push("Mahasiswa PPL menyelesaikan masa praktik Juni–Agustus dan berpamitan.");
+        }
+
+        game.logs.unshift(`${getTimeMarker()} (${game.day} ${MONTH_NAMES[game.month - 1]}): ${reportLines[0].replace(/<[^>]+>/g, "")}`);
+        renderActiveTab();
+
+        const runFollowups = () => {
+          if (pplTrigger === "arrive") {
+            showPplArrivalModal(() => {
+              if (bigEvent) showBigEventModal(bigEvent);
+              else if (proposalEvent) showProposalModal(proposalEvent);
+            });
+          } else if (pplTrigger === "farewell") {
+            showPplFarewellModal(() => {
+              if (bigEvent) showBigEventModal(bigEvent);
+              else if (proposalEvent) showProposalModal(proposalEvent);
+            });
+          } else if (bigEvent) {
+            showBigEventModal(bigEvent);
+          } else if (proposalEvent) {
+            showProposalModal(proposalEvent);
+          }
+        };
+
+        showWeeklyNewsModal(reportLines, npcReactions, () => {
+          if (paydayData) {
+            showPaydayModal(paydayData, () => {
+              if (holidayEvent) showHolidayModal(holidayEvent, runFollowups);
+              else runFollowups();
+            });
+          } else if (holidayEvent) {
+            showHolidayModal(holidayEvent, runFollowups);
+          } else {
+            runFollowups();
+          }
+        });
+      }
+
+      function showWeeklyNewsModal(lines, reactions, onDone) {
+        AudioEngine.sfxSuccess();
+        openModal(`
+          <h2>Warta SMK Pradita Nusantara</h2>
+          <small style="color:var(--ink-soft);">Edisi ${getTimeMarker()} (${game.day} ${MONTH_NAMES[game.month - 1]} ${game.year})</small>
+          <div class="wc-card" style="background:#fffdf6; margin:10px 0;">
+            <ul style="margin:0; padding-left:18px;">
+              ${lines.map(l => `<li style="margin-bottom:4px;">${l}</li>`).join("")}
+            </ul>
+          </div>
+          ${reactions.length ? `
+            <div class="wc-card" style="background:#eef7ea; margin-bottom:10px;">
+              <strong>Tanggapan Warga Sekolah:</strong>
+              ${reactions.map(r => `<p style="margin:4px 0 0;">• ${r}</p>`).join("")}
+            </div>
+          ` : ""}
+          <button class="wc-btn primary" id="btn-news-next" style="width:100%;">Lanjutkan</button>
+        `);
+        document.getElementById("btn-news-next").onclick = () => {
+          closeModal();
+          if (onDone) onDone();
+        };
+      }
+
+      function showPaydayModal(data, onDone) {
+        AudioEngine.sfxSuccess();
+        openModal(`
+          <div style="display:flex; align-items:center; gap:8px;">
+            <img class="wc-icon lg" src="assets/icon_finance.jpg" alt="" />
+            <h2 style="margin:0;">Gajian Awal Bulan ${sapa()}! (${MONTH_NAMES[game.month - 1]} ${game.year})</h2>
+          </div>
+          <div class="wc-card" style="background:#f5faf5; margin:10px 0;">
+            <p style="margin:4px 0;"><strong>Gaji ${sapa()} Masuk Dompet:</strong> +${formatRp(data.salary)}</p>
+            <p style="margin:4px 0;"><strong>Saldo Dompet Pribadi Sekarang:</strong> ${formatRp(game.personalCash)}</p>
+            <p style="margin:4px 0; color:var(--accent);"><strong>Total Kas Bon Kantin:</strong> ${formatRp(game.kasbon)}</p>
+            <hr style="border:none; border-top:1px dashed var(--border); margin:8px 0;" />
+            <small>Rekap Kas Sekolah: SPP (+${formatRp(data.spp)}), Koperasi (+${formatRp(data.coop)}), Pengeluaran Rutin (-${formatRp(data.expenses)}).</small>
+            ${data.bosMsg ? `<p style="margin:6px 0 0; color:var(--leaf);"><strong>${data.bosMsg}</strong></p>` : ""}
+            ${data.uktMsg ? `<p style="margin:6px 0 0; color:var(--accent);"><strong>${data.uktMsg}</strong></p>` : ""}
+          </div>
+          <div style="display:flex; gap:8px;">
+            ${game.kasbon > 0 ? `<button class="wc-btn gold" id="btn-pay-bon" style="flex:1;">Lunasi Bon (${formatRp(game.kasbon)})</button>` : ""}
+            <button class="wc-btn primary" id="btn-pay-ok" style="flex:1;">Tutup</button>
+          </div>
+        `);
+
+        const payBon = document.getElementById("btn-pay-bon");
+        if (payBon) {
+          payBon.onclick = () => {
+            if (game.personalCash < game.kasbon) {
+              AudioEngine.sfxAlert();
+              showToast("Saldo dompet pribadi belum cukup untuk melunasi semua bon.");
+              return;
+            }
+            game.personalCash -= game.kasbon;
+            game.kasbon = 0;
+            AudioEngine.sfxSuccess();
+            updateHud();
+            showToast("Semua Kas Bon kantin lunas!");
+            closeModal();
+            if (onDone) onDone();
+          };
+        }
+        document.getElementById("btn-pay-ok").onclick = () => {
+          closeModal();
+          if (onDone) onDone();
+        };
+      }
+
+      function showHolidayModal(ev, onDone) {
+        openModal(`
+          <h2>Hari Besar Nasional: ${ev.title}</h2>
+          <small>${ev.dateLabel} ${game.year}</small>
+          <p style="margin:10px 0;">${ev.desc}</p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="wc-btn primary" id="btn-hol-yes">Adakan Peringatan Sekolah (${formatRp(ev.cost)})</button>
+            <button class="wc-btn" id="btn-hol-no">Rayakan Secara Sederhana (Gratis)</button>
+          </div>
+        `);
+        document.getElementById("btn-hol-yes").onclick = () => {
+          if (game.schoolCash >= ev.cost) {
+            game.schoolCash -= ev.cost;
+            if (ev.reward.rep) game.stats.reputation = clampStat(game.stats.reputation + ev.reward.rep);
+            if (ev.reward.academic) game.stats.academic = clampStat(game.stats.academic + ev.reward.academic);
+            if (ev.reward.discipline) game.stats.discipline = clampStat(game.stats.discipline + ev.reward.discipline);
+            if (ev.reward.teacherMood) game.stats.teacherMood = clampStat(game.stats.teacherMood + ev.reward.teacherMood);
+            if (ev.reward.income) game.schoolCash += ev.reward.income;
+            AudioEngine.sfxSuccess();
+            updateHud();
+          }
+          closeModal();
+          if (onDone) onDone();
+        };
+        document.getElementById("btn-hol-no").onclick = () => {
+          AudioEngine.sfxClick();
+          closeModal();
+          if (onDone) onDone();
+        };
+      }
+
+      function showBigEventModal(ev) {
+        AudioEngine.sfxAlert();
+        openModal(`
+          <h2>Masalah Besar Sekolah!</h2>
+          <h3>${ev.title}</h3>
+          <p>${ev.desc}</p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${ev.choices.map((c, idx) => `<button class="wc-btn ${idx === 0 ? "primary" : ""}" data-ev-choice="${idx}">${c.label}</button>`).join("")}
+          </div>
+        `);
+        document.querySelectorAll("[data-ev-choice]").forEach(b => {
+          b.onclick = () => {
+            const c = ev.choices[Number(b.getAttribute("data-ev-choice"))];
+            game.schoolCash -= c.cost;
+            Object.entries(c.effects).forEach(([k, v]) => {
+              if (game.stats[k] !== undefined) game.stats[k] = clampStat(game.stats[k] + v);
+            });
+            AudioEngine.sfxClick();
+            showToast(t(c.note));
+            closeModal();
+            renderActiveTab();
+          };
+        });
+      }
+
+      function showProposalModal(prop) {
+        AudioEngine.sfxClick();
+        openModal(`
+          <span class="badge gold">${prop.category}</span>
+          <h2 style="margin-top:6px;">${prop.title}</h2>
+          <small style="color:var(--ink-soft);">Pengaju: <strong>${prop.proposer}</strong></small>
+          <p style="margin:10px 0;">${prop.desc}</p>
+          <div class="wc-card" style="background:#f8f5ec; margin-bottom:10px;">
+            <strong>Estimasi Anggaran:</strong> ${formatRp(prop.cost)}<br>
+            <small>Kas Sekolah Saat Ini: ${formatRp(game.schoolCash)}</small>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="wc-btn primary" id="btn-prop-yes" style="flex:1;">Setujui Proposal (-${formatRp(prop.cost)})</button>
+            <button class="wc-btn" id="btn-prop-no" style="flex:1;">Tunda / Tolak</button>
+          </div>
+        `);
+        document.getElementById("btn-prop-yes").onclick = () => {
+          if (game.schoolCash < prop.cost) {
+            AudioEngine.sfxAlert();
+            showToast("Kas Sekolah belum cukup untuk menyetujui proposal ini!");
+            return;
+          }
+          game.schoolCash -= prop.cost;
+          if (prop.effects.academic) game.stats.academic = clampStat(game.stats.academic + prop.effects.academic);
+          if (prop.effects.facility) game.stats.facility = clampStat(game.stats.facility + prop.effects.facility);
+          if (prop.effects.rep) game.stats.reputation = clampStat(game.stats.reputation + prop.effects.rep);
+          if (prop.effects.mood) game.stats.teacherMood = clampStat(game.stats.teacherMood + prop.effects.mood);
+          if (prop.effects.discipline) game.stats.discipline = clampStat(game.stats.discipline + prop.effects.discipline);
+          if (prop.effects.safety) game.stats.safety = clampStat(game.stats.safety + prop.effects.safety);
+          game.logs.unshift(`${getTimeMarker()}: Menyetujui ${prop.title} (${formatRp(prop.cost)}).`);
+          AudioEngine.sfxSuccess();
+          showToast(prop.acceptMsg);
+          closeModal();
+          renderActiveTab();
+        };
+        document.getElementById("btn-prop-no").onclick = () => {
+          AudioEngine.sfxClick();
+          showToast("Proposal ditunda untuk evaluasi berikutnya.");
+          closeModal();
+        };
+      }
+
+      function showPplArrivalModal(onDone) {
+        AudioEngine.sfxSuccess();
+        openModal(`
+          <span class="badge green">Event PPL Mahasiswa (Juni–Agustus)</span>
+          <h2 style="margin-top:6px;">Penyambutan Mahasiswa PPL!</h2>
+          <p>Menjelang MPLS tahun ajaran baru, ${game.pplStudents.length} mahasiswa PPL dari perguruan tinggi Jawa Tengah tiba di SMK Pradita Nusantara untuk bertugas hingga Agustus.</p>
+          <div class="wc-card" style="background:#f5faf5; margin-bottom:10px;">
+            ${game.pplStudents.map(p => `<div style="margin-bottom:4px;">• <strong>${p.name}</strong> (${p.campus} — ${p.prodi})</div>`).join("")}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="wc-btn teal" id="btn-ppl-manage-now" style="flex:1;">Atur Ruangan, Pamong & Honor</button>
+            <button class="wc-btn primary" id="btn-ppl-later" style="flex:1;">Nanti di Tab Guru & Staf</button>
+          </div>
+        `);
+        document.getElementById("btn-ppl-manage-now").onclick = () => {
+          closeModal();
+          openPplModal(onDone);
+        };
+        document.getElementById("btn-ppl-later").onclick = () => {
+          closeModal();
+          if (onDone) onDone();
+        };
+      }
+
+      function showPplFarewellModal(onDone) {
+        AudioEngine.sfxSuccess();
+        openModal(`
+          <span class="badge blue">Penutupan PPL (Akhir Agustus)</span>
+          <h2 style="margin-top:6px;">Perpisahan Mahasiswa PPL</h2>
+          <p>Terima kasih ${sapa()}! Program PPL Mahasiswa periode Juni–Agustus telah selesai dengan baik. Reputasi sekolah (+4%) dan Mutu Akademik (+3%) meningkat.</p>
+          <button class="wc-btn primary" id="btn-ppl-bye" style="width:100%;">Tutup</button>
+        `);
+        document.getElementById("btn-ppl-bye").onclick = () => {
+          closeModal();
+          if (onDone) onDone();
+        };
+      }
+
+      function openPplModal(onDone) {
+        AudioEngine.sfxClick();
+        const staffOpts = game.staff.map(s => ({ value: s.name, label: `${s.name} (${s.role})` }));
+        const roomOpts = PPL_ROOMS.map(r => ({ value: r, label: r }));
+        openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h2 style="margin:0;">Kelola PPL Mahasiswa (Juni–Agustus)</h2>
+            <button class="wc-btn sm" id="btn-close-ppl">✕</button>
+          </div>
+          <p style="margin:0 0 8px; color:var(--ink-soft);">Atur ruangan sementara, guru/staf pamong yang dibantu, serta pemberian honor mahasiswa PPL.</p>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:10px;">
+            ${game.pplStudents.map((p, idx) => `
+              <div class="wc-card" style="background:#fffdf8;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+                  <strong>${p.name}</strong>
+                  <span class="badge blue">${p.campus}</span>
+                </div>
+                <small style="color:var(--ink-soft); display:block; margin-bottom:6px;">Prodi: ${p.prodi} • Honor diterima: <strong>${formatRp(p.honorGiven)}</strong></small>
+                <div style="display:grid; grid-template-columns:1fr; gap:6px;">
+                  <div>
+                    <small><strong>Ruangan Sementara:</strong></small>
+                    ${renderWcSelectBtn(`ppl-room-${idx}`, roomOpts, p.room)}
+                  </div>
+                  <div>
+                    <small><strong>Diperbantukan ke (Pamong):</strong></small>
+                    ${renderWcSelectBtn(`ppl-mentor-${idx}`, staffOpts, p.mentor)}
+                  </div>
+                </div>
+                <button class="wc-btn sm gold" style="margin-top:8px; width:100%;" data-ppl-honor="${idx}">Beri Honor / Uang Saku (+Rp 300rb Kas Sekolah)</button>
+              </div>
+            `).join("")}
+          </div>
+          <button class="wc-btn primary" id="btn-ppl-done" style="width:100%;">Simpan & Kembali</button>
+        `);
+
+        game.pplStudents.forEach((p, idx) => {
+          bindWcSelect(`ppl-room-${idx}`, roomOpts, `Ruangan Sementara: ${p.name}`, (val) => {
+            p.room = val;
+            showToast(`${p.name} ditempatkan di ${val}.`);
+          });
+          bindWcSelect(`ppl-mentor-${idx}`, staffOpts, `Diperbantukan ke Siapa: ${p.name}`, (val) => {
+            p.mentor = val;
+            showToast(`${p.name} diperbantukan ke ${val}.`);
+          });
+        });
+
+        document.querySelectorAll("[data-ppl-honor]").forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.getAttribute("data-ppl-honor"));
+            if (game.schoolCash < 300000) {
+              AudioEngine.sfxAlert();
+              showToast("Kas Sekolah kurang untuk memberi honor PPL!");
+              return;
+            }
+            game.schoolCash -= 300000;
+            game.pplStudents[idx].honorGiven += 300000;
+            game.stats.reputation = clampStat(game.stats.reputation + 1);
+            game.stats.teacherMood = clampStat(game.stats.teacherMood + 1);
+            AudioEngine.sfxSuccess();
+            updateHud();
+            showToast(`Honor Rp 300.000 diberikan kepada ${game.pplStudents[idx].name}!`);
+            openPplModal(onDone);
+          };
+        });
+
+        const finishPpl = () => {
+          closeModal();
+          if (onDone) onDone();
+        };
+        document.getElementById("btn-close-ppl").onclick = finishPpl;
+        document.getElementById("btn-ppl-done").onclick = finishPpl;
+      }
+
+      /* ========================
+         CALENDAR, TUTORIAL & SETTINGS MODALS
+      ======================== */
+      function openCalendarModal() {
+        AudioEngine.sfxClick();
+        const totalD = daysInMonth(game.year, game.month);
+        const cells = [];
+        for (let d = 1; d <= totalD; d++) {
+          const hKey = `${game.month}-${d}`;
+          const hol = NATIONAL_HOLIDAYS[hKey];
+          const isToday = d === game.day;
+          cells.push(`<div class="cal-cell ${isToday ? "today" : ""} ${hol ? "holiday" : ""}" title="${hol ? hol.title : ""}">
+            <span>${d}</span>
+            ${hol ? `<small style="font-size:0.65em; color:#8a5200;">★</small>` : ""}
+          </div>`);
+        }
+        openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <img class="wc-icon lg" src="assets/icon_calendar.jpg" alt="" />
+              <h2 style="margin:0;">Kalender ${MONTH_NAMES[game.month - 1]} ${game.year}</h2>
+            </div>
+            <button class="wc-btn sm" id="btn-close-cal">✕</button>
+          </div>
+          <p style="margin:6px 0 0;"><strong>Penanda Saat Ini:</strong> ${getTimeMarker()}</p>
+          <div class="calendar-grid">${cells.join("")}</div>
+          <p style="margin:10px 0 0; font-size:0.88em; color:var(--ink-soft);">
+            ★ Menandakan Hari Besar Nasional. Tanggal 1 setiap bulan adalah hari Gajian!
+          </p>
+        `);
+        document.getElementById("btn-close-cal").onclick = closeModal;
+      }
+
+      function openTutorialModal() {
+        AudioEngine.sfxClick();
+        openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <img class="wc-icon lg" src="assets/icon_tutorial.jpg" alt="" />
+              <h2 style="margin:0;">Panduan ${sapa()}</h2>
+            </div>
+            <button class="wc-btn sm" id="btn-close-tut">✕</button>
+          </div>
+          <ul style="padding-left:18px; margin:8px 0;">
+            <li><strong>Peta Sekolah & Sekitar:</strong> Jelajahi Gedung A, B, C, kantin Nek Wah & Bu Wati/Mak Sari (bisa Kas Bon!), minimarket, serta tokoh sekitar Ungaran.</li>
+            <li><strong>Kebijakan Mingguan:</strong> Pilih kebijakan di tab Kebijakan, lalu klik <em>"Minggu Berikutnya"</em> untuk menerapkan dan melihat berita dampaknya.</li>
+            <li><strong>Mutasi & Promosi Bebas:</strong> Di tab Guru & Staf, pilih sendiri jabatan promosi maupun unit mutasi untuk 14 guru, tendik, satpam, dan CS.</li>
+            <li><strong>Save & Load 4 Slot:</strong> Simpan atau muat progres kapan saja melalui tombol <em>Save / Load</em> di bawah layar.</li>
+          </ul>
+          <button class="wc-btn primary" id="btn-tut-ok" style="width:100%;">Mengerti, Kembali ke Game</button>
+        `);
+        document.getElementById("btn-close-tut").onclick = closeModal;
+        document.getElementById("btn-tut-ok").onclick = closeModal;
+      }
+
+      function openSettingsModal() {
+        AudioEngine.sfxClick();
+        openModal(`
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <img class="wc-icon lg" src="assets/icon_settings.jpg" alt="" />
+            <h2 style="margin:0;">Pengaturan Game</h2>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin:10px 0;">
+            <label style="display:flex; justify-content:space-between; align-items:center;">
+              <span>Musik Latar (BGM)</span>
+              <input type="checkbox" id="set-bgm" ${settingsState.bgm ? "checked" : ""} style="width:20px; height:20px;" />
+            </label>
+            <label style="display:flex; justify-content:space-between; align-items:center;">
+              <span>Efek Suara (SFX)</span>
+              <input type="checkbox" id="set-sfx" ${settingsState.sfx ? "checked" : ""} style="width:20px; height:20px;" />
+            </label>
+            <div>
+              <label><strong>Ukuran Tulisan (Font Size)</strong></label>
+              ${renderWcSelectBtn("set-font", [
+                { value: "0.9", label: "Kecil" },
+                { value: "1", label: "Sedang (Default)" },
+                { value: "1.15", label: "Besar" }
+              ], String(settingsState.fontScale))}
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="wc-btn gold" id="set-saveload">Save / Load Game (4 Slot)</button>
+            <button class="wc-btn" id="set-reset">Mulai Ulang dari Awal</button>
+            <button class="wc-btn primary" id="set-back">← Kembali ke Game</button>
+          </div>
+        `);
+
+        document.getElementById("set-bgm").onchange = (e) => {
+          settingsState.bgm = e.target.checked;
+          AudioEngine.bgmEnabled = settingsState.bgm;
+          if (settingsState.bgm) AudioEngine.init();
+          else AudioEngine.stopBgm();
+        };
+        document.getElementById("set-sfx").onchange = (e) => {
+          settingsState.sfx = e.target.checked;
+          AudioEngine.sfxEnabled = settingsState.sfx;
+        };
+        bindWcSelect("set-font", [
+          { value: "0.9", label: "Kecil" },
+          { value: "1", label: "Sedang (Default)" },
+          { value: "1.15", label: "Besar" }
+        ], "Pilih Ukuran Tulisan", (val) => {
+          settingsState.fontScale = Number(val);
+          document.documentElement.style.setProperty("--font-scale", settingsState.fontScale);
+        });
+        document.getElementById("set-saveload").onclick = () => openSaveLoadModal(true);
+        document.getElementById("set-reset").onclick = () => { location.reload(); };
+        document.getElementById("set-back").onclick = () => { AudioEngine.sfxClick(); closeModal(); };
+      }
+
+      /* ========================
+         SETUP & BOOTSTRAP
+      ======================== */
+      function renderAvatarChoices() {
+        const list = KEPSEK_AVATARS[setupData.gender];
+        if (!list.some(a => a.img === setupData.avatarImg)) {
+          setupData.avatarImg = list[0].img;
+        }
+        document.getElementById("setup-avatar-img").src = setupData.avatarImg;
+        const box = document.getElementById("avatar-choices");
+        box.innerHTML = list.map(a => `
+          <div class="avatar-choice ${setupData.avatarImg === a.img ? "selected" : ""}" data-ava="${a.img}">
+            <img class="ava-circle" src="${a.img}" alt="${a.label}" style="width:48px; height:48px;" />
+            <strong>${a.label}</strong>
+          </div>
+        `).join("");
+        box.querySelectorAll("[data-ava]").forEach(el => {
+          el.onclick = () => {
+            AudioEngine.sfxClick();
+            setupData.avatarImg = el.getAttribute("data-ava");
+            renderAvatarChoices();
+          };
+        });
+      }
+
+      function renderDifficultyList() {
+        const box = document.getElementById("difficulty-list");
+        box.innerHTML = DIFFICULTIES.map(d => `
+          <div class="diff-card ${setupData.difficulty === d.id ? "selected" : ""}" data-diff="${d.id}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:1.15em;">${d.name}</strong>
+              <span class="badge gold">Kas Awal: ${formatRp(d.schoolCash)}</span>
+            </div>
+            <p style="margin:4px 0 0; color:var(--ink-soft); font-size:0.92em;">${d.desc}</p>
+          </div>
+        `).join("");
+
+        box.querySelectorAll("[data-diff]").forEach(el => {
+          el.onclick = () => {
+            AudioEngine.sfxClick();
+            setupData.difficulty = el.getAttribute("data-diff");
+            renderDifficultyList();
+          };
+        });
+      }
+
+      window.onload = function() {
+        const fill = document.getElementById("loading-fill");
+        let prog = 0;
+        const tmr = setInterval(() => {
+          prog += 25;
+          fill.style.width = Math.min(100, prog) + "%";
+          if (prog >= 100) {
+            clearInterval(tmr);
+            setTimeout(() => {
+              document.getElementById("loading-screen").style.opacity = "0";
+              setTimeout(() => {
+                document.getElementById("loading-screen").classList.add("hidden");
+                document.getElementById("setup-screen").classList.remove("hidden");
+              }, 450);
+            }, 220);
+          }
+        }, 200);
+
+        renderAvatarChoices();
+        renderDifficultyList();
+
+        document.getElementById("btn-load-existing").onclick = () => openSaveLoadModal(false);
+
+        const namesL = ["Budi Santoso, S.Pd., M.Pd.", "Drs. Hendra Wijaya", "Agus Prasetyo, M.Pd."];
+        const namesP = ["Siti Aminah, S.Pd., M.Pd.", "Dra. Ratna Kusuma", "Indah Permatasari, M.Pd."];
+
+        document.getElementById("btn-random-name").onclick = () => {
+          AudioEngine.sfxClick();
+          const pool = setupData.gender === "L" ? namesL : namesP;
+          setupData.name = pool[Math.floor(Math.random() * pool.length)];
+          document.getElementById("input-kepsek-name").value = setupData.name;
+        };
+
+        document.getElementById("input-kepsek-name").oninput = (e) => {
+          setupData.name = e.target.value || "Kepala Sekolah";
+        };
+        document.getElementById("input-kepsek-name").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("btn-to-difficulty").click();
+          }
+        });
+
+        document.getElementById("btn-gender-L").onclick = () => {
+          AudioEngine.sfxClick();
+          setupData.gender = "L";
+          document.getElementById("btn-gender-L").classList.add("primary");
+          document.getElementById("btn-gender-P").classList.remove("primary");
+          renderAvatarChoices();
+        };
+
+        document.getElementById("btn-gender-P").onclick = () => {
+          AudioEngine.sfxClick();
+          setupData.gender = "P";
+          document.getElementById("btn-gender-P").classList.add("primary");
+          document.getElementById("btn-gender-L").classList.remove("primary");
+          renderAvatarChoices();
+        };
+
+        document.getElementById("btn-to-difficulty").onclick = () => {
+          AudioEngine.init();
+          AudioEngine.sfxClick();
+          setupData.name = document.getElementById("input-kepsek-name").value.trim() || "Kepala Sekolah";
+          document.getElementById("setup-screen").classList.add("hidden");
+          document.getElementById("difficulty-screen").classList.remove("hidden");
+        };
+
+        document.getElementById("btn-back-setup").onclick = () => {
+          AudioEngine.sfxClick();
+          document.getElementById("difficulty-screen").classList.add("hidden");
+          document.getElementById("setup-screen").classList.remove("hidden");
+        };
+
+        document.getElementById("btn-start-game").onclick = () => {
+          AudioEngine.init();
+          AudioEngine.sfxSuccess();
+          createNewGame();
+          document.getElementById("difficulty-screen").classList.add("hidden");
+          document.getElementById("game-screen").classList.remove("hidden");
+          renderActiveTab();
+          showToast(`Selamat bertugas, ${sapa()}!`);
+        };
+
+        document.querySelectorAll("#main-tabs .tab-btn").forEach(btn => {
+          btn.onclick = () => {
+            AudioEngine.sfxClick();
+            document.querySelectorAll("#main-tabs .tab-btn").forEach(x => x.classList.remove("active"));
+            btn.classList.add("active");
+            activeTab = btn.getAttribute("data-tab");
+            renderActiveTab();
+          };
+        });
+
+        document.getElementById("btn-next-week").onclick = advanceOneWeek;
+        document.getElementById("btn-open-saveload").onclick = () => openSaveLoadModal(true);
+        document.getElementById("btn-open-calendar").onclick = openCalendarModal;
+        document.getElementById("btn-open-tutorial").onclick = openTutorialModal;
+        document.getElementById("btn-open-settings").onclick = openSettingsModal;
+
+        document.getElementById("modal-backdrop").onclick = (e) => {
+          if (e.target.id === "modal-backdrop") closeModal();
+        };
+      };
+    })();
+  </script>
+</body>
+</html>
