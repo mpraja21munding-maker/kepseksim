@@ -208,8 +208,38 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      background: url('assets/bg_tugu_muda.jpg') center center / cover no-repeat;
+      background: #f5efe1;
       z-index: 2;
+      overflow: hidden;
+    }
+    .home-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1.4s ease-in-out;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .home-bg-layer.active {
+      opacity: 1;
+    }
+    .home-bg-caption {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      z-index: 2;
+      background: rgba(255, 253, 248, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.76em;
+      font-weight: 700;
+      color: var(--ink-soft);
+      box-shadow: 0 2px 8px rgba(44, 37, 32, 0.14);
+      pointer-events: none;
     }
     #home-screen::before {
       content: "";
@@ -217,10 +247,11 @@
       inset: 0;
       background: linear-gradient(180deg, rgba(252,248,239,0.52) 0%, rgba(252,248,239,0.72) 100%);
       pointer-events: none;
+      z-index: 1;
     }
     .home-panel {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       max-width: 440px;
       background: rgba(255, 253, 248, 0.90);
@@ -306,7 +337,7 @@
       z-index: 1;
       max-width: 960px;
       margin: 0 auto;
-      padding-bottom: 84px;
+      padding-bottom: 132px;
     }
 
     .top-hud {
@@ -329,9 +360,9 @@
 
     .hud-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 6px;
-      margin-top: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 6px;
     }
 
     .stat-pill {
@@ -379,7 +410,131 @@
       box-shadow: 0 2px 6px rgba(184,74,57,0.18);
     }
 
-    .tab-content { padding: 10px 12px; }
+    .app-shell { padding-bottom: 138px; }
+    .top-peta-bar {
+      padding: 8px 12px 2px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .top-peta-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: linear-gradient(135deg, #fffdf7, #f5ecd8);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.94em;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(60, 42, 24, 0.08);
+    }
+    .top-peta-btn.active {
+      background: linear-gradient(135deg, #fae4dc, #f4cfc2);
+      color: #7c2417;
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(184,74,57,0.22);
+    }
+    .sub-tab-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      background: rgba(255,252,245,0.8);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+    }
+    .sub-tab-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 0.85em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-tab-btn.active {
+      background: #fae4dc;
+      color: #7c2417;
+      border-color: var(--accent);
+    }
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(252, 248, 239, 0.98);
+      border-top: 2px solid var(--border);
+      padding: 6px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 -4px 14px rgba(45,32,20,0.12);
+    }
+    .bottom-action-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .bottom-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .bnav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 0.72em;
+      cursor: pointer;
+      line-height: 1.15;
+    }
+    .bnav-btn .wc-icon { width: 20px; height: 20px; border-radius: 6px; }
+    .bnav-btn.active {
+      background: #fae4dc;
+      color: #7c2417;
+      border-color: var(--accent);
+    }
+    .bnav-badge {
+      position: absolute;
+      top: 2px;
+      right: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.85em;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.1;
+    }
+    .tab-content { padding: 8px 12px; }
 
     /* Interactive Watercolor Maps */
     .map-container {
@@ -408,36 +563,125 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      z-index: 5;
-      transition: transform 0.16s ease;
+      z-index: 6;
+      transition: transform 0.16s ease, filter 0.16s ease;
       background: none;
       border: none;
       padding: 0;
     }
 
     .map-pin:hover, .map-pin:active {
-      transform: translate(-50%, -94%) scale(1.1);
-      z-index: 10;
+      transform: translate(-50%, -94%) scale(1.12);
+      z-index: 12;
     }
 
-    .map-pin img.pin-art {
-      width: 34px;
-      height: 34px;
+    .map-pin .pin-badge-frame {
+      width: 24px;
+      height: 24px;
+      border-radius: 50% 50% 50% 4px;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #fffdf7 0%, #f5dfb8 100%);
+      border: 2px solid #9c432e;
+      box-shadow: 0 0 0 1.5px #fffaf0, 0 2px 5px rgba(45,28,16,0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .map-pin .pin-badge-frame img.pin-art {
+      width: 17px;
+      height: 17px;
+      transform: rotate(45deg);
+      border-radius: 50%;
+      object-fit: cover;
       mix-blend-mode: multiply;
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
     }
 
     .map-pin .pin-label {
-      margin-top: -4px;
-      background: rgba(255, 252, 244, 0.94);
-      border: 1.5px solid var(--ink);
-      border-radius: 8px;
+      margin-top: 2px;
+      background: linear-gradient(180deg, rgba(255,253,246,0.96), rgba(246,234,209,0.95));
+      border: 1.5px solid #8a5634;
+      outline: 1px solid rgba(255,250,240,0.9);
+      border-radius: 999px;
       padding: 1px 6px;
-      font-size: 0.74em;
-      font-weight: 700;
-      color: var(--ink);
+      font-size: 0.62em;
+      font-weight: 800;
+      color: #3f2818;
       white-space: nowrap;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 5px rgba(40,26,14,0.22);
+      letter-spacing: 0.1px;
+    }
+
+    .map-wrap .map-pin {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1.5px solid #fffaf0 !important;
+      outline: 1.5px solid rgba(63,40,24,0.45);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.26);
+      font-size: 0.64em;
+      font-weight: 800;
+      transform: translate(-50%, -50%);
+      flex-direction: row;
+    }
+
+    .top-map-section {
+      padding: 6px 12px 2px;
+    }
+    .top-map-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 2D Watercolor Clouds Animation on Map */
+    .map-anim-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .map-wc-cloud {
+      position: absolute;
+      pointer-events: none;
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 3px 4px rgba(45,35,25,0.12));
+    }
+    .map-wc-cloud.c1 {
+      top: 7%;
+      left: -120px;
+      width: 96px;
+      opacity: 0.58;
+      animation: cloudDrift1 34s linear infinite;
+    }
+    .map-wc-cloud.c2 {
+      top: 38%;
+      left: -140px;
+      width: 112px;
+      opacity: 0.45;
+      animation: cloudDrift2 46s linear infinite;
+      animation-delay: -18s;
+    }
+    .map-wc-cloud.c3 {
+      top: 68%;
+      left: -100px;
+      width: 82px;
+      opacity: 0.50;
+      animation: cloudDrift1 39s linear infinite;
+      animation-delay: -9s;
+    }
+    @keyframes cloudDrift1 {
+      0% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(350px) translateY(4px); }
+      100% { transform: translateX(740px) translateY(0); }
+    }
+    @keyframes cloudDrift2 {
+      0% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(360px) translateY(-5px); }
+      100% { transform: translateX(760px) translateY(0); }
     }
 
     /* Character Interaction UI */
@@ -840,6 +1084,9 @@
 
   <!-- HOMEPAGE -->
   <div id="home-screen" class="hidden">
+    <div id="home-bg-a" class="home-bg-layer active" style="background-image: url('assets/bg_tugu_muda.jpg');"></div>
+    <div id="home-bg-b" class="home-bg-layer"></div>
+    <div id="home-bg-caption" class="home-bg-caption">📍 Tugu Muda Semarang</div>
     <div class="home-panel">
       <img src="assets/logo.jpg" alt="Logo SMK Pradita Nusantara" style="width: 84px; height: 84px; object-fit: contain;" />
       <h1 style="font-size: 2.15em; margin-top: 6px;">SMK Pradita Nusantara</h1>
@@ -847,14 +1094,14 @@
         Simulasi Kepala Sekolah • Ungaran, Kab. Semarang
       </p>
       <div style="margin-bottom: 14px;">
-        <span class="badge gold">Versi 1.9.8 • Edisi Cat Air</span>
+        <span class="badge gold">Versi 2.1.1 • Edisi Cat Air &amp; Sekitar Bergas</span>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 9px;">
         <button class="wc-btn primary" id="btn-home-new" style="width:100%; font-size:1.08em;">New Game (Mulai Baru)</button>
         <button class="wc-btn teal" id="btn-home-load" style="width:100%; font-size:1.05em;">Load Game (Muat Save)</button>
         <button class="wc-btn" id="btn-home-settings" style="width:100%;">Setting (Pengaturan)</button>
-        <button class="wc-btn gold" id="btn-open-changelog" style="width:100%;">Changelog Versi 1.9.8</button>
+        <button class="wc-btn gold" id="btn-open-changelog" style="width:100%;">Changelog Versi 2.1.1</button>
         <button class="wc-btn" id="btn-home-exit" style="width:100%; color:#8f2317; border-color:#8f2317;">Exit (Keluar)</button>
       </div>
     </div>
@@ -873,10 +1120,29 @@
         <img id="setup-avatar-img" src="assets/ava_kepsek_l1.jpg" alt="Avatar Kepala Sekolah" />
       </div>
 
-      <label><strong>Nama Kepala Sekolah</strong></label>
-      <div style="display: flex; gap: 8px; margin: 4px 0 12px;">
-        <input type="text" id="input-kepsek-name" value="Budi Santoso, S.Pd., M.Pd." maxlength="40" />
-        <button class="wc-btn sm" id="btn-random-name">Acak</button>
+      <label><strong>Nama Kepala Sekolah (Tanpa Gelar)</strong></label>
+      <div style="display: flex; gap: 8px; margin: 4px 0 10px;">
+        <input type="text" id="input-kepsek-name" value="Budi Santoso" maxlength="36" />
+        <button class="wc-btn sm" id="btn-random-name">Acak Nama</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+        <div>
+          <label style="font-size:0.86em;"><strong>Gelar Depan</strong></label>
+          <div id="wrap-gelar-depan" style="margin-top:3px;"></div>
+        </div>
+        <div>
+          <label style="font-size:0.86em;"><strong>Gelar Belakang 1 (Sarjana / S1)</strong></label>
+          <div id="wrap-gelar-s1" style="margin-top:3px;"></div>
+        </div>
+        <div>
+          <label style="font-size:0.86em;"><strong>Gelar Belakang 2 (Magister / S2)</strong></label>
+          <div id="wrap-gelar-s2" style="margin-top:3px;"></div>
+        </div>
+        <div style="background:#fffaf0; border:1.5px dashed var(--border); border-radius:10px; padding:7px 10px; font-size:0.86em;">
+          <span style="color:var(--ink-soft);">Pratinjau Nama Lengkap:</span><br>
+          <strong id="setup-fullname-preview" style="color:var(--accent); font-size:1.05em;">Budi Santoso, S.Pd., M.Pd.</strong>
+        </div>
       </div>
 
       <label><strong>Gender Kepala Sekolah</strong></label>
@@ -921,7 +1187,8 @@
             <small id="hud-date-text" style="color: var(--accent); font-weight:700;"></small>
           </div>
         </div>
-        <div style="display: flex; gap: 6px;">
+        <div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end;">
+          <button class="wc-btn sm gold" id="btn-open-saveload" title="Save / Load" style="padding:4px 8px; font-size:0.78em;">Save/Load</button>
           <button class="wc-btn sm" id="btn-open-calendar" title="Kalender"><img class="wc-icon" src="assets/icon_calendar.jpg" alt="Kalender" /></button>
           <button class="wc-btn sm" id="btn-open-tutorial" title="Tutorial"><img class="wc-icon" src="assets/icon_tutorial.jpg" alt="Tutorial" /></button>
           <button class="wc-btn sm" id="btn-open-settings" title="Pengaturan"><img class="wc-icon" src="assets/icon_settings.jpg" alt="Pengaturan" /></button>
@@ -938,36 +1205,44 @@
           <div><small>Dompet Pribadi</small><strong id="hud-personal-cash" style="color: var(--gold);">Rp 0</strong></div>
         </div>
         <div class="stat-pill">
-          <img class="wc-icon" src="assets/icon_policy.jpg" alt="Bon" />
-          <div><small>Bon Kantin</small><strong id="hud-kasbon" style="color: var(--accent);">Rp 0</strong></div>
-        </div>
-        <div class="stat-pill">
           <img class="wc-icon" src="assets/icon_stats.jpg" alt="Mutu" />
           <div><small>Siswa & Mutu</small><strong id="hud-students-rep">864 • 70%</strong></div>
         </div>
       </div>
     </header>
 
-    <nav class="tab-bar" id="main-tabs">
-      <button class="tab-btn active" data-tab="peta"><img class="wc-icon" src="assets/icon_map.jpg" alt="" /> Peta</button>
-      <button class="tab-btn" data-tab="kebijakan"><img class="wc-icon" src="assets/icon_policy.jpg" alt="" /> Kebijakan (<span id="badge-queue">0</span>)</button>
-      <button class="tab-btn" data-tab="anggaran"><img class="wc-icon" src="assets/icon_finance.jpg" alt="" /> Anggaran</button>
-      <button class="tab-btn" data-tab="guru"><img class="wc-icon" src="assets/icon_staff.jpg" alt="" /> Guru & Staf</button>
-      <button class="tab-btn" data-tab="surat"><img class="wc-icon" src="assets/icon_mail.jpg" alt="" /> Surat <span class="tab-pill hidden" id="badge-mail">0</span></button>
-      <button class="tab-btn" data-tab="wa"><img class="wc-icon" src="assets/icon_chat.jpg" alt="" /> Grup WA <span class="tab-pill hidden" id="badge-wa">0</span></button>
-      <button class="tab-btn" data-tab="kampus"><img class="wc-icon" src="assets/icon_map.jpg" alt="" /> Kampus</button>
-      <button class="tab-btn" data-tab="smp"><img class="wc-icon" src="assets/icon_map.jpg" alt="" /> SMP/MTs</button>
-      <button class="tab-btn" data-tab="yayasan"><img class="wc-icon" src="assets/icon_policy.jpg" alt="" /> Yayasan</button>
-      <button class="tab-btn" data-tab="sponsor"><img class="wc-icon" src="assets/icon_sponsor.jpg" alt="" /> Sponsor</button>
-      <button class="tab-btn" data-tab="pribadi"><img class="wc-icon" src="assets/icon_finance.jpg" alt="" /> Pribadi</button>
-      <button class="tab-btn" data-tab="statistik"><img class="wc-icon" src="assets/icon_stats.jpg" alt="" /> Statistik</button>
-    </nav>
+    <section class="top-map-section" id="top-map-section"></section>
 
     <main class="tab-content" id="tab-panel"></main>
 
-    <div class="bottom-bar">
-      <button class="wc-btn gold" id="btn-open-saveload">Save / Load</button>
-      <button class="wc-btn primary" id="btn-next-week" style="flex:1; max-width:320px;">Minggu Berikutnya →</button>
+    <div class="bottom-dock">
+      <div class="bottom-action-row">
+        <button class="wc-btn sm primary" id="btn-next-week" style="flex:1;">Minggu Berikutnya →</button>
+      </div>
+      <nav class="bottom-nav-grid" id="main-tabs">
+        <button class="bnav-btn" data-group="sekolah">
+          <img class="wc-icon" src="assets/icon_policy.jpg" alt="" />
+          <span>Sekolah</span>
+          <span class="bnav-badge hidden" id="badge-queue">0</span>
+        </button>
+        <button class="bnav-btn" data-group="keuangan">
+          <img class="wc-icon" src="assets/icon_finance.jpg" alt="" />
+          <span>Keuangan</span>
+        </button>
+        <button class="bnav-btn" data-group="komunikasi">
+          <img class="wc-icon" src="assets/icon_mail.jpg" alt="" />
+          <span>Pesan</span>
+          <span class="bnav-badge hidden" id="badge-comm">0</span>
+        </button>
+        <button class="bnav-btn" data-group="jaringan">
+          <img class="wc-icon" src="assets/icon_sponsor.jpg" alt="" />
+          <span>Jaringan</span>
+        </button>
+        <button class="bnav-btn" data-group="statistik">
+          <img class="wc-icon" src="assets/icon_stats.jpg" alt="" />
+          <span>Statistik</span>
+        </button>
+      </nav>
     </div>
   </div>
 
@@ -1052,18 +1327,71 @@
         },
         startBgm() {
           if (this.bgmTimer) clearInterval(this.bgmTimer);
-          const notes = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66, 261.63, 293.66, 329.63, 392.00];
+          // Melodi Gambang Semarang (gaya triangle synth lembut khas game ini)
+          const N = {
+            R: 0,
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25
+          };
+          const melody = [
+            // Intro / Gambang Semarang motif
+            [N.E4, 0.34], [N.G4, 0.34], [N.A4, 0.44], [N.C5, 0.48], [N.A4, 0.36], [N.G4, 0.42], [N.E4, 0.44], [N.D4, 0.44], [N.C4, 0.56], [N.R, 0.25],
+            // "Empat penari kian kemari, jalan melenggang aduh..."
+            [N.G4, 0.36], [N.G4, 0.34], [N.A4, 0.38], [N.C5, 0.44], [N.D5, 0.42], [N.E5, 0.48], [N.D5, 0.36], [N.C5, 0.42], [N.A4, 0.42], [N.G4, 0.54], [N.R, 0.22],
+            [N.E4, 0.34], [N.G4, 0.34], [N.A4, 0.40], [N.G4, 0.36], [N.E4, 0.38], [N.D4, 0.40], [N.C4, 0.44], [N.D4, 0.36], [N.E4, 0.40], [N.G4, 0.52], [N.R, 0.22],
+            // "...manis sekali, langkahnya serasi..."
+            [N.A4, 0.36], [N.C5, 0.36], [N.D5, 0.40], [N.E5, 0.48], [N.C5, 0.40], [N.A4, 0.38], [N.G4, 0.42], [N.E4, 0.40], [N.D4, 0.44], [N.C4, 0.56], [N.R, 0.28],
+            // Turnaround halus menuju loop berikutnya
+            [N.D4, 0.36], [N.E4, 0.36], [N.G4, 0.40], [N.A4, 0.42], [N.G4, 0.40], [N.E4, 0.40], [N.D4, 0.44], [N.C4, 0.62], [N.R, 0.40]
+          ];
           let idx = 0;
+          const stepMs = 430;
           this.bgmTimer = setInterval(() => {
             if (!this.bgmEnabled || !this.ctx || this.ctx.state !== "running") return;
-            this.playTone(notes[idx % notes.length], 0.55, "bgm", 0.06);
+            const [freq, dur] = melody[idx % melody.length];
+            if (freq > 0) this.playTone(freq, dur, "bgm", 0.058);
             idx++;
-          }, 950);
+          }, stepMs);
         },
         stopBgm() {
           if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
         }
       };
+
+
+      /* ========================
+         HOMEPAGE WATERCOLOR SLIDESHOW
+      ======================== */
+      (function initHomeSlideshow() {
+        const slides = [
+          { img: "assets/bg_tugu_muda.jpg", label: "📍 Tugu Muda Semarang" },
+          { img: "assets/bg_gedongsongo.jpg", label: "📍 Candi Gedongsongo, Kab. Semarang" },
+          { img: "assets/bg_rawapening.jpg", label: "📍 Rawa Pening, Ambarawa" },
+          { img: "assets/bg_kotalama.jpg", label: "📍 Kota Lama Semarang" }
+        ];
+        let cur = 0;
+        let showingA = true;
+        setInterval(() => {
+          const home = document.getElementById("home-screen");
+          const layerA = document.getElementById("home-bg-a");
+          const layerB = document.getElementById("home-bg-b");
+          const caption = document.getElementById("home-bg-caption");
+          if (!home || home.classList.contains("hidden") || !layerA || !layerB) return;
+          cur = (cur + 1) % slides.length;
+          const nextSlide = slides[cur];
+          if (showingA) {
+            layerB.style.backgroundImage = `url('${nextSlide.img}')`;
+            layerB.classList.add("active");
+            layerA.classList.remove("active");
+          } else {
+            layerA.style.backgroundImage = `url('${nextSlide.img}')`;
+            layerA.classList.add("active");
+            layerB.classList.remove("active");
+          }
+          if (caption) caption.textContent = nextSlide.label;
+          showingA = !showingA;
+        }, 5500);
+      })();
 
       /* ========================
          CONSTANTS & WORLD DATA
@@ -1338,6 +1666,124 @@
       ];
 
       /* 14 Tokoh Internal Sekolah (Guru, Wakasek, Tendik, Pustakawan, Satpam, CS) */
+
+      const CAB2_OUTER_LOCATIONS = [
+        {
+          id: "c2_out_sekolah", name: "Lingkungan Sekolah Cabang 2", x: 47, y: 31, img: "assets/cab2_gedung_b.jpg",
+          npc: "Bapak Hendro Wibowo, M.Pd. (Kacab Bergas)", npcAvatar: "assets/cab2_kacab.jpg",
+          floors: ["Kompleks SMK Cabang 2 di Jl. Munding: Gedung A + Aula, Gedung B + Kantin, Ruang Guru, Lab TKJ & TB, dan Lapangan."],
+          extra: "Pusat pendidikan kejuruan TKJ dan Tata Busana untuk wilayah Bergas & sekitarnya."
+        },
+        {
+          id: "c2_out_pasar", name: "Pasar Desa Munding", x: 52, y: 58, img: "assets/cab2_pasar.jpg",
+          npc: "Bu Ngatmi (Pedagang Pasar Munding)", npcAvatar: "assets/ava_pasar_munding.jpg",
+          floors: ["Pasar tradisional Desa Munding yang ramai setiap pagi dengan pedagang sayur, jajan pasar, dan kebutuhan warga."],
+          canteen: {
+            owner: "Lapak Bu Ngatmi Pasar Munding", avatar: "assets/ava_pasar_munding.jpg",
+            quote: "Monggo {SAPA}, jajan pasarnya masih hangat semua pagi ini!",
+            items: [
+              { name: "Getuk & Klepon Gula Jawa", price: 5000 },
+              { name: "Nasi Pecel Pincuk Daun Pisang", price: 9000 },
+              { name: "Es Dawet Ayu Segar", price: 5000 }
+            ]
+          }
+        },
+        {
+          id: "c2_out_konveksi", name: "Konveksi Mbak Indah", x: 30, y: 56, img: "assets/cab2_konveksi.jpg",
+          npc: "Mbak Indah (Pemilik Konveksi)", npcAvatar: "assets/ava_mbak_indah.jpg",
+          floors: ["Usaha konveksi rumahan dua lantai yang menerima jahitan seragam dan busana kerja di Jl. Munding."],
+          extra: "Mitra potensial tempat praktik kerja industri (PKL) siswa Tata Busana Cabang 2 Bergas."
+        },
+        {
+          id: "c2_out_puskesmas", name: "Puskesmas & Balai Desa Munding", x: 45, y: 77, img: "assets/cab2_puskesmas.jpg",
+          npc: "Bidan Rina (Pustu Munding)", npcAvatar: "assets/ava_pustu_munding.jpg",
+          floors: ["Puskesmas Pembantu (Pustu) Munding & Balai Desa Munding sebagai pusat layanan kesehatan dan pemerintahan desa."],
+          extra: "Mendukung pemeriksaan kesehatan berkala dan kegiatan UKS siswa Cabang 2."
+        },
+        {
+          id: "c2_out_tk", name: "TK Alatas Munding", x: 78, y: 10, img: "assets/cab2_tk_alatas.jpg",
+          npc: "Ibu Sari (Guru TK Alatas)", npcAvatar: "assets/ava_tk_alatas.jpg",
+          floors: ["Taman Kanak-Kanak Alatas dengan gerbang mural ceria di ujung jalan persawahan Desa Munding."],
+          extra: "Siswa Tata Busana kadang membantu membuat kostum karnaval anak-anak TK Alatas."
+        },
+        {
+          id: "c2_out_budaya", name: "Sentra Kebudayaan Desa Munding", x: 79, y: 86, img: "assets/cab2_budaya.jpg",
+          npc: "Mbah Karso (Sesepuh Budaya Desa)", npcAvatar: "assets/ava_budaya_munding.jpg",
+          floors: ["Pendopo Joglo bata merah tempat latihan karawitan, gamelan, dan kegiatan seni budaya Desa Munding."],
+          extra: "Lokasi kolaborasi ekstrakurikuler seni dan kegiatan kebudayaan siswa Cabang 2."
+        }
+      ];
+
+      const CAB2_LOCATIONS = [
+        {
+          id: "cab2_gedung_a", name: "Gedung A + Aula Sliding Door (Cabang 2)", x: 52, y: 20, img: "assets/cab2_gedung_a.jpg",
+          npc: "Mbak Putri Maharani, S.E. (TU Cabang)", npcAvatar: "assets/cab2_staff.jpg",
+          floors: [
+            "2 Ruang Kelas yang dilengkapi Sliding Door Besi sehingga dapat dibuka menjadi Aula Serbaguna Cabang 2.",
+            "Perpustakaan Cabang, Toilet Siswa/Guru, dan Musholla Cabang."
+          ],
+          extra: "Pusat ibadah, literasi, dan aula pertemuan wali murid SMK Nusantara Cabang 2 Bergas."
+        },
+        {
+          id: "cab2_gedung_b", name: "Gedung B & Kantin Cabang 2", x: 38, y: 39, img: "assets/cab2_gedung_b.jpg",
+          npc: "Mas Dimas (TKJ) & Ibu Ratih (TB)", npcAvatar: "assets/cab2_tkj_1.jpg",
+          floors: [
+            "6 Ruang Kelas Aktif: 3 kelas TKJ (X, XI, XII) dan 3 kelas Tata Busana (X, XI, XII) — total 216 siswa.",
+            "1 Kantin Cabang 2 untuk istirahat siswa & guru."
+          ],
+          canteen: {
+            owner: "Kantin Cabang 2 Munding", avatar: "assets/cab2_staff.jpg",
+            quote: "Sugeng rawuh di Kantin Cabang 2 Bergas, {SAPA}! Menu hangat siap disantap.",
+            items: [
+              { name: "Nasi Soto Ayam Bergas + Teh", price: 11000 },
+              { name: "Nasi Rames Telur Balado", price: 10000 },
+              { name: "Mendoan Hangat & Bakwan", price: 5000 },
+              { name: "Kopi Tubruk / Teh Hangat", price: 4000 }
+            ]
+          }
+        },
+        {
+          id: "cab2_lapangan", name: "Lapangan Sekolah (Cabang 2)", x: 62, y: 45, img: "assets/cab2_lapangan.jpg",
+          npc: "Pak Budi Santoso & Mas Taufik", npcAvatar: "assets/cab2_satpam.jpg",
+          floors: ["Lapangan upacara bendera, senam pagi, olahraga voli/futsal, dan kegiatan pramuka Cabang 2."],
+          extra: "Berada tepat di samping persawahan asri Desa Munding, Kecamatan Bergas."
+        },
+        {
+          id: "cab2_ruang_guru", name: "Ruang Guru & Kacab (Cabang 2)", x: 25, y: 52, img: "assets/cab2_ruang_guru.jpg",
+          npc: "Bapak Hendro Wibowo, M.Pd. (Kacab)", npcAvatar: "assets/cab2_kacab.jpg",
+          floors: ["Ruang Kepala Cabang (Kacab), Ruang Dewan Guru (3 Guru TKJ & 3 Guru TB), dan Meja Pelayanan Staff TU."],
+          extra: "Pusat koordinasi akademik dan administrasi Cabang 2 Bergas."
+        },
+        {
+          id: "cab2_lab", name: "Gedung Lab TKJ & TB (Cabang 2)", x: 16, y: 59, img: "assets/cab2_lab.jpg",
+          npc: "Pak Wahyudi, S.T. & Ibu Endang, S.Pd.", npcAvatar: "assets/cab2_tkj_3.jpg",
+          floors: [
+            "2 Laboratorium TKJ (Jaringan Komputer, Server & Fiber Optik).",
+            "2 Laboratorium Tata Busana (Desain Pola, Jahit & Obras)."
+          ],
+          extra: "Fasilitas praktik kejuruan utama untuk 2 jurusan Cabang 2: TKJ dan Tata Busana."
+        }
+      ];
+
+      const CAB2_STAFF = [
+        { id: "c2_kacab", name: "Bapak Hendro Wibowo, M.Pd.", role: "Kepala Cabang (Kacab) Bergas", dept: "Manajemen Cabang 2", mapel: "Koordinator Utama Cabang 2 Munding", avatar: "assets/cab2_kacab.jpg", salary: 4400000, loyalty: 86, skill: 88, advice: "Cabang 2 di Jl. Munding Bergas berjalan tertib dengan 6 kelas (216 siswa) TKJ & TB, {SAPA}." },
+        { id: "c2_tkj1", name: "Mas Dimas Pratama, S.Kom.", role: "Guru Produktif TKJ (Cabang 2)", dept: "TKJ Cabang 2", mapel: "Administrasi Jaringan & Mikrotik", avatar: "assets/cab2_tkj_1.jpg", salary: 2750000, loyalty: 83, skill: 85, advice: "Lab TKJ 1 di Cabang 2 sudah siap dipakai praktik routing siswa kelas XI & XII, {SAPA}." },
+        { id: "c2_tkj2", name: "Mbak Nisaul Khusna, S.Kom.", role: "Guru Produktif TKJ (Cabang 2)", dept: "TKJ Cabang 2", mapel: "Server Linux & Cloud Computing", avatar: "assets/cab2_tkj_2.jpg", salary: 2750000, loyalty: 84, skill: 86, advice: "Siswa TKJ Cabang 2 antusias mengikuti persiapan UKT dua bulanan, {SAPA}." },
+        { id: "c2_tkj3", name: "Pak Wahyudi, S.T.", role: "Guru Produktif TKJ (Cabang 2)", dept: "TKJ Cabang 2", mapel: "Hardware PC & Fiber Optik", avatar: "assets/cab2_tkj_3.jpg", salary: 2800000, loyalty: 82, skill: 85, advice: "Peralatan splicing fiber optik di Lab TKJ 2 Cabang 2 terawat sangat baik, {SAPA}." },
+        { id: "c2_tb1", name: "Ibu Ratih Permata, S.Pd.", role: "Guru Produktif Tata Busana (Cabang 2)", dept: "TB Cabang 2", mapel: "Desain Pola & Kebaya Modern", avatar: "assets/cab2_tb_1.jpg", salary: 2750000, loyalty: 85, skill: 85, advice: "Kelas X TB Cabang 2 sudah mulai mahir membuat pola dasar busana, {SAPA}." },
+        { id: "c2_tb2", name: "Mbak Sinta Dewi, S.Pd.", role: "Guru Produktif Tata Busana (Cabang 2)", dept: "TB Cabang 2", mapel: "Teknik Menjahit & Bordir", avatar: "assets/cab2_tb_2.jpg", salary: 2700000, loyalty: 82, skill: 83, advice: "Mesin jahit industri di Lab TB 1 Cabang 2 beroperasi lancar tanpa kendala, {SAPA}." },
+        { id: "c2_tb3", name: "Ibu Endang Sulastri, S.Pd.", role: "Guru Produktif Tata Busana (Cabang 2)", dept: "TB Cabang 2", mapel: "Produksi Busana & Tekstil", avatar: "assets/cab2_tb_3.jpg", salary: 2800000, loyalty: 84, skill: 86, advice: "Siswa TB Cabang 2 siap menerima pesanan seragam konveksi warga Bergas, {SAPA}." },
+        { id: "c2_staff", name: "Mbak Putri Maharani, S.E.", role: "Staff TU & Administrasi (Cabang 2)", dept: "TU Cabang 2", mapel: "Administrasi & Keuangan Cabang", avatar: "assets/cab2_staff.jpg", salary: 2550000, loyalty: 86, skill: 85, advice: "Pembukuan SPP 216 siswa dan operasional Cabang 2 selalu saya sinkronkan ke Pusat, {SAPA}." },
+        { id: "c2_cs", name: "Mas Taufik Hidayat", role: "Cleaning Service (CS) Cabang 2", dept: "Sarpras Cabang 2", mapel: "Kebersihan Gedung & Lapangan Cabang 2", avatar: "assets/cab2_cs.jpg", salary: 2050000, loyalty: 87, skill: 81, advice: "Gedung A, Gedung B, Musholla, dan Lapangan Cabang 2 selalu bersih setiap pagi, {SAPA}." },
+        { id: "c2_satpam", name: "Pak Budi Santoso", role: "Satpam Cabang 2 Bergas", dept: "Sarpras Cabang 2", mapel: "Keamanan Gerbang Jl. Munding", avatar: "assets/cab2_satpam.jpg", salary: 2150000, loyalty: 88, skill: 80, advice: "Gerbang Jl. Munding Desa Munding dan area parkir Cabang 2 aman terkendali, {SAPA}." },
+        { id: "c2_mapel_1", name: "Ustadz Ahmad Fauzan, S.Pd.I.", role: "Guru Mapel PAI & Budi Pekerti (Cabang 2)", dept: "Mapel Umum Cabang 2", mapel: "Pendidikan Agama Islam", avatar: "assets/cab2_mapel_1.jpg", salary: 2650000, loyalty: 85, skill: 84, advice: "Pembinaan akhlak dan sholat berjamaah di Musholla Gedung A Cabang 2 berjalan khidmat, {SAPA}." },
+        { id: "c2_mapel_2", name: "Ibu Lestari Ningrum, S.Pd.", role: "Guru Mapel Bahasa Indonesia (Cabang 2)", dept: "Mapel Umum Cabang 2", mapel: "Bahasa Indonesia", avatar: "assets/cab2_mapel_2.jpg", salary: 2600000, loyalty: 83, skill: 84, advice: "Kemampuan menulis proposal dan laporan PKL siswa TKJ & TB Cabang 2 terus meningkat, {SAPA}." },
+        { id: "c2_mapel_3", name: "Miss Clara Wijaya, S.Pd.", role: "Guru Mapel Bahasa Inggris (Cabang 2)", dept: "Mapel Umum Cabang 2", mapel: "Bahasa Inggris Vokasi", avatar: "assets/cab2_mapel_3.jpg", salary: 2650000, loyalty: 82, skill: 85, advice: "Siswa TKJ Cabang 2 sudah lancar membaca dokumentasi teknis berbahasa Inggris, {SAPA}." },
+        { id: "c2_mapel_4", name: "Ibu Sri Rahayu, M.Pd.", role: "Guru Mapel Matematika (Cabang 2)", dept: "Mapel Umum Cabang 2", mapel: "Matematika Terapan", avatar: "assets/cab2_mapel_4.jpg", salary: 2700000, loyalty: 84, skill: 86, advice: "Kami melatih perhitungan logika subnetting TKJ dan skala pola Tata Busana, {SAPA}." },
+        { id: "c2_mapel_5", name: "Pak Tegar Santosa, S.Pd.", role: "Guru Mapel PPKn & Sejarah (Cabang 2)", dept: "Mapel Umum Cabang 2", mapel: "PPKn & Sejarah Indonesia", avatar: "assets/cab2_mapel_5.jpg", salary: 2600000, loyalty: 84, skill: 83, advice: "Wawasan kebangsaan dan tata tertib siswa Cabang 2 di Jl. Munding terjaga baik, {SAPA}." },
+        { id: "c2_mapel_6", name: "Pak Bayu Saputra, S.Or.", role: "Guru Mapel PJOK (Cabang 2)", dept: "Mapel Umum Cabang 2", mapel: "Pendidikan Jasmani & Olahraga", avatar: "assets/cab2_mapel_6.jpg", salary: 2600000, loyalty: 86, skill: 84, advice: "Lapangan Cabang 2 sangat ideal untuk latihan futsal menjelang turnamen melawan Pusat, {SAPA}!" }
+      ];
+
       const INITIAL_STAFF = [
         { id: "st_1", name: "Drs. Suryanto", role: "Wakasek Kurikulum", dept: "Manajemen", avatar: "assets/ava_suryanto.jpg", salary: 4100000, loyalty: 78, skill: 84, advice: "Jadwal UKT tiap 2 bulan perlu disinkronkan dengan Lab Gedung B agar alat tidak rebutan, {SAPA}." },
         { id: "st_2", name: "Ibu Hartini, S.Pd.", role: "Wakasek Kesiswaan", dept: "Manajemen", avatar: "assets/ava_hartini.jpg", salary: 3950000, loyalty: 80, skill: 82, advice: "Kita perlu patroli ringan di sekitar warung mie ayam & Terminal Sisemut saat jam pulang, {SAPA}." },
@@ -1526,6 +1972,30 @@
       ];
 
       const POLICY_CATALOG = [
+        {
+          id: "pol_cab2_tkj", title: "Upgrade Fiber Optik & Router Lab TKJ Cabang 2", cost: 2800000,
+          img: "assets/pol_cab2_tkj.jpg",
+          desc: "Menambah perangkat router Mikrotik dan alat splicing fiber optik di 2 Lab TKJ Cabang 2 Bergas.",
+          proText: "+5 Akademik & +4 Reputasi Bergas", conText: "-2 Semangat (jadwal praktik padat)",
+          effects: { academic: 5, rep: 4, mood: -2 },
+          npcReply: "Mas Dimas (TKJ Bergas): 'Praktik jaringan di 2 Lab TKJ Cabang 2 kini makin lancar dan modern, {SAPA}!'"
+        },
+        {
+          id: "pol_cab2_tb", title: "Workshop Batik & Mesin Obras Lab TB Cabang 2", cost: 2600000,
+          img: "assets/pol_cab2_tb.jpg",
+          desc: "Melengkapi 2 Lab Tata Busana Cabang 2 Bergas dengan mesin obras industri dan pelatihan desain batik.",
+          proText: "+4 Akademik & +Omzet Konveksi Rp 2,5 jt", conText: "-1 Disiplin (siswa sibuk lembur pola)",
+          effects: { coopBonus: 2500000, academic: 4, discipline: -1 },
+          npcReply: "Ibu Ratih (TB Bergas): 'Siswa TB Cabang 2 sangat bersemangat menjahit pesanan seragam warga Bergas, {SAPA}!'"
+        },
+        {
+          id: "pol_cab2_aula", title: "Buka Sliding Door Besi Aula Gedung A Cabang 2", cost: 350000,
+          img: "assets/pol_cab2_aula.jpg",
+          desc: "Membuka sekat sliding door besi di 2 ruang kelas Gedung A Cabang 2 menjadi Aula pertemuan & kegiatan siswa.",
+          proText: "+5 Semangat & +3 Kepercayaan Yayasan", conText: "-2 Fokus Kelas (suara aula terdengar ke sekitar)",
+          effects: { mood: 5, rep: 3, academic: -2 },
+          npcReply: "Pak Hendro (Kacab Bergas): 'Aula Gedung A Cabang 2 sekarang bisa menampung seluruh 216 siswa untuk acara bersama, {SAPA}!'"
+        },
         {
           id: "pol_aula", title: "Buka Sekat Sliding Door Gedung B Lt.3", cost: 400000,
           img: "assets/pol_aula.jpg",
@@ -1716,10 +2186,37 @@
           id: "let_4", category: "Wali Murid", from: "Ibu Sunarsih (Wali Murid XI TKJ 2)", subject: "Permohonan Keringanan / Cicilan SPP Bulan Ini",
           body: "Assalamualaikum {SAPA}, saya Ibu Sunarsih. Bulan ini usaha warung sedang sepi, mohon izin mencicil SPP anak saya dua kali agar tetap bisa ikut praktik lab.",
           read: false, handled: false
-        }
+        },
+        {
+          id: "let_5", category: "Surat Cabang 2", from: "Bapak Hendro Wibowo (Kacab Bergas)", subject: "Laporan Operasional Awal & Pengajuan Lab Cabang 2 Munding",
+          body: "Yth. {SAPA}. Operasional 6 kelas (TKJ & TB, 216 siswa) di Jl. Munding berjalan lancar. Kami mohon dukungan pengadaan router TKJ dan mesin obras TB untuk 2 Lab Cabang 2.",
+          read: false, handled: false
+        },
+        {
+          id: "let_6", category: "Surat Resmi", from: "Pemerintah Desa Munding, Kec. Bergas", subject: "Surat Pemberitahuan Kerja Bakti & Penggunaan Lapangan",
+          body: "Yth. {SAPA} SMK Pradita Nusantara. Kami mengapresiasi kehadiran Cabang 2 di Desa Munding dan mengajak siswa ikut kerja bakti bersih desa akhir pekan ini.",
+          read: false, handled: false
+        },
+        {
+          id: "let_7", category: "Surat Resmi", from: "Pengawas SMK Cabang Dinas Wilayah I Jateng", subject: "Jadwal Supervisi Mutu Pembelajaran Pusat & Cabang 2",
+          body: "Yth. {SAPA}. Pengawas SMK akan melakukan kunjungan supervisi administrasi kepala sekolah dan kelayakan laboratorium di Ungaran maupun Cabang 2 Bergas.",
+          read: false, handled: false
+        },
       ];
 
       const EXTRA_LETTER_POOL = [
+        {
+          category: "Surat Cabang 2", from: "Bapak Hendro Wibowo (Kacab Bergas)", subject: "Permohonan Izin Buka Sliding Door Besi Aula Gedung A",
+          body: "Yth. {SAPA}. Pengurus OSIS Cabang 2 berencana memakai Aula Gedung A (2 kelas ber-sliding door besi) untuk rapat koordinasi dan pembinaan siswa."
+        },
+        {
+          category: "Surat Resmi", from: "Komite Sekolah SMK Pradita Nusantara", subject: "Undangan Rapat Pleno Evaluasi UKT & Sarpras",
+          body: "Yth. {SAPA}. Komite Sekolah mengundang {SAPA} membahas laporan pemanfaatan dana UKT 2 bulanan serta dukungan wali murid untuk Pusat dan Cabang 2."
+        },
+        {
+          category: "Surat Resmi", from: "Polsek Bergas, Polres Semarang", subject: "Permohonan Jadwal Penyuluhan Tertib Lalu Lintas",
+          body: "Yth. {SAPA}. Kami menawarkan program penyuluhan keselamatan berkendara bagi siswa SMK Cabang 2 di Jl. Munding dan Pusat Ungaran."
+        },
         {
           category: "Surat Resmi", from: "Disnakertrans Kab. Semarang", subject: "Undangan Job Fair & Penyaluran Bursa Kerja Khusus (BKK)",
           body: "Yth. {SAPA}. Kami mengundang tim BKK SMK Pradita Nusantara untuk membuka stan rekrutmen lulusan di Kawasan Industri Ungaran."
@@ -1770,8 +2267,27 @@
       };
 
       let game = null;
-      let activeTab = "peta";
+      let activeTab = "kebijakan";
       let mapMode = "inner";
+      const TAB_GROUPS = {
+        sekolah: ["kebijakan", "guru", "cabang2"],
+        keuangan: ["anggaran", "sponsor", "pribadi"],
+        komunikasi: ["surat", "wa"],
+        jaringan: ["yayasan", "kampus", "smp"],
+        statistik: ["statistik"]
+      };
+      const SUBTAB_LABELS = {
+        kebijakan: "Kebijakan", guru: "Ungaran", cabang2: "Bergas",
+        anggaran: "Anggaran", sponsor: "Sponsor", pribadi: "Pribadi",
+        surat: "Surat Masuk", wa: "Grup WA",
+        yayasan: "Yayasan", kampus: "Kampus", smp: "SMP/MTs"
+      };
+      function getGroupForTab(tab) {
+        for (const [grp, members] of Object.entries(TAB_GROUPS)) {
+          if (members.includes(tab)) return grp;
+        }
+        return null;
+      }
       let activeWaGroup = "kab";
       let activeStaffGroup = "Semua";
       let settingsState = { bgm: true, sfx: true, fontScale: 1 };
@@ -1979,6 +2495,7 @@
         if (typeof game.lastUasKey !== "string") game.lastUasKey = "";
         if (typeof game.canteenRent !== "number") game.canteenRent = 3600000;
         if (typeof game.ptaYear !== "number") game.ptaYear = 0;
+        if (typeof game.turnamenCabangYear !== "number") game.turnamenCabangYear = 0;
         if (typeof game.plenoYear !== "number") game.plenoYear = 0;
         if (typeof game.studyTourYear !== "number") game.studyTourYear = 0;
         if (!Array.isArray(game.kiDoneKeys)) game.kiDoneKeys = [];
@@ -2001,6 +2518,28 @@
         if (typeof game.yayasanHelpUsed !== "number") game.yayasanHelpUsed = 0;
         if (!Array.isArray(game.personalHistory)) game.personalHistory = [];
         if (!Array.isArray(game.uniPartners)) game.uniPartners = [];
+        if (game.waChats && !game.waChats.cab2) {
+          game.waChats.cab2 = [
+            { sender: "Pak Hendro (Kacab Bergas)", text: "Selamat bertugas {SAPA}! Cabang 2 di Jl. Munding Desa Munding siap bersinergi dengan Pusat.", me: false },
+            { sender: "Mbak Putri (TU Cabang 2)", text: "Data 216 siswa (3 kelas TKJ & 3 kelas TB) serta 10 staf Cabang 2 sudah terhubung ke sistem Pusat, {SAPA}.", me: false }
+          ];
+        }
+        if (!game.cab2) {
+          game.cab2 = {
+            name: "SMK Pradita Nusantara Cabang 2 Bergas",
+            address: "Jl. Munding, Desa Munding, Kec. Bergas, Kab. Semarang",
+            students: 6 * 36, // 216 siswa (TKJ 3 kelas + TB 3 kelas)
+            classes: 6,
+            canteenRent: 1800000,
+            staff: JSON.parse(JSON.stringify(CAB2_STAFF))
+          };
+        } else {
+          CAB2_STAFF.forEach(st => {
+            if (!game.cab2.staff.some(x => x.id === st.id)) {
+              game.cab2.staff.push(JSON.parse(JSON.stringify(st)));
+            }
+          });
+        }
         if (!Array.isArray(game.smpPartners)) game.smpPartners = [];
         if (typeof game.yayasanTrust !== "number") game.yayasanTrust = 72;
         if (typeof game.yayasanLastLpjMonth !== "string") game.yayasanLastLpjMonth = "";
@@ -2209,6 +2748,11 @@
             staff: [
               { sender: "Ibu Sri (TU)", text: "Selamat datang di Jl. Kisarino Mangunpranoto No.5, {SAPA}! Data 864 siswa sudah siap di Ruang TU.", me: false },
               { sender: "Pak Slamet (Satpam)", text: "Gerbang depan dan parkiran tamu siap siaga, {SAPA}.", me: false }
+            ],
+            cab2: [
+              { sender: "Pak Hendro (Kacab Bergas)", text: "Selamat bertugas {SAPA}! Cabang 2 di Jl. Munding Desa Munding siap bersinergi dengan Pusat.", me: false },
+              { sender: "Mbak Putri (TU Cabang 2)", text: "Data 216 siswa (3 kelas TKJ & 3 kelas TB) serta 10 staf Cabang 2 sudah terhubung ke sistem Pusat, {SAPA}.", me: false },
+              { sender: "Mas Dimas (TKJ Bergas)", text: "2 Lab TKJ dan 2 Lab TB di Gedung Lab siap dipakai praktik minggu ini!", me: false }
             ]
           },
           logs: ["Minggu-1 Mei 2020: Resmi menjabat sebagai Kepala SMK Pradita Nusantara Ungaran."]
@@ -2331,37 +2875,124 @@
         document.getElementById("hud-date-text").textContent = `${getTimeMarker()} • Tgl ${game.day} ${MONTH_NAMES[game.month - 1]}`;
         document.getElementById("hud-school-cash").textContent = formatRp(game.schoolCash);
         document.getElementById("hud-personal-cash").textContent = formatRp(game.personalCash);
-        document.getElementById("hud-kasbon").textContent = formatRp(game.kasbon);
+        const kbEl = document.getElementById("hud-kasbon"); if (kbEl) kbEl.textContent = formatRp(game.kasbon);
         const avg = Math.round((game.stats.academic + game.stats.discipline + game.stats.reputation) / 3);
-        document.getElementById("hud-students-rep").textContent = `${game.totalStudents} siswa • ${avg}%`;
-        document.getElementById("badge-queue").textContent = game.policyQueue.length;
-        const unread = game.letters.filter(l => !l.handled).length;
-        const mailEl = document.getElementById("badge-mail");
-        mailEl.textContent = unread;
-        mailEl.classList.toggle("hidden", unread <= 0);
-        const waEl = document.getElementById("badge-wa");
-        if (waEl) {
-          const waCount = game.waUnread || 0;
-          waEl.textContent = waCount;
-          waEl.classList.toggle("hidden", waCount <= 0);
+        const cab2Stu = game.cab2 ? game.cab2.students : 216;
+        document.getElementById("hud-students-rep").textContent = `${game.totalStudents + cab2Stu} siswa • ${avg}%`;
+        const qEl = document.getElementById("badge-queue");
+        if (qEl) {
+          qEl.textContent = game.policyQueue.length;
+          qEl.classList.toggle("hidden", game.policyQueue.length <= 0);
         }
+        const unread = game.letters.filter(l => !l.handled).length;
+        const waCount = game.waUnread || 0;
+        const commEl = document.getElementById("badge-comm");
+        if (commEl) {
+          const totalComm = unread + waCount;
+          commEl.textContent = totalComm;
+          commEl.classList.toggle("hidden", totalComm <= 0);
+        }
+        const topPetaBtn = document.getElementById("btn-top-peta");
+        const topPetaStatus = document.getElementById("top-peta-status");
+        if (topPetaBtn) topPetaBtn.classList.toggle("active", activeTab === "peta");
+        if (topPetaStatus) {
+          topPetaStatus.textContent = activeTab === "peta" ? "Aktif" : "Buka Peta";
+          topPetaStatus.className = "badge " + (activeTab === "peta" ? "teal" : "gold");
+        }
+        const activeGrp = getGroupForTab(activeTab);
+        document.querySelectorAll("#main-tabs .bnav-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-group") === activeGrp);
+        });
+      }
+
+      function renderTopMap() {
+        const host = document.getElementById("top-map-section");
+        if (!host) return;
+        const list = mapMode === "cab2_outer" ? CAB2_OUTER_LOCATIONS : (mapMode === "cab2" ? CAB2_LOCATIONS : (mapMode === "inner" ? INNER_LOCATIONS : OUTER_LOCATIONS));
+        const mapImg = mapMode === "cab2_outer" ? "assets/cab2_outer_map.jpg" : (mapMode === "cab2" ? "assets/cab2_map.jpg" : (mapMode === "inner" ? "assets/map_inner.jpg" : "assets/map_outer.jpg"));
+
+        const pinsHtml = list.map(loc => `
+          <button class="map-pin" style="left:${loc.x}%; top:${loc.y}%;" data-loc-id="${loc.id}">
+            <span class="pin-badge-frame"><img class="pin-art" src="assets/pin_icon.jpg" alt="Pin" /></span>
+            <span class="pin-label">${loc.name.split("(")[0].trim()}</span>
+          </button>
+        `).join("");
+
+        const animHtml = `
+          <div class="map-anim-layer">
+            <img class="map-wc-cloud c1" src="assets/wc_cloud.png" alt="" />
+            <img class="map-wc-cloud c2" src="assets/wc_cloud.png" alt="" />
+            <img class="map-wc-cloud c3" src="assets/wc_cloud.png" alt="" />
+          </div>
+        `;
+
+        host.innerHTML = `
+          <div class="top-map-card">
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; margin-bottom:6px;">
+              <button class="wc-btn sm ${mapMode === "inner" ? "primary" : ""}" id="btn-map-inner" style="font-size:0.72em; padding:5px 3px;">Pusat: Dalam</button>
+              <button class="wc-btn sm ${mapMode === "outer" ? "primary" : ""}" id="btn-map-outer" style="font-size:0.72em; padding:5px 3px;">Pusat: Luar</button>
+              <button class="wc-btn sm ${mapMode === "cab2" ? "gold" : ""}" id="btn-map-cab2" style="font-size:0.72em; padding:5px 3px;">Bergas: Dalam</button>
+              <button class="wc-btn sm ${mapMode === "cab2_outer" ? "gold" : ""}" id="btn-map-cab2-out" style="font-size:0.72em; padding:5px 3px;">Bergas: Luar</button>
+            </div>
+            <div class="map-container">
+              <img class="map-bg" src="${mapImg}" alt="Peta" />
+              ${animHtml}
+              ${pinsHtml}
+            </div>
+          </div>
+        `;
+
+        host.querySelector("#btn-map-inner").onclick = () => { AudioEngine.sfxClick(); mapMode = "inner"; renderTopMap(); };
+        host.querySelector("#btn-map-outer").onclick = () => { AudioEngine.sfxClick(); mapMode = "outer"; renderTopMap(); };
+        host.querySelector("#btn-map-cab2").onclick = () => { AudioEngine.sfxClick(); mapMode = "cab2"; renderTopMap(); };
+        host.querySelector("#btn-map-cab2-out").onclick = () => { AudioEngine.sfxClick(); mapMode = "cab2_outer"; renderTopMap(); };
+        host.querySelectorAll("[data-loc-id]").forEach(btn => {
+          btn.onclick = () => {
+            AudioEngine.sfxClick();
+            openLocationModal(btn.getAttribute("data-loc-id"));
+          };
+        });
       }
 
       function renderActiveTab() {
+        if (activeTab === "wa") game.waUnread = 0;
+        if (activeTab === "peta") activeTab = "kebijakan";
         updateHud();
+        renderTopMap();
         const panel = document.getElementById("tab-panel");
-        if (activeTab === "peta") renderPetaTab(panel);
-        else if (activeTab === "kebijakan") renderKebijakanTab(panel);
-        else if (activeTab === "anggaran") renderAnggaranTab(panel);
-        else if (activeTab === "guru") renderGuruTab(panel);
-        else if (activeTab === "surat") renderSuratTab(panel);
-        else if (activeTab === "wa") { game.waUnread = 0; updateHud(); renderWaTab(panel); }
-        else if (activeTab === "kampus") renderKampusTab(panel);
-        else if (activeTab === "smp") renderSmpTab(panel);
-        else if (activeTab === "yayasan") renderYayasanTab(panel);
-        else if (activeTab === "sponsor") renderSponsorTab(panel);
-        else if (activeTab === "pribadi") renderPribadiTab(panel);
-        else if (activeTab === "statistik") renderStatistikTab(panel);
+        const grp = getGroupForTab(activeTab);
+        const members = grp ? TAB_GROUPS[grp] : [];
+        let subBarHtml = "";
+        if (members.length > 1) {
+          const unreadMail = game.letters.filter(l => !l.handled).length;
+          subBarHtml = `<div class="sub-tab-bar">` + members.map(m => {
+            let extra = "";
+            if (m === "kebijakan" && game.policyQueue.length > 0) extra = ` (${game.policyQueue.length})`;
+            if (m === "surat" && unreadMail > 0) extra = ` (${unreadMail})`;
+            return `<button class="sub-tab-btn ${activeTab === m ? "active" : ""}" data-subtab="${m}">${SUBTAB_LABELS[m] || m}${extra}</button>`;
+          }).join("") + `</div>`;
+        }
+        panel.innerHTML = `${subBarHtml}<div id="subtab-body"></div>`;
+        panel.querySelectorAll("[data-subtab]").forEach(b => {
+          b.onclick = () => {
+            AudioEngine.sfxClick();
+            activeTab = b.getAttribute("data-subtab");
+            renderActiveTab();
+          };
+        });
+        const bodyDiv = document.getElementById("subtab-body");
+        if (activeTab === "kebijakan") renderKebijakanTab(bodyDiv);
+        else if (activeTab === "anggaran") renderAnggaranTab(bodyDiv);
+        else if (activeTab === "guru") renderGuruTab(bodyDiv);
+        else if (activeTab === "cabang2") renderCabang2Tab(bodyDiv);
+        else if (activeTab === "surat") renderSuratTab(bodyDiv);
+        else if (activeTab === "wa") renderWaTab(bodyDiv);
+        else if (activeTab === "kampus") renderKampusTab(bodyDiv);
+        else if (activeTab === "smp") renderSmpTab(bodyDiv);
+        else if (activeTab === "yayasan") renderYayasanTab(bodyDiv);
+        else if (activeTab === "sponsor") renderSponsorTab(bodyDiv);
+        else if (activeTab === "pribadi") renderPribadiTab(bodyDiv);
+        else if (activeTab === "statistik") renderStatistikTab(bodyDiv);
       }
 
       function getOperationalDaysInMonth(year, month) {
@@ -2396,13 +3027,25 @@
         const upSchool = Math.round(upGross * 0.50);
         const upStudentOps = upGross - upSchool;
         const sponsorMonthly = (game.activeSponsors || []).reduce((a, s) => a + (s.monthly || 0), 0);
-        const totalIncome = spp + bopJateng + coop + canteenRent + upSchool + sponsorMonthly;
-        const uktPerTwoMonths = game.totalStudents * 50000;
+        const cab2Students = game.cab2 ? game.cab2.students : 216;
+        const cab2StaffCount = game.cab2 && game.cab2.staff ? game.cab2.staff.length : 16;
+        const cab2StaffSal = game.cab2 && game.cab2.staff ? game.cab2.staff.reduce((s, x) => s + x.salary, 0) : 0;
+        const cab2OpLine = Math.round(totalLine * 0.25);
+        const cab2Expense = cab2StaffSal + cab2OpLine;
+        const cab2Spp = cab2Students * game.sppPerStudent;
+        const cab2Bop = cab2Students * 25000;
+        const cab2Canteen = game.cab2 ? (game.cab2.canteenRent || 1800000) : 1800000;
+        const cab2Income = cab2Spp + cab2Bop + cab2Canteen;
+        const totalIncome = spp + bopJateng + coop + canteenRent + upSchool + sponsorMonthly + cab2Income;
+        const combinedExpense = monthlyExpense + cab2Expense;
+        const uktPerTwoMonths = (game.totalStudents + cab2Students) * 50000;
         return {
           opDays, totalD, opRatio,
           staffSal, kepsekSal, totalSal, baseLine, totalLine, totalEkskul,
-          monthlyExpense, spp, bopJateng, coop, canteenRent, upGross, upSchool, upStudentOps, sponsorMonthly,
-          totalIncome, netMonthly: totalIncome - monthlyExpense, uktPerTwoMonths
+          monthlyExpense: combinedExpense, pusatExpense: monthlyExpense,
+          cab2Students, cab2StaffCount, cab2StaffSal, cab2OpLine, cab2Expense, cab2Spp, cab2Bop, cab2Canteen, cab2Income,
+          spp, bopJateng, coop, canteenRent, upGross, upSchool, upStudentOps, sponsorMonthly,
+          totalIncome, netMonthly: totalIncome - combinedExpense, uktPerTwoMonths
         };
       }
 
@@ -2424,7 +3067,8 @@
               <div style="display:flex; justify-content:space-between;"><span>Sewa Kantin Sekolah (4 Stand)</span><strong style="color:var(--leaf);">+${formatRp(fin.canteenRent)}</strong></div>
               <div style="display:flex; justify-content:space-between;"><span>Unit Produksi (50% dari omzet ${formatRp(fin.upGross)})</span><strong style="color:var(--leaf);">+${formatRp(fin.upSchool)}</strong></div>
               <div style="display:flex; justify-content:space-between; color:var(--ink-soft); font-size:0.86em;"><span>• 50% Unit Produksi untuk operasional & gaji siswa</span><span>(${formatRp(fin.upStudentOps)})</span></div>
-              <div style="display:flex; justify-content:space-between;"><strong>Total Pemasukan Rutin / Bulan</strong><strong style="color:var(--leaf);">+${formatRp(fin.totalIncome)}</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>Cabang 2 Bergas (SPP, BOP &amp; Kantin • ${fin.cab2Students} siswa)</span><strong style="color:var(--leaf);">+${formatRp(fin.cab2Income)}</strong></div>
+              <div style="display:flex; justify-content:space-between;"><strong>Total Pemasukan Rutin / Bulan (Pusat + Cabang 2)</strong><strong style="color:var(--leaf);">+${formatRp(fin.totalIncome)}</strong></div>
               <div style="display:flex; justify-content:space-between; color:var(--ink-soft); font-size:0.86em;"><span>Dana BOS SMK (Rp 1,6 jt/siswa/thn, cair 2× setahun)</span><span>+${formatRp(bosHalfYear)}</span></div>
               <div style="display:flex; justify-content:space-between; color:var(--leaf); font-size:0.86em;"><span>Pemasukan UKT (tiap 2 bln) & UTS/UAS (Rp 50rb/siswa)</span><span>+${formatRp(fin.uktPerTwoMonths)} / ujian</span></div>
 
@@ -2439,7 +3083,8 @@
               <div style="display:flex; justify-content:space-between;"><span>Kebersihan & Keamanan Kampus</span><strong>${formatRp(game.budgets.cleaningSecurity)}</strong></div>
               <div style="display:flex; justify-content:space-between;"><span>Anggaran 7 Ekskul & Organisasi</span><strong>${formatRp(fin.totalEkskul)}</strong></div>
               <div style="display:flex; justify-content:space-between; color:var(--ink-soft); font-size:0.86em;"><span>Penyesuaian Hari Operasional (${fin.opDays} hari aktif dari ${fin.totalD} hari)</span><span>${Math.round(fin.opRatio * 100)}% biaya operasional</span></div>
-              <div style="display:flex; justify-content:space-between;"><strong>Total Pengeluaran Rutin / Bulan</strong><strong style="color:var(--accent);">-${formatRp(fin.monthlyExpense)}</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>Gaji ${fin.cab2StaffCount} Staf &amp; Operasional Cabang 2 Bergas</span><strong>${formatRp(fin.cab2Expense)}</strong></div>
+              <div style="display:flex; justify-content:space-between;"><strong>Total Pengeluaran Rutin / Bulan (Pusat + Cabang 2)</strong><strong style="color:var(--accent);">-${formatRp(fin.monthlyExpense)}</strong></div>
               
 
               <hr style="border:none; border-top:1px dashed var(--border); margin:6px 0;" />
@@ -2452,10 +3097,11 @@
         `;
       }
 
-      /* ---- TAB 1: PETA ---- */
+      /* ---- TAB 1: PETA (2D CAT AIR PUSAT & CABANG 2 BERGAS) ---- */
       function renderPetaTab(panel) {
-        const list = mapMode === "inner" ? INNER_LOCATIONS : OUTER_LOCATIONS;
-        const mapImg = mapMode === "inner" ? "assets/map_inner.jpg" : "assets/map_outer.jpg";
+        const list = mapMode === "cab2" ? CAB2_LOCATIONS : (mapMode === "inner" ? INNER_LOCATIONS : OUTER_LOCATIONS);
+        const mapImg = mapMode === "cab2" ? "assets/cab2_map.jpg" : (mapMode === "inner" ? "assets/map_inner.jpg" : "assets/map_outer.jpg");
+        const areaTitle = mapMode === "cab2" ? "Cabang 2 Bergas (Jl. Munding)" : (mapMode === "inner" ? "Pusat: Lingkungan SMK" : "Pusat: Sekitar Ungaran");
 
         const pinsHtml = list.map(loc => `
           <button class="map-pin" style="left:${loc.x}%; top:${loc.y}%;" data-loc-id="${loc.id}">
@@ -2472,12 +3118,15 @@
 
         panel.innerHTML = `
           <div class="wc-card" style="margin-bottom: 10px;">
-            <div style="display:flex; gap:8px; margin-bottom:10px;">
-              <button class="wc-btn ${mapMode === "inner" ? "primary" : ""}" id="btn-map-inner" style="flex:1;">Peta Dalam Sekolah</button>
-              <button class="wc-btn ${mapMode === "outer" ? "primary" : ""}" id="btn-map-outer" style="flex:1;">Peta Luar Sekolah</button>
+            <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+              <button class="wc-btn sm ${mapMode === "inner" ? "primary" : ""}" id="btn-map-inner" style="flex:1;">Pusat: Dalam</button>
+              <button class="wc-btn sm ${mapMode === "outer" ? "primary" : ""}" id="btn-map-outer" style="flex:1;">Pusat: Luar</button>
+              <button class="wc-btn sm ${mapMode === "cab2" ? "gold" : ""}" id="btn-map-cab2" style="flex:1;">Cabang 2 Bergas</button>
             </div>
-            <p style="margin:0 0 10px; color:var(--ink-soft); font-size:0.92em;">
-              Ketuk pin lokasi bergaya cat air di peta untuk mengunjungi tempat, berbincang dengan tokoh sekitar, atau belanja di kantin & minimarket.
+            <p style="margin:0 0 10px; color:var(--ink-soft); font-size:0.9em;">
+              ${mapMode === "cab2"
+                ? "Peta watercolor <strong>Cabang 2 Bergas</strong> (Jl. Munding, Desa Munding, Kec. Bergas). Ketuk pin untuk meninjau Lapangan, Gedung A + Aula, Gedung B + Kantin, Ruang Guru &amp; Kacab, serta Gedung Lab TKJ &amp; TB."
+                : "Ketuk pin lokasi bergaya cat air di peta untuk mengunjungi tempat, berbincang dengan tokoh sekitar, atau belanja di kantin &amp; minimarket."}
             </p>
             <div class="map-container">
               <img class="map-bg" src="${mapImg}" alt="Peta" />
@@ -2485,7 +3134,7 @@
             </div>
           </div>
           <div class="wc-card" style="margin-bottom:10px;">
-            <h3>Daftar Lokasi (${mapMode === "inner" ? "Lingkungan SMK" : "Sekitar Ungaran"})</h3>
+            <h3>Daftar Lokasi (${areaTitle})</h3>
             <div class="grid-2">${quickListHtml}</div>
           </div>
           ${renderMonthlyExpenseCard()}
@@ -2493,6 +3142,8 @@
 
         panel.querySelector("#btn-map-inner").onclick = () => { AudioEngine.sfxClick(); mapMode = "inner"; renderActiveTab(); };
         panel.querySelector("#btn-map-outer").onclick = () => { AudioEngine.sfxClick(); mapMode = "outer"; renderActiveTab(); };
+        panel.querySelector("#btn-map-cab2").onclick = () => { AudioEngine.sfxClick(); mapMode = "cab2"; renderActiveTab(); };
+
         panel.querySelectorAll("[data-loc-id]").forEach(btn => {
           btn.onclick = () => {
             AudioEngine.sfxClick();
@@ -2501,8 +3152,69 @@
         });
       }
 
+      function renderCabang2Tab(panel) {
+        if (!game.cab2) ensureGameExtensions();
+        const c2 = game.cab2;
+        const allStaff = c2.staff || [];
+        const totalSal = allStaff.reduce((s, x) => s + x.salary, 0);
+        const orderRank = (st) => {
+          if (st.id === "c2_kacab") return 1;
+          if (st.id.startsWith("c2_tkj") || st.id.startsWith("c2_tb")) return 2;
+          if (st.id.startsWith("c2_mapel")) return 3;
+          return 4;
+        };
+        const sortedStaff = [...allStaff].sort((a, b) => orderRank(a) - orderRank(b));
+        const staffHtml = sortedStaff.map(st => `
+          <div class="wc-card" style="margin-bottom:8px; padding:10px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <img src="${st.avatar}" alt="${st.name}" style="width:52px; height:52px; border-radius:12px; border:2px solid var(--border); object-fit:cover; flex-shrink:0;" />
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:800; font-size:0.95em;">${st.name}</div>
+                <div style="font-size:0.82em; color:var(--accent); font-weight:700;">${st.role}</div>
+                <div style="font-size:0.8em; color:var(--ink-soft);">${st.mapel || st.dept} • Gaji: ${formatRp(st.salary)}/bln</div>
+              </div>
+            </div>
+            <div style="margin-top:6px; font-size:0.84em; color:var(--ink-soft); background:#fffaf0; padding:6px 8px; border-radius:8px; border:1px solid var(--border);">
+              “${st.advice.replace("{SAPA}", sapa())}”
+            </div>
+          </div>
+        `).join("");
+
+        panel.innerHTML = `
+          <div class="wc-card" style="margin-bottom:10px; background:linear-gradient(135deg,#fffcf5,#f6eedc);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div>
+                <h2 style="margin:0 0 4px;">Cabang 2 — Desa Munding, Bergas</h2>
+                <div style="font-size:0.86em; color:var(--ink-soft);">${c2.address}</div>
+              </div>
+              <span class="badge gold">Aktif • 6 Kelas</span>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="stat-pill"><div><small>Jurusan Aktif (2)</small><strong>TKJ &amp; Tata Busana</strong></div></div>
+              <div class="stat-pill"><div><small>Total Siswa Cabang 2</small><strong>${c2.students} Siswa (6 Kelas)</strong></div></div>
+              <div class="stat-pill"><div><small>Kapasitas Per Jurusan</small><strong>3 Kelas (X, XI, XII)</strong></div></div>
+              <div class="stat-pill"><div><small>Total Gaji ${allStaff.length} Staf Cabang</small><strong>${formatRp(totalSal)}/bln</strong></div></div>
+            </div>
+            <div style="margin-top:10px; font-size:0.86em; color:var(--ink-soft); line-height:1.45;">
+              <strong>Fasilitas Terpetakan:</strong> Gedung A (2 ruang kelas ber-<em>sliding door</em> besi/Aula, Perpus, Toilet, Musholla), Gedung B (6 ruang kelas &amp; 1 Kantin), Ruang Guru &amp; Kacab, Lapangan Sekolah, serta Gedung Lab (2 Lab TKJ &amp; 2 Lab TB).
+            </div>
+            <button class="wc-btn sm teal" id="btn-goto-cab2-map" style="margin-top:10px; width:100%;">Buka Peta Cabang 2 Bergas →</button>
+          </div>
+          <div class="wc-card">
+            <h3 style="margin-top:0;">Guru, Kacab &amp; Staf Cabang 2 (${(c2.staff || []).length} Orang)</h3>
+            ${staffHtml}
+          </div>
+        `;
+        panel.querySelector("#btn-goto-cab2-map").onclick = () => {
+          AudioEngine.sfxClick();
+          mapMode = "cab2";
+          renderTopMap();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
+
       function openLocationModal(id) {
-        const loc = [...OUTER_LOCATIONS, ...INNER_LOCATIONS].find(l => l.id === id);
+        const loc = [...OUTER_LOCATIONS, ...INNER_LOCATIONS, ...CAB2_LOCATIONS, ...CAB2_OUTER_LOCATIONS].find(l => l.id === id);
         if (!loc) return;
 
         let bodyHtml = `
@@ -3583,14 +4295,16 @@
         const titles = {
           kab: "MKKS SMK Kab. Semarang",
           jateng: "Forum Kepsek SMK Jawa Tengah",
-          staff: "Grup WA Staf SMK Pradita Nusantara"
+          staff: "Grup WA Staf Pusat Ungaran",
+          cab2: "Grup WA Cabang 2 Bergas (Jl. Munding)"
         };
         const msgs = game.waChats[activeWaGroup] || [];
         panel.innerHTML = `
           <div style="display:flex; gap:6px; margin-bottom:10px; overflow-x:auto;">
             <button class="wc-btn sm ${activeWaGroup === "kab" ? "teal" : ""}" data-wg="kab">Kab. Semarang</button>
             <button class="wc-btn sm ${activeWaGroup === "jateng" ? "teal" : ""}" data-wg="jateng">Jawa Tengah</button>
-            <button class="wc-btn sm ${activeWaGroup === "staff" ? "teal" : ""}" data-wg="staff">Staf Sekolah</button>
+            <button class="wc-btn sm ${activeWaGroup === "staff" ? "teal" : ""}" data-wg="staff">Staf Pusat</button>
+            <button class="wc-btn sm ${activeWaGroup === "cab2" ? "teal" : ""}" data-wg="cab2">Cabang 2 Bergas</button>
           </div>
           <div class="wa-box">
             <div class="wa-header">
@@ -3626,7 +4340,7 @@
           game.waChats[activeWaGroup].push({ sender: game.kepsek.name, text: txt, me: true });
           AudioEngine.sfxSuccess();
           setTimeout(() => {
-            const replySender = activeWaGroup === "staff" ? "Ibu Sri (TU)" : activeWaGroup === "kab" ? "Kepsek SMKN 1 Ungaran" : "Ketua Forum Jateng";
+            const replySender = activeWaGroup === "cab2" ? "Pak Hendro (Kacab Bergas)" : activeWaGroup === "staff" ? "Ibu Sri (TU)" : activeWaGroup === "kab" ? "Kepsek SMKN 1 Ungaran" : "Ketua Forum Jateng";
             game.waChats[activeWaGroup].push({ sender: replySender, text: "Siap {SAPA}, pesan dari SMK Pradita Nusantara kami terima dengan baik!", me: false });
             if (activeTab === "wa") renderActiveTab();
             else { game.waUnread = (game.waUnread || 0) + 1; updateHud(); }
@@ -3653,7 +4367,7 @@
               <img src="assets/map_semarang_raya.jpg" alt="Peta Semarang Raya" />
               ${UNIVERSITIES_SEMARANG.map(u => {
                 const joined = activeIds.includes(u.id);
-                return `<button class="map-pin ${joined ? "done" : ""}" data-uni-pin="${u.id}" style="left:${u.x}%; top:${u.y}%; background:${joined ? "#4c7c48" : "#2f6f6d"}; color:#fffdf8;">${joined ? "✓ " : "🎓 "}${u.name.split(" (")[0]}</button>`;
+                return `<button class="map-pin ${joined ? "done" : ""}" data-uni-pin="${u.id}" style="left:${u.x}%; top:${u.y}%; background:${joined ? "#4c7c48" : "#2f6f6d"}; color:#fffdf8; display:inline-flex; align-items:center; gap:4px;"><img src="assets/icon_univ.jpg" alt="" style="width:18px; height:18px; border-radius:50%; object-fit:cover; border:1px solid #fff;" /><span>${joined ? "✓ " : ""}${u.name.split(" (")[0]}</span></button>`;
               }).join("")}
             </div>
           </div>
@@ -3723,7 +4437,7 @@
               <img src="assets/map_semarang_raya.jpg" alt="Peta Semarang Raya" />
               ${SMP_SEMARANG.map(s => {
                 const joined = activeIds.includes(s.id);
-                return `<button class="map-pin ${joined ? "done" : ""}" data-smp-pin="${s.id}" style="left:${s.x}%; top:${s.y}%; background:${joined ? "#4c7c48" : "#c88a2b"}; color:#fffdf8;">${joined ? "✓ " : "🏫 "}${s.name}</button>`;
+                return `<button class="map-pin ${joined ? "done" : ""}" data-smp-pin="${s.id}" style="left:${s.x}%; top:${s.y}%; background:${joined ? "#4c7c48" : "#c88a2b"}; color:#fffdf8; display:inline-flex; align-items:center; gap:4px;"><img src="assets/icon_smp.jpg" alt="" style="width:18px; height:18px; border-radius:50%; object-fit:cover; border:1px solid #fff;" /><span>${joined ? "✓ " : ""}${s.name}</span></button>`;
               }).join("")}
             </div>
           </div>
@@ -4557,6 +5271,14 @@
           ukkTrigger = true;
         }
 
+        // November Week 2-3 (tgl 10-18): Turnamen Internal Pusat Ungaran vs Cabang 2 Bergas
+        let turnamenCabangTrigger = false;
+        if (game.month === 11 && game.day >= 10 && game.day <= 18 && game.turnamenCabangYear !== game.year) {
+          game.turnamenCabangYear = game.year;
+          turnamenCabangTrigger = true;
+          reportLines.push(`Turnamen Persahabatan Internal Pusat Ungaran vs Cabang 2 Bergas siap digelar!`);
+        }
+
         // Evaluasi Akreditasi & Rapor Tahunan (Juni)
         let accReport = null;
         if (game.month === 6 && game.lastAccreditationYear !== game.year) {
@@ -4630,6 +5352,7 @@
           if (semesterExamTrigger) queue.push((next) => showSemesterExamModal(semesterExamTrigger.type, semesterExamTrigger.amount, next));
           if (augLombaTrigger) queue.push((next) => showAugustLombaModal(next));
           if (ptaTrigger) queue.push((next) => showPtaModal(next));
+          if (turnamenCabangTrigger) queue.push((next) => showTurnamenCabangModal(next));
           if (studyTourEvent) queue.push((next) => showStudyTourModal(studyTourEvent, next));
           if (kiEvent) queue.push((next) => showKunjunganIndustriModal(kiEvent, next));
           if (ldkProposalTrigger) queue.push((next) => showProposalModal({
@@ -5104,6 +5827,60 @@
           renderActiveTab();
           if (onDone) onDone();
         };
+      }
+
+      function showTurnamenCabangModal(onDone) {
+        AudioEngine.sfxSuccess();
+        openModal(`
+          <div style="text-align:center;">
+            <img class="event-banner" src="assets/ev_turnamen_cabang.jpg" alt="Turnamen Pusat vs Cabang 2" />
+            <span class="badge gold">Event Tahunan Kampus • November ${game.year}</span>
+            <h2 style="margin:6px 0 4px;">Turnamen Internal: Pusat Ungaran vs Cabang 2 Bergas</h2>
+            <p style="margin:0 0 10px; color:var(--ink-soft); font-size:0.92em;">
+              Bapak Hendro (Kacab Bergas) dan Wakasek Kesiswaan mengusulkan ajang silaturahmi akbar antara siswa <strong>Pusat Ungaran (864 siswa)</strong> melawan <strong>Cabang 2 Bergas (216 siswa)</strong>. Pilih konsep penyelenggaraan terbaik!
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="wc-btn primary" id="btn-turn-full">
+              Gelar Futsal &amp; Lomba Skill TKJ/TB Akbar (Biaya Rp 4.500.000)
+            </button>
+            <button class="wc-btn teal" id="btn-turn-simple">
+              Turnamen Persahabatan Sederhana di Lapangan Pusat (Biaya Rp 1.800.000)
+            </button>
+            <button class="wc-btn gold" id="btn-turn-skill">
+              Fokus Lomba Inovasi Vokasi &amp; E-Sport Antar Kampus (Biaya Rp 2.500.000)
+            </button>
+          </div>
+        `);
+        const finishTurn = (cost, msg, eff) => {
+          AudioEngine.sfxClick();
+          game.schoolCash -= cost;
+          if (eff.rep) game.stats.reputation = clampStat(game.stats.reputation + eff.rep);
+          if (eff.mood) game.stats.teacherMood = clampStat(game.stats.teacherMood + eff.mood);
+          if (eff.disc) game.stats.discipline = clampStat(game.stats.discipline + eff.disc);
+          if (eff.acad) game.stats.academic = clampStat(game.stats.academic + eff.acad);
+          if (eff.trust) game.yayasanTrust = clampStat((game.yayasanTrust || 72) + eff.trust);
+          game.logs.unshift(`Turnamen Pusat vs Cabang 2 (${game.year}): ${msg}`);
+          closeModal();
+          showToast(msg);
+          renderActiveTab();
+          if (onDone) onDone();
+        };
+        document.getElementById("btn-turn-full").onclick = () => finishTurn(
+          4500000,
+          "Turnamen Akbar sukses meriah! Kekompakan Pusat & Cabang 2 meningkat tajam (+5 Reputasi, +5 Semangat, +3 Akademik, +4 Yayasan).",
+          { rep: 5, mood: 5, disc: 3, acad: 3, trust: 4 }
+        );
+        document.getElementById("btn-turn-simple").onclick = () => finishTurn(
+          1800000,
+          "Turnamen persahabatan berjalan hangat dan hemat biaya (+3 Reputasi, +3 Semangat, +2 Disiplin).",
+          { rep: 3, mood: 3, disc: 2 }
+        );
+        document.getElementById("btn-turn-skill").onclick = () => finishTurn(
+          2500000,
+          "Lomba Inovasi Vokasi TKJ & TB antar kampus menghasilkan karya unggulan (+5 Akademik, +3 Reputasi, +3 Yayasan).",
+          { acad: 5, rep: 3, trust: 3 }
+        );
       }
 
       function showPtaModal(onDone) {
@@ -5953,20 +6730,58 @@
       function openTutorialModal() {
         AudioEngine.sfxClick();
         openModal(`
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <div style="display:flex; align-items:center; gap:8px;">
               <img class="wc-icon lg" src="assets/icon_tutorial.jpg" alt="" />
-              <h2 style="margin:0;">Panduan ${sapa()}</h2>
+              <div>
+                <h2 style="margin:0;">Buku Panduan ${sapa()}</h2>
+                <small style="color:var(--ink-soft);">Panduan Lengkap Memimpin SMK Pradita Nusantara (Pusat &amp; Cabang 2)</small>
+              </div>
             </div>
             <button class="wc-btn sm" id="btn-close-tut">✕</button>
           </div>
-          <ul style="padding-left:18px; margin:8px 0;">
-            <li><strong>Peta Sekolah & Sekitar:</strong> Jelajahi Gedung A, B, C, kantin Nek Wah & Bu Wati/Mak Sari (bisa Kas Bon!), minimarket, serta tokoh sekitar Ungaran.</li>
-            <li><strong>Kebijakan Mingguan:</strong> Pilih kebijakan di tab Kebijakan, lalu klik <em>"Minggu Berikutnya"</em> untuk menerapkan dan melihat berita dampaknya.</li>
-            <li><strong>Mutasi & Promosi Bebas:</strong> Di tab Guru & Staf, pilih sendiri jabatan promosi maupun unit mutasi untuk 14 guru, tendik, satpam, dan CS.</li>
-            <li><strong>Save & Load 4 Slot:</strong> Simpan atau muat progres kapan saja melalui tombol <em>Save / Load</em> di bawah layar.</li>
-          </ul>
-          <button class="wc-btn primary" id="btn-tut-ok" style="width:100%;">Mengerti, Kembali ke Game</button>
+          <div style="max-height:64vh; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:10px; font-size:0.9em; line-height:1.5;">
+            <div style="background:#fffaf0; padding:10px; border-radius:12px; border:1.5px solid var(--border);">
+              <strong>1. Mengenal Peta &amp; 5 Tab Navigasi Bawah</strong>
+              <p style="margin:4px 0 0; color:var(--ink-soft);">
+                Tombol <strong>Peta Sekolah</strong> selalu berada di bagian atas layar agar kamu bisa cepat meninjau <strong>Pusat Ungaran (Dalam &amp; Luar)</strong> maupun <strong>Cabang 2 Bergas</strong>. Di bagian bawah terdapat <strong>5 tab utama</strong> yang masing-masing memiliki sub-tab rapi:
+                <br>• <strong>Sekolah:</strong> Kelola <em>Kebijakan Mingguan</em>, <em>Guru &amp; Staf Pusat</em>, serta <em>Cabang 2 Bergas</em>.
+                <br>• <strong>Keuangan:</strong> Atur <em>Anggaran &amp; Dana Apresiasi</em>, tawaran <em>Sponsor</em> brand, serta <em>Dompet Pribadi</em>.
+                <br>• <strong>Pesan:</strong> Baca <em>Surat Masuk</em> resmi dan berkoordinasi di <em>Grup WhatsApp</em> (MKKS, Jateng, Staf).
+                <br>• <strong>Jaringan:</strong> Jalin hubungan dengan <em>Yayasan</em>, MoU <em>Kampus</em> Semarang Raya, dan mitra PPDB <em>SMP/MTs</em>.
+                <br>• <strong>Statistik:</strong> Pantau rapor mutu, akreditasi, dan perkembangan 4 jurusan sekolah.
+              </p>
+            </div>
+            <div style="background:#fffaf0; padding:10px; border-radius:12px; border:1.5px solid var(--border);">
+              <strong>2. Ritme Mingguan &amp; Cara Menjaga Kas Tetap Sehat</strong>
+              <p style="margin:4px 0 0; color:var(--ink-soft);">
+                Setiap kali menekan <strong>Minggu Berikutnya →</strong>, waktu maju 1 minggu dan seluruh kebijakan yang kamu antrekan akan dijalankan.
+                <br>• <strong>Pemasukan Rutin:</strong> Datang dari SPP siswa (Pusat 864 + Cabang 2 216 siswa), BOP Pemprov Jateng, sewa kantin, Koperasi, 50% omzet Unit Produksi, serta kontrak Sponsor.
+                <br>• <strong>Pemasukan Berkala:</strong> <em>UKT</em> setiap 2 bulan (+Rp 50rb/siswa), <em>UTS &amp; UAS</em> (+Rp 50rb/siswa per ujian), serta <em>Dana BOS</em> setiap 6 bulan (Rp 800rb/siswa).
+                <br>• <strong>Dana Tambahan:</strong> Jika kas menipis, cek menu <em>Dana Apresiasi Pemerintah/DPRD</em> di tab Anggaran atau kirim LPJ rutin ke Yayasan agar dipercaya menerima hibah. Hati-hati: kas defisit 4 bulan berturut-turut berisiko diambil alih Dinas!
+              </p>
+            </div>
+            <div style="background:#fffaf0; padding:10px; border-radius:12px; border:1.5px solid var(--border);">
+              <strong>3. Memimpin Cabang 2 Bergas (Jl. Munding)</strong>
+              <p style="margin:4px 0 0; color:var(--ink-soft);">
+                Cabang 2 di Desa Munding memiliki 2 jurusan unggulan (<strong>TKJ &amp; Tata Busana</strong>) dengan 6 kelas (216 siswa) dan 10 staf khusus (Kacab, 3 Guru TKJ, 3 Guru TB, Staff TU, CS, Satpam). Gedung A Cabang 2 dilengkapi <em>sliding door</em> besi yang bisa dibuka menjadi Aula, sementara Gedung Lab berisi 2 Lab TKJ dan 2 Lab TB.
+              </p>
+            </div>
+            <div style="background:#fffaf0; padding:10px; border-radius:12px; border:1.5px solid var(--border);">
+              <strong>4. Mengelola Guru, Staf &amp; Kesejahteraan</strong>
+              <p style="margin:4px 0 0; color:var(--ink-soft);">
+                Di tab <em>Guru &amp; Staf</em>, kamu bisa mempromosikan guru, memutasi unit kerja, menyetujui sertifikasi, atau memberi apresiasi. Pastikan semangat mengajar (<em>Teacher Mood</em>) tetap tinggi agar mutu akademik dan reputasi ikut naik.
+              </p>
+            </div>
+            <div style="background:#fffaf0; padding:10px; border-radius:12px; border:1.5px solid var(--border);">
+              <strong>5. Event Tahunan, Kehidupan Pribadi &amp; Save Game</strong>
+              <p style="margin:4px 0 0; color:var(--ink-soft);">
+                Sepanjang tahun ajaran akan muncul berbagai pop-up penting: <strong>PTA Pramuka</strong> (Agustus), <strong>LDK OSIS</strong> (September), <strong>Turnamen Internal Pusat vs Cabang 2</strong> (November), <strong>Kunjungan Industri</strong> (Desember), <strong>Study Tour Bali</strong> (Februari), <strong>UKK &amp; Kelulusan</strong> (April–Mei), serta <strong>Rapat Pleno, PPDB &amp; MPLS</strong> (Juni–Juli).
+                <br>Kamu juga bisa jajan di kantin Nek Wah atau kantin Cabang 2 menggunakan <em>Dompet Pribadi</em> atau <em>Kas Bon</em> (otomatis dipotong saat gajian), serta menyimpan progres di <strong>4 slot Save/Load</strong> kapan saja.
+              </p>
+            </div>
+          </div>
+          <button class="wc-btn primary" id="btn-tut-ok" style="width:100%; margin-top:10px;">Siap Memimpin, Kembali ke Game!</button>
         `);
         document.getElementById("btn-close-tut").onclick = closeModal;
         document.getElementById("btn-tut-ok").onclick = closeModal;
@@ -6105,8 +6920,33 @@
         }, 200);
 
         const CHANGELOG_DATA = {
+          "2.1.1": {
+            title: "Versi 2.1.1 (Terbaru)",
+            items: [
+              "<strong>Peta Sekitar Cabang 2 Bergas (Bergas: Luar):</strong> Tambahan peta cat air wilayah sekitar Desa Munding dengan 6 lokasi baru beserta tokoh &amp; avatar watercolor: <em>Lingkungan Sekolah, Pasar Desa Munding, Konveksi Mbak Indah, Puskesmas &amp; Balai Desa, TK Alatas,</em> dan <em>Sentra Kebudayaan Desa</em>.",
+              "<strong>Subtab Ungaran &amp; Bergas + 6 Guru Mapel Baru:</strong> Subtab Guru kini dinamai <em>Ungaran</em> dan <em>Bergas</em>. Daftar staf Bergas disusun rapi mulai dari Kacab, Guru Jurusan TKJ &amp; TB, <strong>6 Guru Mapel Umum baru</strong> (PAI, B. Indonesia, B. Inggris, Matematika, PPKn, PJOK) ber-avatar cat air, hingga TU, CS, dan Satpam.",
+              "<strong>HUD Atas Lebih Hemat Ruang &amp; Awan Watercolor 2D:</strong> Keterangan Kas Bon di HUD atas dihapus agar pas 3 kolom menyamping, serta animasi peta diganti menjadi awan 2D cat air yang melayang lembut.",
+              "<strong>Beranda Bergambar Wisata Semarang (Slideshow Cat Air):</strong> Latar halaman utama kini berganti-ganti secara halus menampilkan 4 ikon cat air Semarang: <em>Tugu Muda Semarang, Candi Gedongsongo, Rawa Pening Ambarawa,</em> dan <em>Kota Lama Semarang</em>.",
+              "<strong>Backsound Baru — Gambang Semarang:</strong> Melodi musik latar (<em>BGM</em>) diubah menjadi lagu khas <em>Gambang Semarang</em> dengan gaya suara synthesizer lembut khas game ini."
+            ]
+          },
+          "2.1.0": {
+            title: "Versi 2.1.0 (Terbaru)",
+            items: [
+              "<strong>Big Update — Pembukaan Cabang 2 Bergas:</strong> SMK resmi membuka cabang kedua di <em>Jl. Munding, Desa Munding, Kec. Bergas, Kab. Semarang</em> dengan 2 jurusan (<strong>TKJ &amp; Tata Busana</strong>), masing-masing 1 kelas per angkatan (total <strong>6 kelas / 216 siswa</strong>) dengan sistem operasional &amp; finansial terintegrasi.",
+              "<strong>Peta &amp; 5 Lokasi Watercolor Cabang 2:</strong> Peta udara Jl. Munding dikonversi menjadi gaya cat air lengkap dengan 5 pin lokasi: <strong>Lapangan Sekolah</strong>, <strong>Gedung A</strong> (2 kelas ber-<em>sliding door</em> besi sebagai Aula, Perpus, Toilet, Musholla), <strong>Gedung B</strong> (6 kelas &amp; 1 Kantin), <strong>Ruang Guru &amp; Kacab</strong>, serta <strong>Gedung Lab</strong> (2 Lab TKJ &amp; 2 Lab TB).",
+              "<strong>10 Staf Baru Cabang 2 + Avatar Cat Air:</strong> Penambahan 1 Kepala Cabang (Kacab), 3 Guru TKJ, 3 Guru Tata Busana, 1 Staff TU, 1 Cleaning Service (CS), dan 1 Satpam lengkap dengan ilustrasi potret watercolor.",
+              "<strong>Navigasi Baru (5 Tab Bawah + Peta di Atas):</strong> Seluruh tab dirapikan menjadi <strong>5 tab utama di bagian bawah</strong> (<em>Sekolah, Keuangan, Pesan, Jaringan, Statistik</em>) tanpa perlu scroll ke samping, sementara tombol <strong>Peta</strong> tetap berada di bagian atas.",
+              "<strong>Event Turnamen Internal Pusat vs Cabang 2 (November):</strong> Event tahunan ber-ilustrasi watercolor mempertemukan siswa Pusat Ungaran dan Cabang 2 Bergas dalam futsal serta lomba keahlian TKJ/TB.",
+              "<strong>Kustomisasi Nama &amp; 3 Dropdown Gelar Kepsek:</strong> Pilihan nama acak diperbanyak, dilengkapi 3 dropdown custom bergaya cat air untuk memilih Gelar Depan, Sarjana (S1), dan Magister (S2) beserta kepanjangannya.",
+              "<strong>Ikon Pin Watercolor SMP &amp; Kampus + Tutorial Rinci:</strong> Penanda peta SMP/MTs &amp; Universitas kini memakai ikon cat air khusus, dan Buku Panduan dirombak lebih detail serta nyaman dibaca.",
+              "<strong>Peta Langsung di Atas + Animasi 2D &amp; Pin Mini Ornamental:</strong> Peta kini tampil langsung di atas tengah dengan animasi kendaraan 2D melintas, pin lokasi lebih kecil &amp; berbingkai cat air indah, serta tombol Save/Load dipindah rapi di samping profil.",
+              "<strong>Kebijakan, Surat Formal &amp; Grup WA Cabang 2 Bergas:</strong> Tambahan 3 kebijakan khusus Cabang 2 ber-ilustrasi watercolor, surat formal dari Kacab Bergas &amp; instansi sekitar, serta Grup WA khusus Cabang 2 Bergas.",
+              "<strong>Penghapusan Mode 3D &amp; Perbaikan Tab:</strong> Mode peta 3D dihapus sepenuhnya, dan bug subtab Grup WA serta tab Jaringan kini berjalan lancar."
+            ]
+          },
           "1.9.8": {
-            title: "Versi 1.9.8 (Terbaru)",
+            title: "Versi 1.9.8",
             items: [
               "<strong>Event PTA Pramuka (28 Agustus):</strong> Pop-up Penerimaan Tamu Ambalan ber-ilustrasi watercolor dengan pilihan pelaksanaan di Sekolah atau di Bumi Perkemahan.",
               "<strong>Kunjungan Industri Kelas 10 (Desember Minggu 1–4):</strong> Jadwal kunjungan tiap jurusan ber-ilustrasi watercolor khusus: TKJ ke BPTIK Jateng, TB ke PT Ungaran Sari Garment, TSM ke AHASS, dan DKV ke TVRI Semarang (pemasukan +Rp 75rb/siswa dari iuran Rp 150rb).",
@@ -6213,8 +7053,8 @@
           }
         };
 
-        function openChangelogModal(verKey = "1.9.8") {
-          const entry = CHANGELOG_DATA[verKey] || CHANGELOG_DATA["1.9.8"];
+        function openChangelogModal(verKey = "2.1.1") {
+          const entry = CHANGELOG_DATA[verKey] || CHANGELOG_DATA["2.1.1"];
           const verOpts = Object.keys(CHANGELOG_DATA).map(k => ({ value: k, label: CHANGELOG_DATA[k].title }));
           openModal(`
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -6287,18 +7127,119 @@
           };
         };
 
-        const namesL = ["Budi Santoso, S.Pd., M.Pd.", "Drs. Hendra Wijaya", "Agus Prasetyo, M.Pd."];
-        const namesP = ["Siti Aminah, S.Pd., M.Pd.", "Dra. Ratna Kusuma", "Indah Permatasari, M.Pd."];
+        const GELAR_DEPAN_OPTS = [
+          { value: "", label: "Tanpa Gelar Depan" },
+          { value: "Dr.", label: "Dr. - Doktor (S3)" },
+          { value: "Drs.", label: "Drs. - Doktorandus" },
+          { value: "Dra.", label: "Dra. - Doktoranda" },
+          { value: "Ir.", label: "Ir. - Insinyur" },
+          { value: "Prof.", label: "Prof. - Profesor / Guru Besar" },
+          { value: "H.", label: "H. - Haji" },
+          { value: "Hj.", label: "Hj. - Hajjah" },
+          { value: "K.H.", label: "K.H. - Kiai Haji" },
+          { value: "Rd.", label: "Rd. - Raden" },
+          { value: "Ns.", label: "Ns. - Ners" },
+          { value: "Apt.", label: "Apt. - Apoteker" }
+        ];
+        const GELAR_S1_OPTS = [
+          { value: "", label: "Tanpa Gelar Sarjana" },
+          { value: "S.Pd.", label: "S.Pd. - Sarjana Pendidikan" },
+          { value: "S.Kom.", label: "S.Kom. - Sarjana Komputer" },
+          { value: "S.T.", label: "S.T. - Sarjana Teknik" },
+          { value: "S.E.", label: "S.E. - Sarjana Ekonomi" },
+          { value: "S.Si.", label: "S.Si. - Sarjana Sains" },
+          { value: "S.Psi.", label: "S.Psi. - Sarjana Psikologi" },
+          { value: "S.H.", label: "S.H. - Sarjana Hukum" },
+          { value: "S.Sos.", label: "S.Sos. - Sarjana Sosial" },
+          { value: "S.Ak.", label: "S.Ak. - Sarjana Akuntansi" },
+          { value: "S.Sn.", label: "S.Sn. - Sarjana Seni" },
+          { value: "S.Ds.", label: "S.Ds. - Sarjana Desain" },
+          { value: "S.Ag.", label: "S.Ag. - Sarjana Agama" },
+          { value: "S.I.Kom.", label: "S.I.Kom. - Sarjana Ilmu Komunikasi" }
+        ];
+        const GELAR_S2_OPTS = [
+          { value: "", label: "Tanpa Gelar Magister" },
+          { value: "M.Pd.", label: "M.Pd. - Magister Pendidikan" },
+          { value: "M.Kom.", label: "M.Kom. - Magister Komputer" },
+          { value: "M.T.", label: "M.T. - Magister Teknik" },
+          { value: "M.M.", label: "M.M. - Magister Manajemen" },
+          { value: "M.Si.", label: "M.Si. - Magister Sains" },
+          { value: "M.Psi.", label: "M.Psi. - Magister Psikologi" },
+          { value: "M.H.", label: "M.H. - Magister Hukum" },
+          { value: "M.Ak.", label: "M.Ak. - Magister Akuntansi" },
+          { value: "M.Sn.", label: "M.Sn. - Magister Seni" },
+          { value: "M.B.A.", label: "M.B.A. - Master of Business Administration" },
+          { value: "M.Eng.", label: "M.Eng. - Master of Engineering" },
+          { value: "M.Ag.", label: "M.Ag. - Magister Agama" }
+        ];
+
+        setupData.baseName = "Budi Santoso";
+        setupData.gelarDepan = "";
+        setupData.gelarS1 = "S.Pd.";
+        setupData.gelarS2 = "M.Pd.";
+
+        function buildFullKepsekName() {
+          const base = (document.getElementById("input-kepsek-name")?.value || setupData.baseName || "Kepala Sekolah").trim();
+          const front = setupData.gelarDepan ? setupData.gelarDepan + " " : "";
+          const back = [setupData.gelarS1, setupData.gelarS2].filter(Boolean).join(", ");
+          const full = front + base + (back ? ", " + back : "");
+          setupData.name = full;
+          const prev = document.getElementById("setup-fullname-preview");
+          if (prev) prev.textContent = full;
+          return full;
+        }
+
+        function renderTitleDropdowns() {
+          const wD = document.getElementById("wrap-gelar-depan");
+          const w1 = document.getElementById("wrap-gelar-s1");
+          const w2 = document.getElementById("wrap-gelar-s2");
+          if (wD) wD.innerHTML = renderWcSelectBtn("sel-gelar-depan", GELAR_DEPAN_OPTS, setupData.gelarDepan);
+          if (w1) w1.innerHTML = renderWcSelectBtn("sel-gelar-s1", GELAR_S1_OPTS, setupData.gelarS1);
+          if (w2) w2.innerHTML = renderWcSelectBtn("sel-gelar-s2", GELAR_S2_OPTS, setupData.gelarS2);
+
+          bindWcSelect("sel-gelar-depan", GELAR_DEPAN_OPTS, "Pilih Gelar Depan", (v) => {
+            setupData.gelarDepan = v;
+            renderTitleDropdowns();
+            buildFullKepsekName();
+          });
+          bindWcSelect("sel-gelar-s1", GELAR_S1_OPTS, "Pilih Gelar Sarjana (S1)", (v) => {
+            setupData.gelarS1 = v;
+            renderTitleDropdowns();
+            buildFullKepsekName();
+          });
+          bindWcSelect("sel-gelar-s2", GELAR_S2_OPTS, "Pilih Gelar Magister (S2)", (v) => {
+            setupData.gelarS2 = v;
+            renderTitleDropdowns();
+            buildFullKepsekName();
+          });
+        }
+        renderTitleDropdowns();
+        buildFullKepsekName();
+
+        const namesL = [
+          "Budi Santoso", "Hendra Wijaya", "Agus Prasetyo", "Bagus Setiawan",
+          "Dimas Kurniawan", "Fajar Nugroho", "Rizky Ramadhan", "Wahyu Hidayat",
+          "Teguh Prabowo", "Bambang Sudarsono", "Arif Budiman", "Ilham Maulana",
+          "Aditya Pratama", "Eko Saputra", "Yusuf Wibowo", "Danang Kusuma"
+        ];
+        const namesP = [
+          "Siti Aminah", "Ratna Kusuma", "Indah Permatasari", "Dewi Lestari",
+          "Nita Larasati", "Maya Puspita", "Hana Safitri", "Dina Rahmawati",
+          "Endah Wulandari", "Ayu Kartika", "Putri Maharani", "Rina Oktaviani",
+          "Sinta Novitasari", "Wulan Sari", "Lestari Handayani", "Fitriyani"
+        ];
 
         document.getElementById("btn-random-name").onclick = () => {
           AudioEngine.sfxClick();
           const pool = setupData.gender === "L" ? namesL : namesP;
-          setupData.name = pool[Math.floor(Math.random() * pool.length)];
-          document.getElementById("input-kepsek-name").value = setupData.name;
+          setupData.baseName = pool[Math.floor(Math.random() * pool.length)];
+          document.getElementById("input-kepsek-name").value = setupData.baseName;
+          buildFullKepsekName();
         };
 
         document.getElementById("input-kepsek-name").oninput = (e) => {
-          setupData.name = e.target.value || "Kepala Sekolah";
+          setupData.baseName = e.target.value || "Kepala Sekolah";
+          buildFullKepsekName();
         };
         document.getElementById("input-kepsek-name").addEventListener("keydown", (e) => {
           if (e.key === "Enter") {
@@ -6326,7 +7267,7 @@
         document.getElementById("btn-to-difficulty").onclick = () => {
           AudioEngine.init();
           AudioEngine.sfxClick();
-          setupData.name = document.getElementById("input-kepsek-name").value.trim() || "Kepala Sekolah";
+          buildFullKepsekName();
           document.getElementById("setup-screen").classList.add("hidden");
           document.getElementById("difficulty-screen").classList.remove("hidden");
         };
@@ -6394,18 +7335,29 @@
         document.getElementById("btn-start-game").onclick = () => {
           AudioEngine.init();
           createNewGame();
+          ensureGameExtensions();
           document.getElementById("difficulty-screen").classList.add("hidden");
           document.getElementById("game-screen").classList.remove("hidden");
           renderActiveTab();
           showSkModal();
         };
 
-        document.querySelectorAll("#main-tabs .tab-btn").forEach(btn => {
+        const topPetaBtn = document.getElementById("btn-top-peta");
+        if (topPetaBtn) {
+          topPetaBtn.onclick = () => {
+            AudioEngine.sfxClick();
+            activeTab = "peta";
+            renderActiveTab();
+          };
+        }
+        document.querySelectorAll("#main-tabs .bnav-btn").forEach(btn => {
           btn.onclick = () => {
             AudioEngine.sfxClick();
-            document.querySelectorAll("#main-tabs .tab-btn").forEach(x => x.classList.remove("active"));
-            btn.classList.add("active");
-            activeTab = btn.getAttribute("data-tab");
+            const grp = btn.getAttribute("data-group");
+            const members = TAB_GROUPS[grp] || [];
+            if (!members.includes(activeTab)) {
+              activeTab = members[0] || "peta";
+            }
             renderActiveTab();
           };
         });
